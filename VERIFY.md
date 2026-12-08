@@ -1,5 +1,7 @@
 # Reproduce the verification
 
+**Latest staging candidate:** expected SHA-256 `8a28e2df6d0459e594e51545d4974d65c0b820e56ac4d254a3e8e60806af50fd` (5,404,606 bytes). Use [candidate evidence](candidates/disclosure-corrected/README.md) and [candidate source index](candidates/disclosure-corrected/source-index.json) for the current staging deployment. The following original instructions and scan references apply to the assessed predecessor; do not expect its hash on the updated staging URL. The same fictional-data workflow can be independently repeated on the candidate.
+
 Use fictional data only. Do not submit real financial data to AI services or this repository.
 
 1. Download the staging application at https://ajewise-rc6-test.bigxpt.workers.dev/ and calculate SHA-256 (`Get-FileHash -Algorithm SHA256` on Windows or `sha256sum` on Linux). Expected 5413f1b49e1f9a200309fc392ebc97a772c05747eb582e26ff3c0a6b5092f004, 5,403,343 bytes. A hash establishes byte identity against a trusted reference, not security or authorship. Production is not yet verified.

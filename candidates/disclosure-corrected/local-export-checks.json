@@ -1,0 +1,33 @@
+{
+  "scope": "Local set_content document, embedded meta CSP, simulated localStorage and SHA-256 WebCrypto adapter (Python hashlib); no HTTP response or live network validation. Direct fictional export fixtures, not end-to-end UI.",
+  "application_sha256": "8a28e2df6d0459e594e51545d4974d65c0b820e56ac4d254a3e8e60806af50fd",
+  "tests": [
+    {
+      "name": "Local document initializes privacy controls",
+      "pass": true,
+      "secure": false
+    },
+    {
+      "name": "Counterparty payload omits unselected rows and optional private narration",
+      "pass": true,
+      "rows": 2
+    },
+    {
+      "name": "Owner HTML export escapes fixture and omits private fields",
+      "pass": true,
+      "bytes": 65192
+    },
+    {
+      "name": "Generated report script matches embedded CSP hash",
+      "pass": true
+    },
+    {
+      "name": "Exported HTML renders fixture as text with embedded CSP",
+      "pass": true,
+      "ownerVisible": true,
+      "scripts": 1
+    }
+  ],
+  "page_error_count": 0,
+  "limitations": "Simulated crypto adapter; no live secure context, no independent assessment, no complete data-flow analysis."
+}

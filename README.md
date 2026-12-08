@@ -4,7 +4,13 @@
 
 This repository is a developer-published evidence mirror for transparent, reproducible review. It is not an independent audit, certification, or claim of absolute security. The Full Edition and Standalone are out of scope. No production release approval is implied.
 
-## Start here
+## Latest staging candidate — disclosure correction
+
+See [candidate evidence](candidates/disclosure-corrected/README.md), [candidate source index](candidates/disclosure-corrected/source-index.json) and [developer-supplied deployment confirmation](candidates/disclosure-corrected/deployment-confirmation.json).
+
+Candidate SHA-256: `8a28e2df6d0459e594e51545d4974d65c0b820e56ac4d254a3e8e60806af50fd` (5,404,606 bytes). Seven file checks and HTTP CSP matched; five functionality checks were developer-confirmed. No fresh candidate scanner or network assessment is claimed. Production remains unverified. The sections below and existing root evidence describe the assessed predecessor, not the new candidate.
+
+## Assessed predecessor — start here
 
 - [Verification guide](VERIFY.md)
 - [Current findings summary](reports/current-findings-summary.json)
@@ -13,11 +19,11 @@ This repository is a developer-published evidence mirror for transparent, reprod
 - [Mozilla Observatory](hosting/mozilla-observatory.json), [SSL Labs](hosting/ssl-labs.json), [selected ASVS review](assessment/selected-asvs-summary.md)
 - [Executable source index](source-parts/index.json), [fictional statement](test-data/fictional-GTBank.csv), [private security reporting](SECURITY.md)
 
-## Verified build identity
+## Assessed predecessor identity
 
 Staging: https://ajewise-rc6-test.bigxpt.workers.dev/
 
-Current Public Trial SHA-256: `5413f1b49e1f9a200309fc392ebc97a772c05747eb582e26ff3c0a6b5092f004` (5,403,343 bytes).
+Assessed predecessor Public Trial SHA-256: `5413f1b49e1f9a200309fc392ebc97a772c05747eb582e26ff3c0a6b5092f004` (5,403,343 bytes).
 
 Production address: https://ajewise.bigxpt.workers.dev/ (not yet verified against this build).
 

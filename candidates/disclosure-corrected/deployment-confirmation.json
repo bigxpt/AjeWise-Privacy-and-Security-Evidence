@@ -1,0 +1,29 @@
+{
+  "scope": "Developer-supplied PowerShell output and checklist confirmation, 8 December 2026; not independent execution by reviewer",
+  "staging_url": "https://ajewise-rc6-test.bigxpt.workers.dev/",
+  "production_url": "https://ajewise.bigxpt.workers.dev/",
+  "production_verified": false,
+  "application_sha256": "8a28e2df6d0459e594e51545d4974d65c0b820e56ac4d254a3e8e60806af50fd",
+  "application_size_bytes": 5404606,
+  "http_status": 200,
+  "file_matches": 7,
+  "file_checks": 7,
+  "http_csp": "MATCH",
+  "routes": [
+    "/",
+    "/privacy-evidence/",
+    "/privacy-evidence/release-manifest.json",
+    "/privacy-evidence/verification-index.json",
+    "/privacy-evidence/ptk-iast.pdf",
+    "/privacy-evidence/ptk-sast.pdf",
+    "/privacy-evidence/public-trial-source.html.txt"
+  ],
+  "developer_confirmed_functionality": [
+    "fictional statement import",
+    "corrected findings display",
+    "copy verification question",
+    "Trust Centre and GitHub links",
+    "confidentiality warnings"
+  ],
+  "limitations": "No fresh runtime network capture or vulnerability scan. UI screenshot not published; user-reported checks, not independently reproduced. Previous scans and hosting observations apply to predecessor."
+}

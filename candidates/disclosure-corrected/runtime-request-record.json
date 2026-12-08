@@ -1,0 +1,26 @@
+{
+  "type": "Minimized request record derived from supplied Chrome HAR (not full HAR)",
+  "original_sha256": "711f0e113aa0f48909569aca4fb590121c45a90378242a4e00a833e7af908d02",
+  "assessed_application_sha256": "5413f1b49e1f9a200309fc392ebc97a772c05747eb582e26ff3c0a6b5092f004",
+  "entries": [
+    {
+      "startedDateTime": "2026-12-08T16:59:18.212Z",
+      "time_ms": 6043.525999981613,
+      "request": {
+        "method": "GET",
+        "url": "https://ajewise-rc6-test.bigxpt.workers.dev/",
+        "bodySize": 0,
+        "queryString": [],
+        "cookie_count": 0
+      },
+      "response": {
+        "status": 200,
+        "content_bytes": 5403343,
+        "content_sha256": "5413f1b49e1f9a200309fc392ebc97a772c05747eb582e26ff3c0a6b5092f004",
+        "cookie_count": 0,
+        "fetched_via_service_worker": false
+      }
+    }
+  ],
+  "omissions": "All headers, connection identifiers, response body, browser details, timing breakdown and private metadata omitted by design. No individual action or end timestamp recorded; does not prove complete workflow coverage or all traffic. No live independent capture. Original retained privately."
+}

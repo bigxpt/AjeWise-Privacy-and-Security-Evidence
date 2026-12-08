@@ -1,7 +1,7 @@
 {
-  "scope": "Proposed public evidence mirror; not deployed or signed.",
-  "application_sha256": "5413f1b49e1f9a200309fc392ebc97a772c05747eb582e26ff3c0a6b5092f004",
-  "application_size_bytes": 5403343,
+  "scope": "Developer-published public evidence mirror, unsigned. Root evidence pertains to assessed predecessor; candidate folder records later staging disclosure correction.",
+  "application_sha256": "8a28e2df6d0459e594e51545d4974d65c0b820e56ac4d254a3e8e60806af50fd",
+  "application_size_bytes": 5404606,
   "files": [
     {
       "path": "COPYRIGHT.txt",
@@ -10,8 +10,8 @@
     },
     {
       "path": "README.md",
-      "bytes": 3638,
-      "sha256": "1ea33b43b9d8dd13e122e1224060105321484f4f6700c404bd14f367e31e479a"
+      "bytes": 4389,
+      "sha256": "e05c2d2b7451f300b904f9b847189bc634c0478020a29386ba9b0319b15f3b04"
     },
     {
       "path": "SECURITY.md",
@@ -25,13 +25,43 @@
     },
     {
       "path": "VERIFY.md",
-      "bytes": 1658,
-      "sha256": "47ac801557e2208a062a5c492d325a6ae976ae08c78825ce149ee68d894000e8"
+      "bytes": 2199,
+      "sha256": "05d0663e41a978a12097c73ac43508a0e0d2762ed177d60e5ef658c21429ebb2"
     },
     {
       "path": "assessment/selected-asvs-summary.md",
       "bytes": 731,
       "sha256": "f0f1f7d42f53213b954745d2798de1ff9927a87cd8d80aba18b3d9363280f3f4"
+    },
+    {
+      "path": "candidates/disclosure-corrected/README.md",
+      "bytes": 1450,
+      "sha256": "87aa4d8058507a99231e054f03c93aa8dcc46c1cdbaea2f7579341d679a66cae"
+    },
+    {
+      "path": "candidates/disclosure-corrected/deployment-confirmation.json",
+      "bytes": 1222,
+      "sha256": "dd2b2e3e1034fa83c57ae370998427670bb381602708fc2920abec33a3d42761"
+    },
+    {
+      "path": "candidates/disclosure-corrected/local-export-checks.json",
+      "bytes": 1134,
+      "sha256": "e3e73a4060972e704b1b0e656a2b30ccc13267209dfeef4afecd2f6a575e04c2"
+    },
+    {
+      "path": "candidates/disclosure-corrected/runtime-request-record.json",
+      "bytes": 1150,
+      "sha256": "5f13d044d56fe49575b1cec3d74c891ba0803906431fd16dd39098312e2e599b"
+    },
+    {
+      "path": "candidates/disclosure-corrected/source-index.json",
+      "bytes": 11803,
+      "sha256": "b273667481c1fa986d7a8a8b0db1208a9ad0e980739bd5043b3dce77f4b6ba3c"
+    },
+    {
+      "path": "candidates/disclosure-corrected/source-parts/current-script-04-part-01.txt",
+      "bytes": 7608,
+      "sha256": "6a140dcb1682fd0cd497e18cd20abe1e2f76a8106868eb37cda94688a0892477"
     },
     {
       "path": "deployment/review-summary.json",
@@ -278,5 +308,6 @@
       "bytes": 485,
       "sha256": "7376141f7b236503685588a06e3770a1be3bbbac9209ff9847474485475ea3a5"
     }
-  ]
+  ],
+  "assessed_predecessor_sha256": "5413f1b49e1f9a200309fc392ebc97a772c05747eb582e26ff3c0a6b5092f004"
 }
