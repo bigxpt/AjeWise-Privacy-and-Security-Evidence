@@ -1,0 +1,64 @@
+{
+  "environment": "production",
+  "origin": "https://ajewise.bigxpt.workers.dev/",
+  "date": "2026-12-08",
+  "source": "Developer-supplied successful PowerShell output in conversation, following transient DNS errors on first attempt",
+  "application_sha256": "8a28e2df6d0459e594e51545d4974d65c0b820e56ac4d254a3e8e60806af50fd",
+  "application_bytes": 5404606,
+  "results": [
+    {
+      "path": "/",
+      "http": 200,
+      "result": "MATCH"
+    },
+    {
+      "path": "/privacy-evidence/",
+      "http": 200,
+      "result": "MATCH"
+    },
+    {
+      "path": "/privacy-evidence/release-manifest.json",
+      "http": 200,
+      "result": "MATCH"
+    },
+    {
+      "path": "/privacy-evidence/verification-index.json",
+      "http": 200,
+      "result": "MATCH"
+    },
+    {
+      "path": "/privacy-evidence/ptk-iast.pdf",
+      "http": 200,
+      "result": "MATCH"
+    },
+    {
+      "path": "/privacy-evidence/ptk-sast.pdf",
+      "http": 200,
+      "result": "MATCH"
+    },
+    {
+      "path": "/privacy-evidence/public-trial-source.html.txt",
+      "http": 200,
+      "result": "MATCH"
+    },
+    {
+      "path": "/privacy-evidence/candidate-staging-confirmation.json",
+      "http": 200,
+      "result": "MATCH"
+    },
+    {
+      "path": "/privacy-evidence/public-verification-pack.zip",
+      "http": 200,
+      "result": "MATCH"
+    },
+    {
+      "path": "/release-manifest.json",
+      "http": 200,
+      "result": "MATCH"
+    }
+  ],
+  "file_matches": 10,
+  "file_total": 10,
+  "application_http_csp": "MATCH",
+  "scope": "The checks refer to the initial production package, before this evidence-only revision. Not a fresh check of updated portal files. No runtime or vulnerability test."
+}

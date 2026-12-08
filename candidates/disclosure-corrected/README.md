@@ -11,6 +11,6 @@
 
 Staging: https://ajewise-rc6-test.bigxpt.workers.dev/
 
-Production: https://ajewise.bigxpt.workers.dev/ (not verified against this candidate).
+Production: https://ajewise.bigxpt.workers.dev/ (subsequently verified against this candidate; see ../../production/README.md).
 
-The latest OWASP reports, HAR summary, storage observations and Mozilla/SSL Labs results in the repository root describe the assessed predecessor. No fresh scan or network capture for the candidate is claimed. Comprehensive data-flow review, SSL Labs grade rationale, dependency provenance, and independent professional assessment remain outstanding. Controlled fictional-data evaluation only; no unrestricted confidential-use approval. Full Edition and Standalone remain out of scope.
+The latest OWASP reports, HAR summary, storage observations and Mozilla/SSL Labs results in the repository root describe the assessed predecessor. No fresh scan is claimed. Subsequent production network evidence is available at ../../production/README.md. Comprehensive data-flow review, SSL Labs grade rationale, dependency provenance, and independent professional assessment remain outstanding. Controlled fictional-data evaluation only; no unrestricted confidential-use approval. Full Edition and Standalone remain out of scope.

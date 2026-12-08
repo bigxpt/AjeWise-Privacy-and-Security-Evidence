@@ -1,14 +1,18 @@
 # AjeWise Privacy & Security Evidence
 
-**Public Trial v1.5.19 | Staging evidence | 8 December 2026**
+**Public Trial v1.5.19 | Production and historical staging evidence | 8 December 2026**
 
-This repository is a developer-published evidence mirror for transparent, reproducible review. It is not an independent audit, certification, or claim of absolute security. The Full Edition and Standalone are out of scope. No production release approval is implied.
+This repository is a developer-published evidence mirror for transparent, reproducible review. It is not an independent audit, certification, or claim of absolute security. The Full Edition and Standalone are out of scope. Controlled trial only; no unrestricted confidential-use approval is implied.
 
-## Latest staging candidate — disclosure correction
+## Production — start here
+
+[Production verification evidence](production/README.md) records the exact deployed application fingerprint, 10/10 file matches and expected CSP, a minimized HAR analysis, six storage observations, and Mozilla A+ / SSL Labs B external hosting summaries. The production application is at https://ajewise.bigxpt.workers.dev/ . Use fictional or properly anonymised records only. No independent professional assurance is claimed.
+
+## Historical staging candidate — disclosure correction
 
 See [candidate evidence](candidates/disclosure-corrected/README.md), [candidate source index](candidates/disclosure-corrected/source-index.json) and [developer-supplied deployment confirmation](candidates/disclosure-corrected/deployment-confirmation.json).
 
-Candidate SHA-256: `8a28e2df6d0459e594e51545d4974d65c0b820e56ac4d254a3e8e60806af50fd` (5,404,606 bytes). Seven file checks and HTTP CSP matched; five functionality checks were developer-confirmed. No fresh candidate scanner or network assessment is claimed. Production remains unverified. The sections below and existing root evidence describe the assessed predecessor, not the new candidate.
+Candidate SHA-256: `8a28e2df6d0459e594e51545d4974d65c0b820e56ac4d254a3e8e60806af50fd` (5,404,606 bytes). Seven file checks and HTTP CSP matched; five functionality checks were developer-confirmed. No fresh candidate scanner assessment is claimed. Subsequent production network and identity evidence is linked above. The sections below and existing root evidence describe the assessed predecessor, not the new candidate.
 
 ## Assessed predecessor — start here
 
@@ -25,7 +29,7 @@ Staging: https://ajewise-rc6-test.bigxpt.workers.dev/
 
 Assessed predecessor Public Trial SHA-256: `5413f1b49e1f9a200309fc392ebc97a772c05747eb582e26ff3c0a6b5092f004` (5,403,343 bytes).
 
-Production address: https://ajewise.bigxpt.workers.dev/ (not yet verified against this build).
+Production address: https://ajewise.bigxpt.workers.dev/ (now verified against the later disclosure-corrected candidate, not this predecessor).
 
 ## Results and limitations
 
@@ -40,7 +44,7 @@ Production address: https://ajewise.bigxpt.workers.dev/ (not yet verified agains
 | Mozilla external scan | A+, 115/100, 12/12 reported; inline style subcheck failed | Hosting headers only; not a privacy audit |
 | Qualys external scan | B for all four endpoints | Exact grade rationale not available |
 
-The current scan reports supersede the earlier RC6 scan counts for this build. No independent professional review has been obtained. Do not rely on this evidence alone for high-risk confidential use; outstanding source, dependency and production checks remain.
+The current scan reports supersede the earlier RC6 scan counts for this build. No independent professional review has been obtained. Do not rely on this evidence alone for high-risk confidential use; outstanding source, dependency, TLS rationale and independent assurance checks remain.
 
 ## Scope and rights
 

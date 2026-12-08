@@ -1,0 +1,22 @@
+{
+  "environment": "production",
+  "origin": "https://ajewise.bigxpt.workers.dev/",
+  "edition": "Public Trial v1.5.19",
+  "observation_date": "2026-12-08",
+  "displayed_local_import_entries": 3839,
+  "source": "Six developer-supplied Chrome DevTools screenshots, approximately 21:11–21:12 WAT; assistant visual review",
+  "observations": {
+    "local_storage": "No visible entries for origin",
+    "session_storage": "No visible entries for origin",
+    "indexed_db": "No IndexedDB detected",
+    "cookies": "No visible cookies for origin",
+    "cache_storage": "No cache storage detected",
+    "service_workers": "No registration shown for origin"
+  },
+  "limitations": [
+    "Point-in-time screenshots, not an independent runtime reproduction or a comprehensive browser storage inventory.",
+    "Screenshots do not independently establish the input dataset provenance, earlier or later storage states, legacy records, browser/OS retention, or secure erasure.",
+    "The screenshots are not cryptographically bound to the HAR.",
+    "Original screenshots omitted from public distribution."
+  ]
+}

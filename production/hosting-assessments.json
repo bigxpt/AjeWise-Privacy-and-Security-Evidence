@@ -1,0 +1,57 @@
+{
+  "document_type": "Developer-prepared summary of external automated hosting assessments",
+  "host": "ajewise.bigxpt.workers.dev",
+  "environment": "production",
+  "assessment_date": "2026-12-08",
+  "mozilla_observatory": {
+    "observed_scan_time": "2026-12-08T19:49:14Z",
+    "grade": "A+",
+    "score": 115,
+    "score_base": 100,
+    "reported_tests_passed": 12,
+    "reported_tests_total": 12,
+    "source_url": "https://developer.mozilla.org/en-US/observatory/analyze?host=ajewise.bigxpt.workers.dev",
+    "observations": [
+      "HSTS preload reported",
+      "No cookies detected",
+      "CSP script restrictions, default deny, form restrictions, and frame restrictions reported",
+      "Cache-Control: no-store",
+      "Referrer-Policy: no-referrer",
+      "Permissions-Policy disables camera, microphone and geolocation",
+      "Cloudflare network error reporting headers present"
+    ],
+    "limitations": [
+      "Inline CSS allowed",
+      "SRI not implemented; same-origin scripts reported",
+      "COEP, COOP and CORP not implemented",
+      "Hosting configuration assessment only"
+    ]
+  },
+  "qualys_ssl_labs": {
+    "observed_summary_time": "2026-12-08T19:54:10Z",
+    "source_url": "https://www.ssllabs.com/ssltest/analyze.html?d=ajewise.bigxpt.workers.dev",
+    "endpoints": [
+      {
+        "ip": "172.67.176.227",
+        "grade": "B"
+      },
+      {
+        "ip": "2606:4700:3030:0:0:0:6815:5869",
+        "grade": "B"
+      },
+      {
+        "ip": "2606:4700:3033:0:0:0:ac43:b0e3",
+        "grade": "B"
+      },
+      {
+        "ip": "104.21.88.105",
+        "grade": "B"
+      }
+    ],
+    "limitations": [
+      "Summary only; detailed reason for grade not provided",
+      "No independent live TLS retest by summary author"
+    ]
+  },
+  "scope": "Summary transcribed from developer-supplied report PDFs; not a professional audit or certification, not a runtime or application vulnerability assessment. No PDF metadata or opaque reporting identifiers reproduced."
+}

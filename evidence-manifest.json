@@ -1,5 +1,5 @@
 {
-  "scope": "Developer-published public evidence mirror, unsigned. Root evidence pertains to assessed predecessor; candidate folder records later staging disclosure correction.",
+  "scope": "Unsigned developer-published evidence mirror: historical predecessor and staging candidate records, plus production observations from 8 December 2026.",
   "application_sha256": "8a28e2df6d0459e594e51545d4974d65c0b820e56ac4d254a3e8e60806af50fd",
   "application_size_bytes": 5404606,
   "files": [
@@ -10,8 +10,8 @@
     },
     {
       "path": "README.md",
-      "bytes": 4389,
-      "sha256": "e05c2d2b7451f300b904f9b847189bc634c0478020a29386ba9b0319b15f3b04"
+      "bytes": 5011,
+      "sha256": "b16300055f29e7d5c43c984306af266b902a2a9796ca0ba65d2b6317bd19ced9"
     },
     {
       "path": "SECURITY.md",
@@ -25,8 +25,8 @@
     },
     {
       "path": "VERIFY.md",
-      "bytes": 2199,
-      "sha256": "05d0663e41a978a12097c73ac43508a0e0d2762ed177d60e5ef658c21429ebb2"
+      "bytes": 1318,
+      "sha256": "9c428d84e877c57e8d6f6d08ab9b2717a5fc288548404af648c26d42f4206722"
     },
     {
       "path": "assessment/selected-asvs-summary.md",
@@ -35,8 +35,8 @@
     },
     {
       "path": "candidates/disclosure-corrected/README.md",
-      "bytes": 1450,
-      "sha256": "87aa4d8058507a99231e054f03c93aa8dcc46c1cdbaea2f7579341d679a66cae"
+      "bytes": 1537,
+      "sha256": "bbe8b6a66e53d2f3b6b7a6a45e8fe9a6c7c356abe2261c1cdcb16f1b29c1f774"
     },
     {
       "path": "candidates/disclosure-corrected/deployment-confirmation.json",
@@ -87,6 +87,31 @@
       "path": "hosting/ssl-labs.json",
       "bytes": 1080,
       "sha256": "4a95804dd8201b02fa02a6e86f9672a0b748706daeb23fd546dbb95efc4d592e"
+    },
+    {
+      "path": "production/README.md",
+      "bytes": 2101,
+      "sha256": "94af6342a46c1e6a7b1797380f76fe349c1de3c8257d44d59748c7125924cbe3"
+    },
+    {
+      "path": "production/deployment-confirmation.json",
+      "bytes": 1702,
+      "sha256": "6e406cf0fd413241d62b1839ef6378217cc6ff462c3f5776134cf4e178a83422"
+    },
+    {
+      "path": "production/hosting-assessments.json",
+      "bytes": 1998,
+      "sha256": "0e998f703364f92ce921eb521b8425d5cda09144fa831eb932ee860050407fea"
+    },
+    {
+      "path": "production/runtime-network.json",
+      "bytes": 3593,
+      "sha256": "dc06ccb3bb55271026ec027d616df602c042b8398d4cd706a53f71c76c85a112"
+    },
+    {
+      "path": "production/storage-observations.json",
+      "bytes": 1100,
+      "sha256": "5a03d1ebf4291ed5536fff8db759ef2ad0d7baf125bf4cd2710b26e431630ccd"
     },
     {
       "path": "reports/current-findings-summary.json",

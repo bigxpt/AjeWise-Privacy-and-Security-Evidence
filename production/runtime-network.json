@@ -1,0 +1,66 @@
+{
+  "document_type": "Minimised production HAR evidence record; assistant analysis of developer-supplied Chrome capture",
+  "environment": "production",
+  "origin": "https://ajewise.bigxpt.workers.dev",
+  "application_version": "1.5.19 Public Trial, disclosure-corrected",
+  "capture_start_utc": "2026-12-08T19:57:22.000Z",
+  "original_har_sha256": "21fdca9c40251a74aa5508b7b0e10d64c333fb887f4aa7360d136a1c5cdf2663",
+  "original_har_bytes": 7213154,
+  "application_response_sha256": "8a28e2df6d0459e594e51545d4974d65c0b820e56ac4d254a3e8e60806af50fd",
+  "application_response_bytes": 5404606,
+  "local_production_package_application_byte_match": true,
+  "executable_inline_script_csp_hashes": [
+    {
+      "sha256_base64": "ZrodwJIoLtJH20ZyOXB4Q0gW7XfrCaP8JRZvPa1i7mw=",
+      "present_in_response_csp": true
+    },
+    {
+      "sha256_base64": "4MkArEanKAhQXRUq786mYwZyTgSlQjXhk4tgCVkPOQw=",
+      "present_in_response_csp": true
+    },
+    {
+      "sha256_base64": "mFWC6gjHPYsKJMk163HBO8VI/CrQ0v2TG3j91+Jpuso=",
+      "present_in_response_csp": true
+    },
+    {
+      "sha256_base64": "ahQNyxaC/QzUl+GM0gq+Hi92qBBoaOs3zalGiKCJJHc=",
+      "present_in_response_csp": true
+    }
+  ],
+  "recorded_request_count": 1,
+  "recorded_request": {
+    "method": "GET",
+    "url": "https://ajewise.bigxpt.workers.dev/",
+    "status": 200,
+    "request_body_bytes": 0,
+    "post_data_present": false,
+    "query_parameter_count": 0,
+    "request_cookie_count": 0,
+    "response_cookie_count": 0,
+    "response_fetched_via_service_worker": false,
+    "response_security_headers": {
+      "cache-control": "no-store",
+      "content-security-policy": "default-src 'none'; script-src 'sha256-ZrodwJIoLtJH20ZyOXB4Q0gW7XfrCaP8JRZvPa1i7mw=' 'sha256-4MkArEanKAhQXRUq786mYwZyTgSlQjXhk4tgCVkPOQw=' 'sha256-mFWC6gjHPYsKJMk163HBO8VI/CrQ0v2TG3j91+Jpuso=' 'sha256-ahQNyxaC/QzUl+GM0gq+Hi92qBBoaOs3zalGiKCJJHc='; style-src 'unsafe-inline'; font-src data:; img-src data: blob:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'",
+      "content-type": "text/html",
+      "date": "Tue, 08 Dec 2026 19:57:23 GMT",
+      "permissions-policy": "camera=(), microphone=(), geolocation=()",
+      "referrer-policy": "no-referrer",
+      "x-content-type-options": "nosniff",
+      "x-frame-options": "DENY"
+    }
+  },
+  "recorded_additional_requests": 0,
+  "recorded_third_party_destinations": 0,
+  "cloudflare_network_error_reporting_headers_present": true,
+  "operator_checklist": "Developer supplied HAR after requesting a fictional-data exercise; completion and timing of individual actions cannot be established by the HAR itself.",
+  "limitations": [
+    "Single captured initial request; capture end time and exact exercise times are not established.",
+    "No independent reproduction of the operator's exercises; this is not independent professional assurance.",
+    "No conclusions about unrecorded browser, OS, extension or hosting telemetry traffic.",
+    "No proof of universal absence of data transmission or secure deletion.",
+    "Only Public Trial is in scope; private Full Edition and Standalone are excluded.",
+    "Historical OWASP reports assess the predecessor, not this exact production build.",
+    "Separate production storage screenshots supplied subsequently; not synchronized with HAR capture and not proof of persistent behavior."
+  ],
+  "minimisation": "Original response body, user-agent, connection identifiers, IP addresses, trace identifiers and reporting endpoint tokens excluded. Derived record, not raw HAR. Original retained privately."
+}
