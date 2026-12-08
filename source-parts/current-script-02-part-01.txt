@@ -1,0 +1,172 @@
+'use strict';
+const $ = id => document.getElementById(id);
+const DEFAULT = JSON.parse($('data').textContent);
+const baseFindings = JSON.parse($('findingsData').textContent);
+let DATA = DEFAULT, TX = DEFAULT.records, FINDINGS = baseFindings, current=[], exceptionRows=[];
+let active='overview', chartMode='month', flowChartType='bar', compMode='amount', partyMode='all', includeThirdPartyFunds=true, dailyOffset=0, flowAllDates=false, flowAverage=false, flowAverageDays=7, flowSeriesFocus=null, includeInternalTransfers=false;
+const internalTransferClasses=new Set(['OWealth → Wallet','Wallet → OWealth']);
+const passesTransferFilter=r=>includeInternalTransfers||hasExternalCash(r,fiBuild());
+const FLOW_AVG_MIN=1,FLOW_AVG_MAX=365;
+let selectedComposition=null, selectedCompositionNames=null, compositionView="type", compositionDirection="both";
+let compositionAnimations=[];
+let partyListMarkup=null;
+let chartPartyKeys=new Set();
+let monthReconcileSort={key:null,dir:1};
+let selectedMonths=new Set(), chartDateRange=null, monthListMarkup=null, flowPicked=null;
+let chartDateOwner=null;
+const passesMonthSelection=r=>!selectedMonths.size||selectedMonths.has(r.t.slice(0,7));
+function selectedPartyKeys(){return new Set(chartPartyKeys);}
+function syncPartySelection(keys){chartPartyKeys=new Set(keys);}
+function hasChartDate(){return !!chartDateRange||selectedMonths.size>0;}
+function hasChartFilters(){return hasChartDate()||chartPartyKeys.size>0||!!selectedComposition;}
+function passesChartDate(r,skipMonths=false){return (!chartDateRange||(dateOnly(r)>=chartDateRange[0]&&dateOnly(r)<=chartDateRange[1]))&&(skipMonths||passesMonthSelection(r));}
+function effectiveDateRange(){const [f,t]=dateRange();return chartDateRange?[chartDateRange[0]>f?chartDateRange[0]:f,chartDateRange[1]<t?chartDateRange[1]:t]:[f,t];}
+function setChartDate(lo,hi,side=null,owner="flow"){
+ const same=chartDateRange&&chartDateRange[0]===lo&&chartDateRange[1]===hi&&(!side||flowPicked===side);
+ const scroll=$('flowChart').scrollLeft,top=window.scrollY,left=window.scrollX;
+ selectedMonths.clear();chartDateRange=same?null:[lo,hi];flowPicked=same?null:side;chartDateOwner=same?null:owner;
+ if(!side)dailyOffset=0;page=exPage=0;refresh();
+ if(side){$('flowChart').scrollLeft=scroll;window.scrollTo({left,top,behavior:'instant'});}
+}
+function clearChartDates(){const preserve=!!flowPicked,scroll=$('flowChart').scrollLeft;chartDateRange=null;flowPicked=null;chartDateOwner=null;if(!preserve)dailyOffset=0;page=exPage=0;refresh();if(preserve)$('flowChart').scrollLeft=scroll;}
+function clearChartFilters(){selectedMonths.clear();chartDateRange=null;flowPicked=null;chartDateOwner=null;chartPartyKeys.clear();selectedComposition=selectedCompositionNames=null;dailyOffset=0;page=exPage=0;refresh();}
+let partySearchWasActive=false,partySearchSavedScroll=0;
+const partyMobileMedia=window.matchMedia("(max-width:950px)"),partyMobileLimit=12;
+let partyMobileExpanded=false;
+let page=0, exPage=0, exSeverity='all', pending=null, storedActions={};
+const colors=['#17bd94','#6041ad','#43ab97','#9876cf','#F8B27F','#237e89','#9cafbf'];
+const fmt=new Intl.NumberFormat('en-NG',{minimumFractionDigits:2,maximumFractionDigits:2});
+const moneyC=n=>n==null||!Number.isFinite(n)?'Not available':'₦'+fmt.format(n/100);
+const tableMoneyC=n=>n==null||!Number.isFinite(n)?'Not available':fmt.format(n/100);
+const signedC=n=>n==null||!Number.isFinite(n)?'Not available':(n<0?'−':'+')+moneyC(Math.abs(n));
+const shortC=n=>{if(n==null||!Number.isFinite(n))return 'N/A';let x=Math.abs(n)/100,s=x>=1e6?'₦'+(x/1e6).toFixed(2)+'m':x>=1e3?'₦'+(x/1e3).toFixed(x>1e5?0:1)+'k':moneyC(x*100);return (n<0?'-':'')+s};
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const sum=(a,k)=>a.reduce((n,r)=>n+(r[k]||0),0);
+const dateOnly=r=>r.t.slice(0,10);
+const amount=r=>Math.max(r.d,r.c);
+const DATE_FORMATS={'YYYY-MM-DD':'2026-11-27','DD/MM/YYYY':'27/11/2026','MM/DD/YYYY':'11/27/2026','DD-MM-YYYY':'27-11-2026','DD MMM YYYY':'27 Nov 2026','DD MMMM YYYY':'27 November 2026'};
+const DATE_MONTHS=['January','February','March','April','May','June','July','August','September','October','November','December'];
+const DATE_DEFAULT='YYYY-MM-DD';
+let dateDisplayFormat=DATE_DEFAULT;
+try{let saved=localStorage.getItem('financialDashboardDateFormat');if(Object.hasOwn(DATE_FORMATS,saved))dateDisplayFormat=saved}catch(_){}
+function displayDate(value){let s=String(value??''),m=s.match(/^(\d{4})-(\d{2})-(\d{2})$/);if(!m)return s;let [,y,mo,d]=m,month=DATE_MONTHS[+mo-1];if(!month)return s;switch(dateDisplayFormat){case 'DD/MM/YYYY':return `${d}/${mo}/${y}`;case 'MM/DD/YYYY':return `${mo}/${d}/${y}`;case 'DD-MM-YYYY':return `${d}-${mo}-${y}`;case 'DD MMM YYYY':return `${d} ${month.slice(0,3)} ${y}`;case 'DD MMMM YYYY':return `${d} ${month} ${y}`;default:return s}}
+function displayMonth(value){let s=String(value??''),m=s.match(/^(\d{4})-(\d{2})$/);if(!m)return s;let [,y,mo]=m,month=DATE_MONTHS[+mo-1];if(!month)return s;switch(dateDisplayFormat){case 'DD/MM/YYYY':case 'MM/DD/YYYY':return `${mo}/${y}`;case 'DD-MM-YYYY':return `${mo}-${y}`;case 'DD MMM YYYY':return `${month.slice(0,3)} ${y}`;case 'DD MMMM YYYY':return `${month} ${y}`;default:return s}}
+function displayPeriod(s){return String(s??'').length===7?displayMonth(s):displayDate(s)}
+function displayDateText(value){return String(value??'').replace(/(?<![\w-])(\d{4}-\d{2}-\d{2})(?:T(?=\d{2}:\d{2}))?(?![\d-])/g,(_,d)=>displayDate(d)+(_.endsWith('T')?' ':''))}
+function displayTimestamp(value,hideTime=false){let s=String(value??'');return /^\d{4}-\d{2}-\d{2}/.test(s)?displayDate(s.slice(0,10))+(hideTime?'':s.slice(10).replace(/^T/,' ')):s}
+const prettyTime=t=>displayTimestamp(t,DATA.bank==='Zenith Bank'||DATA.bank==='GTBank');
+const datePreviewMarkup=d=>`<span data-display-date="${esc(d)}">${esc(displayDate(d))}</span>`;
+function syncDatePreferenceUI(){if(!DATA.multiLedgers){for(let opt of $('accountFilter').options){if(opt.value==='all'){opt.textContent=otherBank()?ledgerCustomName(multiLedger(0))||DATA.bank+' account':(ledgerCustomName(multiLedger(0))||ledgerCustomName(multiLedger(1)))?[ledgerCustomName(multiLedger(0))||'Wallet',ledgerCustomName(multiLedger(1))||'OWealth'].join(' + '):'Wallet + Savings';continue;}let a=+opt.value;opt.textContent=ledgerCustomName(multiLedger(a))|| (otherBank()?'Imported account only':a===0?'Wallet only':'OWealth only');}}if(DATA.multiLedgers){for(let l of DATA.multiLedgers){let opt=Array.from($('accountFilter').options).find(o=>o.value===String(l.a));if(opt)opt.textContent=displayLedgerName(l);}}let select=$('dashboardDateFormat');if(select)select.value=dateDisplayFormat;let sample=$('dateFormatSample');if(sample)sample.textContent=displayDate('2026-11-27');for(let el of document.querySelectorAll('[data-display-date]'))el.textContent=displayDate(el.dataset.displayDate);let range=$('formattedPostingRange');if(range){let [f,t]=dateRange();range.textContent=displayDate(f)+' – '+displayDate(t)}}
+function saveDatePreference(format){if(!Object.hasOwn(DATE_FORMATS,format))return false;dateDisplayFormat=format;try{localStorage.setItem('financialDashboardDateFormat',format)}catch(_){}syncDatePreferenceUI();return true}
+function changeDatePreference(format){if(!saveDatePreference(format))return;drawInsights();refresh();multiRender();cpRender();}
+const monthEnd=k=>{let y=+k.slice(0,4),m=+k.slice(5,7);return new Date(Date.UTC(y,m,0)).toISOString().slice(0,10)};
+let postingDateMode='range';
+const dateRange=()=>[$('fromDate').value||DATA.periodStart,$('toDate').value||DATA.periodEnd];
+function rebuildPostingYears(){
+ const years=[...new Set(TX.map(r=>dateOnly(r).slice(0,4)).filter(y=>/^\d{4}$/.test(y)))].sort((a,b)=>Number(b)-Number(a));
+ const el=$('postingYear');el.replaceChildren(new Option('All years','all'),...years.map(y=>new Option(String(y),String(y))));
+ el.value='all';
+ $('postingYearBtn').disabled=!years.length;
+}
+function syncPostingDateMode(mode){
+ postingDateMode=mode;
+ for(const [id,m] of [['postingRangeBtn','range'],['postingYearBtn','year']]){const el=$(id);el.classList.toggle('on',m===mode);el.setAttribute('aria-pressed',String(m===mode));}
+ $('postingRangeFields').classList.toggle('hidden',mode!=='range');$('postingYearFields').classList.toggle('hidden',mode!=='year');
+}
+function setPostingRange(from,to){syncPostingDateMode('range');$('fromDate').value=from;$('toDate').value=to;}
+function applyPostingYear(){
+ const y=$('postingYear').value;if(y==='all'){$('fromDate').value=DATA.periodStart;$('toDate').value=DATA.periodEnd;return;}if(!/^\d{4}$/.test(y))return;
+ const lo=y+'-01-01',hi=y+'-12-31';
+ $('fromDate').value=lo<DATA.periodStart?DATA.periodStart:lo;
+ $('toDate').value=hi>DATA.periodEnd?DATA.periodEnd:hi;
+}
+function refreshPostingDate(){selectedMonths.clear();chartDateRange=null;flowPicked=null;chartDateOwner=null;dailyOffset=0;page=exPage=0;refresh();}
+// Display-only ledger names, keyed by immutable physical account identity (not temporary ledger IDs).
+const ledgerNames=new Map();
+function ledgerNameKey(l){return JSON.stringify([!!l.synthetic,l.sourceKey,!!l.pocket]);}
+function ledgerCustomName(l){return l?ledgerNames.get(ledgerNameKey(l))||'':'';}
+function validLedgerName(name){return typeof name==='string'&&name.length<=100&&name.trim()===name&&!/[\x00-\x1f\x7f]/.test(name);}
+function ledgerNameSources(data=DATA){return [...new Map(multiLedgerIds(data).map(a=>multiLedger(a,data)).filter(Boolean).map(l=>[ledgerNameKey(l),l])).values()];}
+function ledgerNamesExport(data=DATA){return ledgerNameSources(data).map(l=>({key:ledgerNameKey(l),name:ledgerCustomName(l)}));}
+function ledgerNameImportPlan(value,data=DATA){if(value===undefined)return {changes:[],skipped:0};if(!Array.isArray(value)||value.length>10000)throw Error('Invalid ledger display names.');let allowed=new Set(ledgerNameSources(data).map(ledgerNameKey)),seen=new Set(),changes=[],skipped=0;for(let x of value){if(!x||typeof x.key!=='string'||x.key.length>2000||!validLedgerName(x.name)||seen.has(x.key))throw Error('Invalid or repeated ledger display name.');seen.add(x.key);if(!allowed.has(x.key)){skipped++;continue;}let old=ledgerNames.get(x.key)||'';if(old!==x.name)changes.push({key:x.key,name:x.name});}return {changes,skipped};}
+function ledgerNamesApply(plan){for(let {key,name} of plan?.changes||[]){if(name)ledgerNames.set(key,name);else ledgerNames.delete(key);}return plan?.changes?.length||0;}
+function ledgerDefaultName(a){return DATA.multiLedgers?.find(l=>l.a===a)?.label??(otherBank()?DATA.bank+' account':a===0?'OPay Wallet':'OPay Savings / OWealth');}
+const cName=a=>ledgerCustomName(multiLedger(a))||DATA.multiLedgers?ledgerLabel(a):ledgerDefaultName(a);
+// Keep register identifiers stable for existing JSON/CSV imports regardless of custom display names.
+const registerLedgerName=a=>ledgerDefaultName(a);
+const priorityRank={CRITICAL:4,HIGH:3,MEDIUM:2,LOW:1,INFO:0,'':0};
+const priorityList=['CRITICAL','HIGH','MEDIUM','LOW'];
+const priorityCounts=(rows)=>priorityList.map(k=>`${rows.filter(r=>r._audit.level===k).length.toLocaleString()} ${k.toLowerCase()}`).join(' · ');
+const riskTag=x=>`<span class="risk-tag ${priorityList.includes(x)?x.toLowerCase():'ok'}">${priorityList.includes(x)?x:'NOT FLAGGED'}</span>`;
+const AUDIT_RULES={criticalRapid:['CRITICAL','Material rapid movement with corroborating indicators'],criticalDuplicate:['CRITICAL','Material repeated posting signature'],criticalInvalid:['CRITICAL','Material invalid movement shape'],minorValueDate:['LOW','Minor posting / value date difference'],minorRunning:['LOW','Minor running balance variance'],largeDebit:['HIGH','Large debit'],largeCredit:['HIGH','Large credit'],rapid:['HIGH','Rapid inflow / outflow'],concentration:['HIGH','Counterparty concentration'],frequency:['HIGH','Frequent counterparty activity needing purpose review'],frequencyContext:['MEDIUM','Frequent counterparty activity with stated purpose'],self:['HIGH','Possible own-account / source-of-funds link'],cluster:['HIGH','Same-day aggregated transfers'],refundDirection:['HIGH','Inconsistent refund posting'],duplicateRef:['HIGH','Repeated reference in same ledger'],invalid:['HIGH','Invalid movement shape'],duplicate:['MEDIUM','Repeated same-day amount'],refund:['MEDIUM','Refund / reversal review'],finance:['MEDIUM','Financing-related receipt'],alias:['MEDIUM','Possible counterparty name variants'],narration:['MEDIUM','Insufficient transfer purpose'],missingRef:['MEDIUM','Missing reference'],valueDate:['MEDIUM','Posting / value date difference'],missingBalance:['MEDIUM','Unreported running balance'],running:['MEDIUM','Running balance variance'],growth:['MEDIUM','Comparable-period turnover growth']};
+const AUDIT_EXPLANATIONS={
+ criticalRapid:['Large receipts were quickly followed by payments, with other review indicators present.','Confirm the source and destination of funds; timing alone does not establish a link.'],
+ criticalDuplicate:['High-value entries share the same reference, account, direction and amount.','Check the original confirmations to establish whether any payment was recorded twice.'],
+ criticalInvalid:['High-value entries have an invalid debit or credit format.','Request the original transaction records to establish the correct amounts.'],
+ minorValueDate:['The date a transaction was recorded differs from its value date by no more than one day.','Confirm whether this is normal processing timing.'],
+ minorRunning:['Small differences were found between recorded and expected running balances.','Confirm the posting order and balance calculation with the provider.'],
+ largeDebit:['Outgoing payments meet or exceed the selected large-payment threshold.','Confirm the purpose, recipient and supporting payment records.'],
+ largeCredit:['Incoming payments meet or exceed the selected large-receipt threshold.','Confirm where the funds came from and why they were received.'],
+ rapid:['Large receipts were followed quickly by substantial outgoing payments.','Confirm the purpose and source of funds; timing alone does not prove the payments are linked.'],
+ concentration:['A significant share of transfers with named senders or recipients involves the following parties.','Confirm their relationship to the account holder and the purpose of the transfers.'],
+ frequency:['These parties exchanged money frequently, with unclear purposes or high concentration.','Confirm the relationship and obtain evidence of the purpose of the transfers.'],
+ frequencyContext:['Repeated transfers meet the frequency and value thresholds, but the group generally has stated purposes.','Check whether the stated purposes are supported by records.'],
+ self:['Some sender or recipient names match all or part of the account holder’s name.','Verify account ownership and trace the original source and use of funds using the other account statements.'],
+ cluster:['Several transfers with the same apparent party and direction occurred on the same day.','Check whether these were separate obligations or instalments.'],
+ refundDirection:['Refunds have unusual debit or credit entries, including possible same-direction entries in both accounts.','Ask the provider to match the original payment, refund and final settlement.'],
+ duplicateRef:['The same transaction reference appears more than once in an account.','Compare the original confirmations to check for duplicate recording.'],
+ invalid:['Some entries have no positive movement, a negative amount, or both a debit and a credit.','Ask the provider to confirm the correct transaction amounts.'],
+ duplicate:['Transfers of the same amount appear on the same day with the same apparent party and direction.','Check receipts and references to determine whether the payments were separate.'],
+ refund:['Refund or reversal entries require confirmation of the final outcome.','Match the original payment, refund and final settlement.'],
+ finance:['Some incoming transfers mention loans or other financing.','Verify the financing agreement and distinguish borrowed funds from income.'],
+ alias:['Some party names contain the same name parts in a different order.','Verify identity before treating them as one person or organisation.'],
+ narration:['Some transfer descriptions do not explain why the money was sent or received.','Obtain a purpose, receipt or other supporting record.'],
+ missingRef:['Some entries have no original transaction reference.','Request the missing references from the provider.'],
+ valueDate:['The date a transaction was recorded differs from its value date by more than one day.','Confirm the reason for the timing difference.'],
+ missingBalance:['Some entries lack a running balance reported by the provider.','Request a complete statement; calculated balances are not original evidence.'],
+ running:['Recorded running balances differ from the amounts expected from preceding entries.','Check the posting order and balance calculation with the provider; differences are not proven losses.'],
+ growth:['Total external money received and paid increased across comparable full calendar months.','Check the reasons for the increase; turnover is not the same as income.']
+};
+const auditCount=(n,word='entry',plural=word==='entry'?'entries':word+'s')=>`${n.toLocaleString()} ${n===1?word:plural}`;
+const auditPct=n=>Number((n*100).toFixed(2))+'%';
+function auditGroupSummary(groups,withShare,byCount=false){let sorted=groups.slice().sort((a,b)=>byCount?b.count-a.count:b.total-a.total),shown=sorted.slice(0,8);return shown.map(g=>`${g.label}: ${moneyC(g.total)} ${g.side==='c'?'received':'paid'} in ${auditCount(g.count,'transfer')}${withShare?` (${(100*g.share).toFixed(1)}% of named ${g.side==='c'?'receipts':'payments'})`:''}`).join('; ')+(sorted.length>shown.length?`; and ${sorted.length-shown.length} more party/direction groups`:'')+'.';}
+function auditComparison(label,actual,reported){if(reported==null)return `${label} total ${moneyC(actual)}; statement summary not provided.`;let gap=actual-reported;return `${label}: ${moneyC(actual)} in entries vs ${moneyC(reported)} in the statement summary${gap?` (${moneyC(Math.abs(gap))} ${gap>0?'higher':'lower'})`:' (matches)'}.`;}
+const AUDIT_DEFAULTS={"exDebit":1000000,"exCredit":2000000,"exPattern":500000,"exMinutes":30,"exRatio":90,"exShare":20,"exFreq":100,"exCluster":4,"exGrowth":100,"exCritical":5000000,"exMinor":10,"exReviewLimit":10};
+let auditSnapshot=null, auditData=null, auditSignature='', auditRuleFilter=new Set(Object.keys(AUDIT_RULES));
+
+function auditNumber(id,min=1,max=Number.MAX_SAFE_INTEGER){return Math.min(max,Math.max(min,AUDIT_DEFAULTS[id]));}
+
+
+
+function getThresholds(){return {debit:Math.round(auditNumber('exDebit',0)*100),credit:Math.round(auditNumber('exCredit',0)*100),pattern:Math.round(auditNumber('exPattern',1)*100),minutes:auditNumber('exMinutes',1,1440),ratio:auditNumber('exRatio',1,100)/100,share:auditNumber('exShare',1,100)/100,frequency:Math.ceil(auditNumber('exFreq',2,100000)),cluster:Math.ceil(auditNumber('exCluster',2,1000)),growth:auditNumber('exGrowth',1,10000)/100,critical:Math.round(auditNumber('exCritical',1)*100),minor:Math.round(auditNumber('exMinor',0)*100),includeInternal:false}}
+function auditName(v){return String(v??'').normalize('NFKC').toUpperCase().replace(/[^\p{L}\p{N}]+/gu,' ').trim().replace(/\s+/g,' ')}
+function auditPartyKey(v){return auditName(v).split(' ').filter(Boolean).sort().join(' ')}
+function auditPurpose(r){let parts=String(r.desc||'').split('|').map(x=>x.trim()).filter(Boolean);if(parts.length>3&&parts.slice(3).some(x=>!/^TO\s|^(?:transfer|payment|fund transfer|n\/a|none|-)$/i.test(x)&&x.length>=4))return true;return /\b(?:invoice|salary|payroll|payment for|rent|loan|gift|refund|purchase|support|school fees|services|parts for)\b/i.test(parts[0]||'')}
+function auditNamed(r){return !r.counterpartyBasis&&r.impact==='external'&&(/^(incoming|outgoing) transfer$/i.test(r.cat)||/^transfer (from|to)\s/i.test(r.desc))&&!!auditName(r.p)&&String(r.p).toLowerCase()!=='unidentified counterparty'}
+function auditOwner(r,data){let owner=auditName(multiLedger(r.a,data).holder||data.name).split(' ').filter(x=>x.length>1), name=auditName(r.p).split(' ');if(owner.length<2)return false;let matches=[...new Set(owner)].filter(x=>name.includes(x));return matches.length>=2&&(matches.length===new Set(owner).size||matches.length===new Set(name).size||String(r.p).includes('/'))}
+function auditRefRows(rows,note=''){return {rows:[...rows],note}}
+const evidencePageSize=25;
+function buildAudit(data,rows,thr,integrity){
+ const hit=new Map(rows.map(r=>[r,{level:'',reasons:[],codes:[]}])) , buckets=new Map(), findings=[], groups=new Map(), named=[], totals={c:0,d:0};
+ const mark=(r,code,reason)=>{let h=hit.get(r);if(!h||h.codes.includes(code))return;h.codes.push(code);h.reasons.push(AUDIT_RULES[code][1]+': '+reason);if(priorityRank[AUDIT_RULES[code][0]]>priorityRank[h.level])h.level=AUDIT_RULES[code][0];if(!buckets.has(code))buckets.set(code,[]);buckets.get(code).push(r)};
+ const finding=(level,title,obs,evidence,action,key)=>findings.push([level,title,obs,evidence,action,key]);
+ const add=(map,key,r)=>{if(!map.has(key))map.set(key,[]);map.get(key).push(r)};
+ const isInternal=r=>integrity.pairs.has(fiRowKey(r))||r.impact==='internal'||r.impact==='pocket';
+ const cleanExternal=r=>!isInternal(r)&&r.impact==='external';
+ for(let r of rows){let eligible=thr.includeInternal||!isInternal(r),desc=String(r.desc||''),refund=/refund|reversal|reversed/i.test(desc+' '+r.cat);
+  if(eligible&&r.d>0&&r.d>=thr.debit)mark(r,'largeDebit','Payment of '+moneyC(r.d)+' meets the '+moneyC(thr.debit)+' threshold'+(isInternal(r)?' (internal transfer)':'')+'.');
+  if(eligible&&r.c>0&&r.c>=thr.credit)mark(r,'largeCredit','Receipt of '+moneyC(r.c)+' meets the '+moneyC(thr.credit)+' threshold'+(isInternal(r)?' (internal transfer)':'')+'.');
+  if(refund)mark(r,'refund','Match original payment, reversal and final settlement.');
+  if(r.c>0&&/\b(?:ease\s?moni|loan|credit facility|borrow(?:ed|ing)?)\b/i.test(desc))mark(r,'finance','Verify financing agreement or source of receipt.');
+  if(!r.ref)mark(r,'missingRef','Original transaction reference absent.');
+  if(r.v&&dateOnly(r)!==String(r.v).slice(0,10))mark(r,Math.abs(Date.parse(dateOnly(r))-Date.parse(String(r.v).slice(0,10)))<=86400000?'minorValueDate':'valueDate','Recorded on '+dateOnly(r)+', but the value date is '+String(r.v).slice(0,10)+'. Confirm the reason for the difference.');
+  if(r.balanceReported===false||r.b==null)mark(r,'missingBalance','Running balance was not reported; reconstructed values are not original evidence.');
+  if(integrity.dupes.has(fiRowKey(r)))mark(r,'duplicateRef','Reference occurs more than once in this ledger; confirm separate postings.');
+  if((!r.c&&!r.d)||(r.c&&r.d)||r.d<0||r.c<0)mark(r,'invalid','The entry does not contain exactly one positive debit or credit. Confirm the original record.');
+  if(auditNamed(r)&&cleanExternal(r)){named.push(r);totals.c+=r.c;totals.d+=r.d;add(groups,auditPartyKey(r.p)+'|'+(r.c?'c':'d'),r);
+   if(!auditPurpose(r)||!auditName(r.p))mark(r,'narration','Name/bank/account details alone do not explain the underlying purpose.');
+  }
+ }
+ // Reuse the financial integrity engine rather than separate balance / reference calculations.
+ for(let x of integrity.run)mark(x.r,Math.abs(x.variance)<=thr.minor?'minorRunning':'running','Reported balance differs from the expected balance by '+moneyC(Math.abs(x.variance))+'. Confirm the posting order; this is not a proven loss.');
+ for(let list of integrity.refs.values()){if(list.length<2)continue;let refund=list.filter(r=>/refund|reversal/i.test(r.desc+' '+r.cat));if(refund.length>1&&new Set(refund.map(r=>r.a)).size>1){for(let r of refund){if(refund.some(x=>x.a!==r.a&&(!DATA.multiLedgers||multiSameOPay(r,x))&&((r.c>0&&x.c===r.c)||(r.d>0&&x.d===r.d))))mark(r,'refundDirection','Same reference and amount posted in the same direction across ledgers. Confirm provider refund 

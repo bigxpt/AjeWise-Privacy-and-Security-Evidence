@@ -1,0 +1,157 @@
+{
+  "captured_utc": "2026-12-08T16:20:12.6503258Z",
+  "origin": "https://ajewise-rc6-test.bigxpt.workers.dev",
+  "scope": "Ordinary HTTP retrieval and byte identity only, not runtime or independent certification",
+  "results": [
+    {
+      "url": "https://ajewise-rc6-test.bigxpt.workers.dev/",
+      "http_status": "200",
+      "curl_exit": 0,
+      "size_bytes": 5403343,
+      "actual_sha256": "5413f1b49e1f9a200309fc392ebc97a772c05747eb582e26ff3c0a6b5092f004",
+      "expected_sha256": "5413f1b49e1f9a200309fc392ebc97a772c05747eb582e26ff3c0a6b5092f004",
+      "match": true,
+      "headers_file": "application.headers.txt"
+    },
+    {
+      "url": "https://ajewise-rc6-test.bigxpt.workers.dev/verify.txt",
+      "http_status": "200",
+      "curl_exit": 0,
+      "size_bytes": 2760,
+      "actual_sha256": "e9e0b6912ef948dfaa21a9ea7bb8d38a1eb756e0721ce86e40ea4d6f5756c976",
+      "expected_sha256": "e9e0b6912ef948dfaa21a9ea7bb8d38a1eb756e0721ce86e40ea4d6f5756c976",
+      "match": true,
+      "headers_file": "verify.txt.headers.txt"
+    },
+    {
+      "url": "https://ajewise-rc6-test.bigxpt.workers.dev/privacy-evidence/",
+      "http_status": "200",
+      "curl_exit": 0,
+      "size_bytes": 20801,
+      "actual_sha256": "9e5a27598943478b7d70d16d6d51520aa711181e4b46b385f375f194dcd231db",
+      "expected_sha256": "9e5a27598943478b7d70d16d6d51520aa711181e4b46b385f375f194dcd231db",
+      "match": true,
+      "headers_file": "privacy-evidence.headers.txt"
+    },
+    {
+      "url": "https://ajewise-rc6-test.bigxpt.workers.dev/privacy-evidence/release-manifest.json",
+      "http_status": "200",
+      "curl_exit": 0,
+      "size_bytes": 16063,
+      "actual_sha256": "bab19089f8f60dd0c8daa2c17aac489b84f613d56468684350b06706da2584f3",
+      "expected_sha256": "bab19089f8f60dd0c8daa2c17aac489b84f613d56468684350b06706da2584f3",
+      "match": true,
+      "headers_file": "privacy-evidence_release-manifest.json.headers.txt"
+    },
+    {
+      "url": "https://ajewise-rc6-test.bigxpt.workers.dev/privacy-evidence/verification-index.json",
+      "http_status": "200",
+      "curl_exit": 0,
+      "size_bytes": 4822,
+      "actual_sha256": "a66260a984796ad6da21245ffb79e8894e51aad92e35367f7f8e11328008df09",
+      "expected_sha256": "a66260a984796ad6da21245ffb79e8894e51aad92e35367f7f8e11328008df09",
+      "match": true,
+      "headers_file": "privacy-evidence_verification-index.json.headers.txt"
+    },
+    {
+      "url": "https://ajewise-rc6-test.bigxpt.workers.dev/privacy-evidence/verification-start.txt",
+      "http_status": "200",
+      "curl_exit": 0,
+      "size_bytes": 2760,
+      "actual_sha256": "e9e0b6912ef948dfaa21a9ea7bb8d38a1eb756e0721ce86e40ea4d6f5756c976",
+      "expected_sha256": "e9e0b6912ef948dfaa21a9ea7bb8d38a1eb756e0721ce86e40ea4d6f5756c976",
+      "match": true,
+      "headers_file": "privacy-evidence_verification-start.txt.headers.txt"
+    },
+    {
+      "url": "https://ajewise-rc6-test.bigxpt.workers.dev/privacy-evidence/ptk-iast.pdf",
+      "http_status": "200",
+      "curl_exit": 0,
+      "size_bytes": 86218,
+      "actual_sha256": "43f1cbfbca7ac733667adb462cf339cb13923cae1dce5fcc7de43267a86a4a50",
+      "expected_sha256": "43f1cbfbca7ac733667adb462cf339cb13923cae1dce5fcc7de43267a86a4a50",
+      "match": true,
+      "headers_file": "privacy-evidence_ptk-iast.pdf.headers.txt"
+    },
+    {
+      "url": "https://ajewise-rc6-test.bigxpt.workers.dev/privacy-evidence/ptk-sast.pdf",
+      "http_status": "200",
+      "curl_exit": 0,
+      "size_bytes": 136081,
+      "actual_sha256": "7d15b630b48398882a2236bebdd1e66fb30b33f0e875fc31c402fd24a7e3a8db",
+      "expected_sha256": "7d15b630b48398882a2236bebdd1e66fb30b33f0e875fc31c402fd24a7e3a8db",
+      "match": true,
+      "headers_file": "privacy-evidence_ptk-sast.pdf.headers.txt"
+    },
+    {
+      "url": "https://ajewise-rc6-test.bigxpt.workers.dev/privacy-evidence/ptk-iast.txt",
+      "http_status": "200",
+      "curl_exit": 0,
+      "size_bytes": 3089,
+      "actual_sha256": "db33a5bdbcd30fcb9c5688c784c8b7b5b524f23dbd789d54bb6908f88160b8c7",
+      "expected_sha256": "db33a5bdbcd30fcb9c5688c784c8b7b5b524f23dbd789d54bb6908f88160b8c7",
+      "match": true,
+      "headers_file": "privacy-evidence_ptk-iast.txt.headers.txt"
+    },
+    {
+      "url": "https://ajewise-rc6-test.bigxpt.workers.dev/privacy-evidence/ptk-sast.txt",
+      "http_status": "200",
+      "curl_exit": 0,
+      "size_bytes": 23034,
+      "actual_sha256": "6aea902ea98bfeb0ff2be280a007a6ab4ea6aa9612efd0cbf6094ab2a34e1082",
+      "expected_sha256": "6aea902ea98bfeb0ff2be280a007a6ab4ea6aa9612efd0cbf6094ab2a34e1082",
+      "match": true,
+      "headers_file": "privacy-evidence_ptk-sast.txt.headers.txt"
+    },
+    {
+      "url": "https://ajewise-rc6-test.bigxpt.workers.dev/privacy-evidence/public-trial-source.html.txt",
+      "http_status": "200",
+      "curl_exit": 0,
+      "size_bytes": 5403343,
+      "actual_sha256": "5413f1b49e1f9a200309fc392ebc97a772c05747eb582e26ff3c0a6b5092f004",
+      "expected_sha256": "5413f1b49e1f9a200309fc392ebc97a772c05747eb582e26ff3c0a6b5092f004",
+      "match": true,
+      "headers_file": "privacy-evidence_public-trial-source.html.txt.headers.txt"
+    },
+    {
+      "url": "https://ajewise-rc6-test.bigxpt.workers.dev/privacy-evidence/tested-rc6-source.html.txt",
+      "http_status": "200",
+      "curl_exit": 0,
+      "size_bytes": 5399578,
+      "actual_sha256": "eac1322846fe478cbd7de74594ceb97be3aa0e5500a83873251904c243d9aa97",
+      "expected_sha256": "eac1322846fe478cbd7de74594ceb97be3aa0e5500a83873251904c243d9aa97",
+      "match": true,
+      "headers_file": "privacy-evidence_tested-rc6-source.html.txt.headers.txt"
+    },
+    {
+      "url": "https://ajewise-rc6-test.bigxpt.workers.dev/privacy-evidence/source-parts/index.txt",
+      "http_status": "200",
+      "curl_exit": 0,
+      "size_bytes": 8194,
+      "actual_sha256": "e2af455ba18de767f14501c98fd5dff2a29762225e49f965d36f949244c55fd2",
+      "expected_sha256": "e2af455ba18de767f14501c98fd5dff2a29762225e49f965d36f949244c55fd2",
+      "match": true,
+      "headers_file": "privacy-evidence_source-parts_index.txt.headers.txt"
+    },
+    {
+      "url": "https://ajewise-rc6-test.bigxpt.workers.dev/privacy-evidence/source-parts/current-script-02-part-01.txt",
+      "http_status": "200",
+      "curl_exit": 0,
+      "size_bytes": 24000,
+      "actual_sha256": "974dfe6eb28493f4be9a13094f22d404ff92f3a0209d1a2f6d3fbcb99c0dffd9",
+      "expected_sha256": "974dfe6eb28493f4be9a13094f22d404ff92f3a0209d1a2f6d3fbcb99c0dffd9",
+      "match": true,
+      "headers_file": "privacy-evidence_source-parts_current-script-02-part-01.txt.headers.txt"
+    },
+    {
+      "url": "https://ajewise-rc6-test.bigxpt.workers.dev/privacy-evidence/public-verification-pack.zip",
+      "http_status": "200",
+      "curl_exit": 0,
+      "size_bytes": 6054842,
+      "actual_sha256": "08d4eda34afe3b76e375ba2fde813c5a4f3612c9aa2ccd0cb53a6373322959ca",
+      "expected_sha256": "08d4eda34afe3b76e375ba2fde813c5a4f3612c9aa2ccd0cb53a6373322959ca",
+      "match": true,
+      "headers_file": "privacy-evidence_public-verification-pack.zip.headers.txt"
+    }
+  ]
+}

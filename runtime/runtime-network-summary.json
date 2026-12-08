@@ -1,0 +1,45 @@
+{
+  "scope": "Developer/user-operated Chrome HAR for staging Public Trial; reviewed from supplied file; not an independent live test or certification.",
+  "origin": "https://ajewise-rc6-test.bigxpt.workers.dev/",
+  "request_started_utc": "2026-12-08T16:59:18.212Z",
+  "recorded_entries": 1,
+  "methods": {
+    "GET": 1
+  },
+  "external_http_destinations": [],
+  "request_body_bytes": 0,
+  "query_parameters": [],
+  "request_cookies": 0,
+  "response_cookies": 0,
+  "recorded_websocket_connections": 0,
+  "initial_response_fetched_via_service_worker": false,
+  "application_response_bytes": 5403343,
+  "application_response_sha256": "5413f1b49e1f9a200309fc392ebc97a772c05747eb582e26ff3c0a6b5092f004",
+  "original_har_sha256": "711f0e113aa0f48909569aca4fb590121c45a90378242a4e00a833e7af908d02",
+  "sanitisation": {
+    "removed_fields": [
+      "entry.serverIPAddress",
+      "entry.connection",
+      "entry._connectionId",
+      "request.headers.accept-encoding",
+      "request.headers.accept-language",
+      "request.headers.priority",
+      "request.headers.sec-ch-ua",
+      "request.headers.sec-ch-ua-mobile",
+      "request.headers.sec-ch-ua-platform",
+      "request.headers.user-agent",
+      "response.headers.cf-ray",
+      "response.headers.report-to",
+      "response.headers.server-timing"
+    ],
+    "public_application_response_body_preserved": true
+  },
+  "limitations": [
+    "HAR contains only the initial document request. No independently recorded end time or action timeline; cannot establish monitoring duration or that every exercise is captured.",
+    "User reported completing the nine exercises in the preceding checklist; no separate timestamped log of individual actions supplied.",
+    "HAR does not establish storage contents, service worker registration, browser-wide/background activity, blocked attempts, secure erasure, or absence of all possible transmission routes.",
+    "Staging evidence only, not permanent production origin.",
+    "No independent professional audit or OWASP certification."
+  ],
+  "sanitised_har_sha256": "4a60bdcdde1642502787db394063a6c1c02ad38e052f07594e5e25c60104f9a6"
+}

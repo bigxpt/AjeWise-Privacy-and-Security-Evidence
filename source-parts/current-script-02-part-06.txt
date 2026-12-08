@@ -1,0 +1,173 @@
+ementNS(ns,tag);for(const [key,value] of Object.entries(attrs))node.setAttribute(key,String(value));return node;};
+ const textNode=(tag,cls,text)=>{const node=document.createElement(tag);node.className=cls;node.textContent=text;return node;};
+ if(!arr.length){svg.replaceChildren(svgNode('circle',{cx:80,cy:80,r:56,fill:'none',stroke:'#e8edf2','stroke-width':10}));legend.replaceChildren(textNode('span','muted','No entries match these filters.'));$('donutCenter').textContent='0';$('donutLabel').textContent=compMode==='count'?'total entries':'total posted amount';$('compHint').textContent='No entries match these filters.';return}
+ let selected=arr.find(q=>q.name===selectedComposition),part=selected||null;
+ $('donutCenter').textContent=compMode==='count'?(part?part.count:totalEntries).toLocaleString():shortC(part?part.amount:totalAmount);
+ $('donutLabel').textContent=compMode==='count'?(part?'selected entries':'total entries'):(part?'selected amount':'total posted amount');
+ let angles=arcWidths(arr,metric),start=-90,arcs=document.createDocumentFragment(),leg=document.createDocumentFragment();
+ for(let i=0;i<arr.length;i++){
+  const q=arr[i],color=compositionColor(q.key),chosen=q.name===selectedComposition,dim=false;
+  const entryShare=totalEntries?100*q.count/totalEntries:0,amountShare=totalAmount?100*q.amount/totalAmount:0,pct=metric==='count'?entryShare:amountShare;
+  const end=start+angles[i];
+  arcs.append(svgNode('path',{class:'donut-part '+(chosen?'selected':''),'data-comp':q.name,d:arcLine(80,80,56,start,end),fill:'none',stroke:color,'stroke-width':chosen?13:11,'stroke-linecap':'round',opacity:dim?.36:1,tabindex:0,role:'button','aria-pressed':chosen,'aria-label':`${q.name}: ${q.count} transactions, ${moneyC(q.amount)}`}));
+  const b=document.createElement('button');b.type='button';b.className='comp-item '+(chosen?'chosen':'')+' '+(dim?'dim':'');b.dataset.comp=q.name;b.setAttribute('aria-pressed',String(chosen));
+  const dot=document.createElement('i');dot.className='dcolor';dot.style.background=color;
+  b.append(dot,textNode('span','comp-name',q.name),textNode('b','comp-share',(pct>0&&pct<.1?'<0.1':pct.toFixed(1))+'%'),textNode('small','comp-detail',`${q.count.toLocaleString()} entries · ${shortC(q.amount)}`));leg.append(b);
+  start=end+14.5;
+ }
+ svg.replaceChildren(arcs);legend.replaceChildren(leg);
+ const hint=$('compHint');if(hint){const bold=document.createElement('b');bold.textContent=selectedComposition?`Filtered to ${selectedComposition}.`:`Viewing by ${compMode==='count'?'entry count':'posted amount'}.`;hint.replaceChildren(bold,document.createTextNode(selectedComposition?' Other chart segments remain for comparison; click selected segment to clear, or use Clear composition.':' Click a rounded arc or its legend to filter all linked charts and transaction tables.'));}
+ const by=new Map(arr.map(q=>[q.name,q]));
+ for(const el of [...svg.querySelectorAll('[data-comp]'),...legend.querySelectorAll('[data-comp]')]){
+  let q=by.get(el.dataset.comp);bindTip(el,tipContent(q.name,[['Entries',q.count.toLocaleString()],['Posted credits',moneyC(q.c)],['Posted debits',moneyC(q.d)],['Total posted amount',moneyC(q.amount)],['Share of entries',((q.count/Math.max(1,totalEntries))*100).toFixed(2)+'%'],['Share of amount',((q.amount/Math.max(1,totalAmount))*100).toFixed(2)+'%']],'Selection filters linked charts; exact posted amounts shown.'));
+  const toggle=()=>{if(selectedComposition===q.name){selectedComposition=null;selectedCompositionNames=null}else{selectedComposition=q.name;selectedCompositionNames=q.names}page=exPage=0;refresh()};el.addEventListener('click',toggle);
+  if(el.tagName.toLowerCase()==='path')el.addEventListener('keydown',ev=>{if(ev.key==='Enter'||ev.key===' '){ev.preventDefault();toggle()}})
+ }
+}
+
+function capturePartyPosition(){
+ const list=$('partyBars'),bounds=list.getBoundingClientRect();
+ const anchor=[...list.querySelectorAll('[data-party]:not(.party-search-excluded)')].find(row=>{
+  const r=row.getBoundingClientRect();return r.bottom>Math.max(bounds.top,0)&&r.top<Math.min(bounds.bottom,window.innerHeight);
+ });
+ return {top:list.scrollTop,pageX:window.scrollX,pageY:window.scrollY,anchor,anchorTop:anchor?.getBoundingClientRect().top};
+}
+function restorePartyPosition(saved){
+ if(!saved||active!=='overview')return;
+ const list=$('partyBars');list.scrollTop=saved.top;
+ // Keep the same visible row at the same screen position even if linked charts resize.
+ if(saved.anchor?.isConnected){
+  const delta=saved.anchor.getBoundingClientRect().top-saved.anchorTop;
+  if(Math.abs(delta)>.5)window.scrollBy({top:delta,behavior:'instant'});
+ }else window.scrollTo({left:saved.pageX,top:saved.pageY,behavior:'instant'});
+}
+function setPartySelection(next){
+ const saved=active==='overview'?capturePartyPosition():null;
+ syncPartySelection(next instanceof Set?next:new Set(next==='all'?[]:[next]));page=exPage=0;
+ getTooltip().classList.add('hidden');
+ refresh();restorePartyPosition(saved);
+}
+function applyPartyNameSearch(userInput=false){
+ const input=$('partyNameSearch'),list=$('partyBars');
+ const normalize=value=>String(value||'').normalize('NFKD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim().replace(/\s+/g,' ');
+ const query=normalize(input.value),tokens=query?query.split(' '):[];
+ if(userInput&&query&&!partySearchWasActive)partySearchSavedScroll=list.scrollTop;
+ const rows=[...list.querySelectorAll('[data-party]')];let matches=0,shown=0;
+ const limited=partyMobileMedia.matches&&!partyMobileExpanded;
+ for(const row of rows){const name=normalize(row.querySelector('.party-name-text')?.textContent);const matchesSearch=tokens.every(token=>name.includes(token));if(matchesSearch)matches++;const visible=matchesSearch&&(!limited||matches<=partyMobileLimit);row.classList.toggle('party-search-excluded',!visible);if(visible)shown++;}
+ const toggle=$('partyMobileToggle');
+ toggle.classList.toggle('hidden',!partyMobileMedia.matches||matches<=partyMobileLimit);
+ toggle.setAttribute('aria-expanded',String(partyMobileMedia.matches&&partyMobileExpanded));
+ toggle.textContent=partyMobileExpanded?'Show first 12':`Show all (${matches.toLocaleString()})`;
+ let empty=$('partySearchEmpty');
+ if(query&&rows.length&&!matches){if(!empty){empty=document.createElement('div');empty.id='partySearchEmpty';empty.className='empty';empty.textContent='No counterparties match your search. Try another name.';list.appendChild(empty);}empty.classList.remove('hidden');}
+ else if(empty)empty.classList.add('hidden');
+ $('partySearchCount').textContent=(shown<matches?`${shown.toLocaleString()} of ${matches.toLocaleString()} shown${query?' · '+rows.length.toLocaleString()+' total':''}`:query?`${matches.toLocaleString()} of ${rows.length.toLocaleString()}`:`${rows.length.toLocaleString()} counterparties`);
+ $('clearPartySearch').classList.toggle('hidden',!input.value);
+ if(userInput){if(query)list.scrollTop=0;else if(partySearchWasActive)list.scrollTop=partySearchSavedScroll;}
+ partySearchWasActive=!!query;
+}
+// Counterparty comparison has exactly one allocation-aware snapshot per live-filter refresh.
+// Local direction buttons are presentation only: they never fetch or reclassify source postings.
+let partyComparisonSnapshot=null;
+function buildPartyComparison(){
+ const cache=fiBuild(),includeThird=includeThirdPartyFunds,includeOwn=includeInternalTransfers;
+ const eligible=getFiltered({skipParty:true,includeMatched:true}).flatMap(r=>{
+  const retained=fiVisibleAllocations([r],cache,includeThird).filter(x=>includeOwn||!cashMovementKind(x,cache));
+  return retained.filter(x=>x.c||x.d).map(x=>({key:auditPartyKey(x.p),name:String(x.p||'Unidentified counterparty').trim().replace(/\s+/g,' '),c:x.c,d:x.d,ref:x.ref,date:dateOnly(x),time:x.timeKnown===false?null:(String(x.t||'').match(/^\d{4}-\d{2}-\d{2}T(\d{2}:\d{2}:\d{2})/)?.[1]??null),purpose:FI_CATS[fiCategory(x,cache)]||'Unclassified — review',allocated:!!x._allocation,source:x}));
+ });
+ const by=new Map();
+ for(const r of eligible){let q=by.get(r.key)||{key:r.key,name:r.name,c:0,d:0,nc:0,nd:0,count:0,refs:new Set()};q.c+=r.c;q.d+=r.d;q.count++;if(r.c)q.nc++;if(r.d)q.nd++;if(r.ref)q.refs.add(r.ref);by.set(r.key,q)}
+ return {data:DATA,includeThird,includeOwn,by,eligible};
+}
+function drawParty(reuseSnapshot=false){
+ const netMode=partyMode==='net';
+ for(const [id,mode] of [['partyAll','all'],['partyIn','in'],['partyOut','out'],['partyNet','net']])$(id).setAttribute('aria-pressed',String(partyMode===mode));
+ if(!reuseSnapshot||!partyComparisonSnapshot||partyComparisonSnapshot.data!==DATA||partyComparisonSnapshot.includeThird!==includeThirdPartyFunds||partyComparisonSnapshot.includeOwn!==includeInternalTransfers)partyComparisonSnapshot=buildPartyComparison();
+ const base=partyComparisonSnapshot;
+ const eligible=base.eligible.filter(r=>partyMode==='in'?r.c:partyMode==='out'?r.d:true);
+ // All and Net share the very same per-counterparty credit/debit totals; directional modes are projections only.
+ const by=partyMode==='in'||partyMode==='out'?new Map([...base.by].filter(([,q])=>partyMode==='in'?q.c:q.d).map(([k,q])=>[k,{...q,c:partyMode==='in'?q.c:0,d:partyMode==='out'?q.d:0,count:partyMode==='in'?q.nc:q.nd,nc:partyMode==='in'?q.nc:0,nd:partyMode==='out'?q.nd:0,refs:new Set(eligible.filter(r=>r.key===k&&r.ref).map(r=>r.ref))}])):base.by;
+ const magnitude=q=>netMode?Math.abs(q.c-q.d):q.c+q.d;
+ let ranked=[...by.values()].sort((x,y)=>magnitude(y)-magnitude(x)||x.name.localeCompare(y.name));
+ const totalC=sum(eligible,'c'),totalD=sum(eligible,'d'),totalMagnitude=ranked.reduce((n,q)=>n+magnitude(q),0),top=Math.max(1,...ranked.map(x=>netMode?magnitude(x):Math.max(x.c,x.d)));
+ const signedMoney=v=>v<0?'−'+moneyC(-v):v>0?'+'+moneyC(v):moneyC(0);
+ const netColor=v=>v>0?'#009d7c':v<0?'#7053B8':'#8194a6';
+ // The summary follows the recipient filter; comparison rows and their scale do not.
+ const selected=selectedPartyKeys();
+ const downloadKeys=awcpSelectedKeys(),matchingKeys=new Set(base.eligible.filter(r=>downloadKeys.has(r.key)).map(r=>r.key)),available=matchingKeys.size>0;
+ const exportPanel=$('awcpExportPanel');exportPanel.hidden=downloadKeys.size===0;$('awcpDownload').disabled=!available;
+ if(!downloadKeys.size){$('awcpExportOptions').open=false;$('awcpShareNarrations').checked=false;}
+ const selectionLabel=`${downloadKeys.size} selected ${downloadKeys.size===1?'counterparty':'counterparties'}`;
+ $('awcpDownloadScope').textContent=available?`${selectionLabel} · ${matchingKeys.size<downloadKeys.size?matchingKeys.size+' with matching entries · ':''}Money in & out`:`${selectionLabel} · No entries match the current filters`;
+ const summary=selected.size?[...selected].reduce((acc,key)=>{const q=by.get(key);if(q){acc.c+=q.c;acc.d+=q.d;acc.nc+=q.nc;acc.nd+=q.nd;}return acc;},{c:0,d:0,nc:0,nd:0}):{c:totalC,d:totalD,nc:eligible.filter(r=>r.c).length,nd:eligible.filter(r=>r.d).length};
+ const totals=$('partyTotals');
+ totals.setAttribute('aria-label',!selected.size?'Totals for all matching counterparties':selected.size===1?'Totals for selected recipient: '+(by.get([...selected][0])?.name||$('partyFilter').selectedOptions[0]?.textContent):'Combined totals for '+selected.size+' selected recipients');
+ totals.title=totals.getAttribute('aria-label');
+ const net=summary.c-summary.d;
+ totals.innerHTML=`<div class="beneficiary-summary-box credit"><span class="total-label">Incoming payers / credits</span><strong>${moneyC(summary.c)}</strong><small>${summary.nc.toLocaleString()} posted credits</small></div><div class="beneficiary-summary-box debit"><span class="total-label">Outgoing payees / debits</span><strong>${moneyC(summary.d)}</strong><small>${summary.nd.toLocaleString()} posted debits</small></div><div class="beneficiary-summary-box net ${net>0?'positive':net<0?'negative':'neutral'}"><span class="total-label">Net</span><strong>${moneyC(net)}</strong><small>Credits less debits</small></div>`;
+ const mini=v=>v>1e8?'₦'+(v/1e8).toFixed(2)+'m':v>1e5?'₦'+(v/1e5).toFixed(1)+'k':moneyC(v);
+ const markup=ranked.map((q,index)=>{let balance=q.c-q.d,pct=magnitude(q)*100/Math.max(1,totalMagnitude);
+  if(netMode)return `<button class="party-row" data-party="${esc(q.key)}" data-credit-kobo="${q.c}" data-debit-kobo="${q.d}" data-net-kobo="${balance}" aria-pressed="false"><div class="phead"><span class="party-name"><span class="party-name-text">${esc(q.name)}</span></span><b style="color:${netColor(balance)}">${signedMoney(balance)}</b></div><small>${q.count.toLocaleString()} postings • ${pct.toFixed(2)}% of absolute net movement</small><div class="pairline"><span>Net</span><div class="party-track"><span style="width:${balance?Math.max(1.5,100*Math.abs(balance)/top):0}%;background:${netColor(balance)}"></span></div><b style="color:${netColor(balance)}">${balance<0?'−':balance>0?'+':''}${mini(Math.abs(balance))}</b></div><small>Credits ${moneyC(q.c)} · Debits ${moneyC(q.d)}</small><span class="party-rank" aria-label="Serial number ${index+1}">#${index+1}</span></button>`;
+  return `<button class="party-row" data-party="${esc(q.key)}" data-credit-kobo="${q.c}" data-debit-kobo="${q.d}" data-net-kobo="${balance}" aria-pressed="false"><div class="phead"><span class="party-name"><span class="party-name-text">${esc(q.name)}</span></span><b>${moneyC(q.c+q.d)}</b></div><small>${q.count.toLocaleString()} postings • ${pct.toFixed(2)}% of chart movement</small>`+
+  (partyMode==='out'?'':`<div class="pairline"><span>Credit</span><div class="party-track"><span style="width:${q.c?Math.max(1.5,100*q.c/top):0}%;background:#17bd94"></span></div><b>${moneyC(q.c)}</b></div>`)+
+  (partyMode==='in'?'':`<div class="pairline"><span>Debit</span><div class="party-track"><span style="width:${q.d?Math.max(1.5,100*q.d/top):0}%;background:#7053B8"></span></div><b>${moneyC(q.d)}</b></div>`)+(partyMode==='all'?`<small class="party-exact-net">Net (credits less debits): <b style="color:${netColor(balance)}">${signedMoney(balance)}</b></small>`:'')+`<span class="party-rank" aria-label="Serial number ${index+1}">#${index+1}</span></button>`}).join('')||'<div class="empty">No matching counterparties. Try All, another direction or clear the category filter.</div>';
+ const list=$('partyBars'),rebuild=partyListMarkup!==markup;
+ if(rebuild){const scroll=list.scrollTop;list.innerHTML=markup;partyListMarkup=markup;list.scrollTop=scroll;}
+ for(const row of list.querySelectorAll('[data-party]')){const chosen=selected.has(row.dataset.party);row.classList.toggle('selected',chosen);row.classList.toggle('party-dim',selected.size>0&&!chosen);row.setAttribute('aria-pressed',String(chosen));}
+ const scope=$('partyScope');scope.textContent=!selected.size?`COMPARISON — ${eligible.length.toLocaleString()} POSTINGS · ALL MATCHING COUNTERPARTIES`:`TOTALS — ${selected.size===1?'SELECTED RECIPIENT':selected.size+' SELECTED RECIPIENTS'} · LIST — ALL MATCHING COUNTERPARTIES (${eligible.length.toLocaleString()} POSTINGS)`;scope.classList.add('context');$('partyScope').textContent+=' • '+(includeInternalTransfers?'ALL POSTED MOVEMENTS':'IDENTIFIED OWN-FUND MOVEMENTS EXCLUDED');$('partyScope').textContent+=' • THIRD-PARTY FUNDS '+(includeThirdPartyFunds?'INCLUDED':'EXCLUDED')+' • POSSIBLE NAME VARIANTS GROUPED; VERIFY IDENTITY';
+ if(netMode)scope.textContent+=' • NET = SAME FILTERED CREDITS LESS SAME FILTERED DEBITS AS ALL · RANKED BY ABSOLUTE NET AMOUNT';
+ if(rebuild)for(const el of list.querySelectorAll('[data-party]')){
+  let q=by.get(el.dataset.party);bindTip(el,tipContent(q.name,[['Incoming credits',moneyC(q.c)],['Credit entries',q.nc.toLocaleString()],['Outgoing debits',moneyC(q.d)],['Debit entries',q.nd.toLocaleString()],...(netMode?[['Net (credits less debits)',signedMoney(q.c-q.d)],['Share of absolute net movement',(magnitude(q)*100/Math.max(1,totalMagnitude)).toFixed(2)+'%']]:[['Total share',((q.c+q.d)*100/Math.max(1,totalC+totalD)).toFixed(2)+'%']]),['Average per posting',moneyC((q.c+q.d)/Math.max(1,q.count))],['Distinct source references',q.refs.size.toLocaleString()]],'For airtime, identifiable phone numbers come from the source narration.'));
+  el.addEventListener('click',ev=>{const keys=selectedPartyKeys();if(ev.ctrlKey||ev.metaKey){if(keys.has(q.key))keys.delete(q.key);else keys.add(q.key);}else{const wasOnly=keys.size===1&&keys.has(q.key);keys.clear();if(!wasOnly)keys.add(q.key);}setPartySelection(keys);});
+ }
+ applyPartyNameSearch();
+}
+function ensureHighlightedMonthsVisible(){
+ if(chartMode!=='day'||flowAllDates||(!selectedMonths.size&&!(flowPicked&&chartDateRange)))return;
+ const dates=[...new Set(getFiltered(flowPicked&&chartDateRange?{skipChartDate:true}:{skipMonths:true}).map(dateOnly))].sort();
+ const end=dates.length-Math.min(Math.max(0,dates.length-48),dailyOffset), visible=new Set(dates.slice(Math.max(0,end-48),end));
+ if(dates.some(k=>(flowPicked&&chartDateRange?k>=chartDateRange[0]&&k<=chartDateRange[1]:selectedMonths.has(k.slice(0,7)))&&!visible.has(k)))flowAllDates=true;
+}
+function setMonthSelection(next,owner="months"){
+ const scroller=$('monthCards').closest('.overview-month-scroll'),scroll=scroller.scrollTop,top=window.scrollY,left=window.scrollX;
+ selectedMonths=new Set(next);chartDateRange=null;flowPicked=null;chartDateOwner=selectedMonths.size?owner:null;page=exPage=0;ensureHighlightedMonthsVisible();getTooltip().classList.add('hidden');
+ refresh();scroller.scrollTop=scroll;window.scrollTo({left,top,behavior:'instant'});
+}
+function drawMonthTable(){
+ const include=includeInternalTransfers;
+ const scroller=$('monthCards').closest('.overview-month-scroll'),savedScroll=scroller.scrollTop;
+ $('monthTransferNote').textContent=(include?'Displayed movement includes own-fund transfers.':'Displayed movement excludes identified own-fund transfers.')+(includeThirdPartyFunds?' Third-party funds included.':' Third-party funds excluded from displayed movement.')+' Actual ledger reconciliation and balances retain original postings. Combined balances require common date coverage; OPay pocket adjustments apply only to its savings ledger.';
+ const [f,t]=dateRange(),[rf,rt]=effectiveDateRange(),which=$('accountFilter').value;const comparisonRows=analyticalCashRows(getFiltered({skipChartDate:true,includeMatched:true}));const months=[...new Set(TX.filter(r=>dateOnly(r)>=f&&dateOnly(r)<=t).map(r=>r.t.slice(0,7)))].sort();
+ const content=[],cards=[];
+ for(const m of months){let from=m+'-01',to=monthEnd(m);if(from<f)from=f;if(to>t)to=t;
+  let summary={m,opening:0,credit:0,debit:0,net:0,close:0,variance:0,count:0,wallet:null,savings:null};
+  for(const a of multiLedgerIds()){
+   if(which!=='all'&&+which!==a)continue;
+   const ledger=multiLedger(a);if(DATA.multiLedgers&&(ledger.start>to||ledger.end<from))continue;
+   const rows=TX.filter(r=>r.a===a&&dateOnly(r)>=from&&dateOnly(r)<=to);if(DATA.balanceMeta&&!DATA.balanceMeta[a])continue;
+   const open=getLedgerBalance(a,DATA.multiLedgers&&ledger.start>from?ledger.start:from,true),close=getLedgerBalance(a,DATA.multiLedgers&&ledger.end<to?ledger.end:to),credit=sum(rows,'c'),debit=sum(rows,'d');
+   const movementRows=comparisonRows.filter(r=>r.a===a&&dateOnly(r)>=from&&dateOnly(r)<=to);
+   const moveCredit=sum(movementRows,'c'),moveDebit=sum(movementRows,'d')-(multiLedger(a).pocket?sum(movementRows.filter(r=>r.impact==='pocket'),'d'):0);
+   const pocket=multiLedger(a).pocket?sum(rows.filter(r=>r.impact==='pocket'),'d'):0,adj=debit-pocket,diff=open===null||close===null?null:open+credit-adj-close;
+   summary.opening=summary.opening===null||open===null?null:summary.opening+open;summary.credit+=moveCredit;summary.debit+=moveDebit;summary.net+=moveCredit-moveDebit;summary.close=summary.close===null||close===null?null:summary.close+close;summary.variance=summary.variance===null||diff===null?null:summary.variance+diff;summary.count+=rows.length;summary.movementCount=(summary.movementCount||0)+movementRows.length;summary.actualCredit=(summary.actualCredit||0)+credit;summary.actualDebit=(summary.actualDebit||0)+adj;
+   (summary.ledgers??=[]).push({a,open,close,credit,debit:adj,pocket,diff,n:rows.length});
+       if((!selectedMonths.size||selectedMonths.has(m))&&from<=rt&&to>=rf){
+     let rfrom=from<rf?rf:from,rto=to>rt?rt:to;if(DATA.multiLedgers){if(rfrom<ledger.start)rfrom=ledger.start;if(rto>ledger.end)rto=ledger.end;if(rfrom>rto)continue;}
+     const rr=rows.filter(r=>dateOnly(r)>=rfrom&&dateOnly(r)<=rto), ro=getLedgerBalance(a,rfrom,true),rc=getLedgerBalance(a,rto),rcr=sum(rr,'c'),rd=sum(rr,'d')-(multiLedger(a).pocket?sum(rr.filter(r=>r.impact==='pocket'),'d'):0),rv=ro===null||rc===null?null:ro+rcr-rd-rc;
+     content.push({month:m,ledger:ledgerLabel(a),opening:ro,credits:rcr,debits:rd,net:rcr-rd,closing:rc,variance:rv,html:`<tr class="clickable" data-month="${m}" tabindex="0" role="button"><td>${esc(displayMonth(m))}<div class="micro">${esc(ledgerLabel(a))}</div></td><td class="num" data-label="Opening">${moneyC(ro)}</td><td class="num" data-label="Credits" style="color:#0a9e7c">${moneyC(rcr)}</td><td class="num" data-label="Adjusted debits">${moneyC(rd)}</td><td class="num" data-label="Net">${signedC(rcr-rd)}</td><td class="num" data-label="Closing"><b>${moneyC(rc)}</b></td><td class="num" data-label="Bridge variance">${rv===null?'Not available':Math.abs(rv)<=1?'—':signedC(rv)}</td></tr>`});
+    }
+  }
+  if(DATA.multiLedgers){summary.opening=multiBalanceTotal(which,from,true);summary.close=multiBalanceTotal(which,to);summary.variance=summary.opening===null||summary.close===null||!multiPeriodGroups(which).every(ls=>multiContinuous(ls,from,to))?null:summary.opening+(summary.actualCredit||0)-(summary.actualDebit||0)-summary.close;}
+  if(summary.movementCount)cards.push(summary);
+ }
+  if(monthReconcileSort.key){const {key,dir}=monthReconcileSort;content.sort((a,b)=>{const x=a[key],y=b[key];if(x==null||y==null)return x==null?(y==null?0:1):-1;return dir*(key==='month'?(x.localeCompare(y)||a.ledger.localeCompare(b.ledger,undefined,{numeric:true,sensitivity:'base'})):x-y);});}
+ for(const th of document.querySelectorAll('[data-month-sort]')){const on=monthReconcileSort.key===th.dataset.monthSort;th.setAttribute('aria-sort',on?(monthReconcileSort.dir===1?'ascending':'descending'):'none');th.querySelector('.sort-arrow').textContent=on?(monthReconcileSort.dir===1?'↑':'↓'):'⇅';}
+ $('monthBody').innerHTML=content.map(x=>x.html).join('')||'<tr><td colspan="7">No monthly positions in this date window.</td></tr>';
+ const markup=cards.map(q=>`<button class="period-row" data-month="${esc(q.m)}" type="button" aria-label="Select ${esc(displayMonth(q.m))} monthly movement" aria-pressed="false"><span class="period-name">${esc(displayMonth(q.m))}</span><span><span class="period-label">Credits</span><strong class="period-money" style="color:#079d7b">${shortC(q.credit)}</strong></span><span><span class="period-label">Debits*</span><strong class="period-money" style="color:#6f50b3">${shortC(q.debit)}</strong></span><span><span class="period-label">Closing</span><strong class="period-money">${shortC(q.close)}</strong></span></button>`).join('')||'<div class="empty">No months match the current filters.</div>';
+ const monthList=$('monthCards'),rebuild=monthListMarkup!==markup;
+ if(rebuild){monthList.innerHTML=markup;monthListMarkup=markup;}
+ for(const el of monthList.querySelectorAll('[data-month]')){const chosen=selectedMonths.has(el.dataset.month)||!!chartDateRange&&el.dataset.month>=chartDateRange[0].slice(0,7)&&el.dataset.month<=chartDateRange[1].slice(0,7);el.classList.toggle('selected',chosen);el.classList.toggle('month-dim',hasChartDate()&&!chosen);el.setAttribute('aria-pressed',String(chosen));}
+ const clear=$('clearMonths');clear.classList.toggle('hidden',!hasChartDate());clear.textContent=selectedMonths.size>1?'× Clear months ('+selectedMonths.size+')':'× Clear month';
+ scopeTag('monthScope',{independent:true});
+ $('monthScope').textContent=(selectedMonths.size?'SELECTED '+selectedMonths.size+' OF '+cards.length+' MONTHS · ALL MONTHS SHOWN FOR COMPA

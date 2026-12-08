@@ -1,0 +1,78 @@
+))return;fiRender();multiRender();cpRender();};
+function navigatePendingDestination(id,account=null){
+  if(!id)return;
+  if(listReviewActive){listReviewPause();listReviewOriginal.refresh();}
+  // The user has explicitly resolved the prompt. Bypass the legacy selected-file guard once.
+  active=id;listReviewOriginal.switchTab(id);if(id==='overview')refresh();
+  if(account!==null&&[...$('accountFilter').options].some(o=>o.value===String(account))){$('accountFilter').value=String(account);$('accountFilter').dispatchEvent(new Event('change'));}
+   syncFloatingWorkspace();
+ }
+switchTab=function(id){
+  if(active==='upload'&&id!=='upload'&&(queuedStatements.length||stagedReview||unappliedSelection)){openPendingNavigation(id);return;}
+  if(id!=='upload'&&listReviewActive){listReviewPause();listReviewOriginal.refresh();}
+  if(id==='upload'&&(queuedStatements.length||listReviewDraft)&&!listReviewActive)rebuildListReview();
+  return listReviewOriginal.switchTab(id);
+ };
+const listReviewOpenTransaction=openTransaction;
+openTransaction=function(a,id,allocation=null,ownerContext=null){if(listReviewActive)refreshAssessments();return listReviewOpenTransaction(a,id,allocation,ownerContext);};
+applyQueuedStatements=function(){if((!queuedStatements.length&&!listReviewActive)||validationInProgress||stagedReview||unappliedSelection)return false;try{if(!listReviewActive)rebuildListReview();let count=queuedStatements.length;listReviewActive=null;listReviewDraft=null;queuedStatements=[];pending=null;validatedStatement=null;batchFiles=batchPending();batchRender();$('applyAddAnother').hidden=true;setupSource();$('multiWorkspaceStatus').textContent=count?`${count} new statement(s) applied with their saved review decisions. The consolidated workspace is active.`:'Saved review decisions applied to the remaining accounts.';$('uploadResult').className='op-preview-status ok';$('uploadResult').textContent='All listed statements and their review settings have been applied.';listReviewScopeText();return true;}catch(e){$('multiWorkspaceStatus').textContent='Unable to apply list: '+e.message;return false;}};
+$('restoreData').onclick=()=>{if(validationInProgress)return;let live=listReviewActive?listReviewActive.applied.data:DATA;if(live.default&&live.synthetic&&!queuedStatements.length&&!unappliedSelection)return;if(!confirm('Restore the original default demo data? This replaces imported statements and clears pending uploads and their uncommitted reviews. Export a backup or review settings first if needed.'))return;if(listReviewActive)listReviewPause();listReviewDraft=null;queuedStatements=[];discardStagedReview();DATA=DEFAULT;FINDINGS=baseFindings;pending=null;fiData=null;$('uploadFile').value='';onFileChosen();setupSource();listReviewScopeText();$('multiWorkspaceStatus').textContent='Default demo data restored. No imported statements are active.';};
+function hasListedStatements(){const live=listReviewActive?listReviewActive.applied.data:DATA;return queuedStatements.length>0||(!live.synthetic&&!live.default&&multiLedgerIds(live).length>0);}
+function removeAllWorkspaceStatements(confirmed=false){
+ if((!hasListedStatements()&&!unappliedSelection&&!batchFiles.length)||validationInProgress)return false;
+ const live=listReviewActive?listReviewActive.applied.data:DATA;
+ const appliedCount=live.synthetic||live.default?0:statementCount(live);
+ const pendingCount=queuedStatements.length;
+ if(!confirmed&&!confirm(`Remove all listed statements? This removes ${appliedCount} applied and ${pendingCount} pending statement(s), their workspace reviews and transfer confirmations${unappliedSelection?', and the separately selected files':''}. The dashboard will return to the default demo data. Export a backup or settings first if needed.`))return;
+ if(listReviewActive)listReviewPause();
+ listReviewDraft=null;queuedStatements=[];discardStagedReview();
+ if(!DATA.synthetic&&!DATA.default){fiWork.delete(fiKey());cpStore.delete(cpScope());}
+ DATA=DEFAULT;FINDINGS=baseFindings;TX=DATA.records;pending=null;fiData=null;auditSnapshot=null;
+ $('uploadFile').value='';onFileChosen();setupSource();listReviewScopeText();
+ $('multiWorkspaceStatus').textContent=`All ${appliedCount+pendingCount} listed statement(s) removed. Default demo data restored.`;
+ return true;
+}
+$('multiRemoveAll').onclick=()=>removeAllWorkspaceStatements();
+function syncIdentificationContinue(){$('identificationContinueRow').classList.toggle('hidden',!hasListedStatements());}
+$('identificationContinue').onclick=()=>{if(!hasListedStatements())return;const step=$('cpSection');step.open=true;step.querySelector('summary').focus({preventScroll:true});step.scrollIntoView({block:'start',behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});};
+ $('pendingLater').onclick=()=>{let account=pendingNavigationAccount,id=closePendingNavigation();if(!id)return;stopPendingValidation();if(stagedReview)suspendStagedReview();if(unappliedSelection)showStageMessage('Pending files retained in this session. Return to Settings to continue.');navigatePendingDestination(id,account);};
+$('pendingDiscard').onclick=()=>{let account=pendingNavigationAccount,id=closePendingNavigation();if(!id)return;stopPendingValidation();if(queuedStatements.length){if(listReviewActive)listReviewPause();listReviewDraft=null;queuedStatements=[];} $('uploadFile').value='';onFileChosen();multiRender();$('uploadResult').className='op-preview-status';$('uploadResult').textContent='Pending uploads and their uncommitted reviews discarded. Previously applied data is unchanged.';listReviewScopeText();navigatePendingDestination(id,account);};
+$('pendingApply').onclick=async()=>{let account=pendingNavigationAccount,id=closePendingNavigation();if(!id)return;if(queuedStatements.length){
+  stopPendingValidation();let selected=unappliedSelection;unappliedSelection=false;
+  let applied=applyQueuedStatements();
+  if(selected){unappliedSelection=true;if(applied){batchSyncInput();batchRender();multiRender();batchMessage('The listed statements were applied. Your other selected files and previews have been retained.');}}
+  if(applied)navigatePendingDestination(id,account);return;
+ }if(stagedReview){commitStagedReview(id);return;}stopPendingValidation();await previewImport();$('batchPreviews').scrollIntoView({block:'nearest',behavior:'smooth'});};
+ // Handler assignments made before this block need to point to the new implementation.
+ $('applyAddAnother').onclick=addValidatedToList;
+
+
+// v1.3.20 – a single expanded review step and conditional floating workspace controls.
+const reviewStepIds=['cpSection','transferStep','uploadReviewDetails','unifiedSettings','multiWorkspace'];
+function openReviewStep(id,scroll=true){let target=$(id);for(let k of reviewStepIds)if(k!==id)$(k).open=false;target.open=true;if(scroll){target.querySelector('summary').focus({preventScroll:true});target.scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});}}
+for(let id of reviewStepIds){let step=$(id);step.addEventListener('toggle',()=>{if(step.open){for(let k of reviewStepIds)if(k!==id)$(k).open=false;}});}
+$('identificationContinue').onclick=()=>{if(hasListedStatements())openReviewStep('cpSection');};
+$('cpContinue').onclick=()=>{openReviewStep('transferStep');transferRender(true);};
+$('transferContinue').onclick=()=>{openReviewStep('uploadReviewDetails');fiRender();};
+$('categoryContinue').onclick=()=>openReviewStep('unifiedSettings');
+$('cpRestoreSettings').onclick=()=>openReviewStep('unifiedSettings');
+$('settingsReviewList').onclick=()=>openReviewStep('multiWorkspace');
+$('multiTransferJump').onclick=()=>{openReviewStep('transferStep');transferRender(true);};
+function syncFloatingWorkspace(){let live=listReviewActive?listReviewActive.applied.data:DATA,listed=hasListedStatements(),restorable=!live.synthetic&&!live.default;let show=active==='upload';$('step7Count').textContent=` · ${live.synthetic||live.default?0:statementCount(live)} applied · ${queuedStatements.length} pending`;$('floatingApply').classList.toggle('hidden',!listed);$('floatingRestore').classList.toggle('hidden',!restorable);let bounds=$('multiWorkspace').getBoundingClientRect();let workspaceVisible=show&&bounds.width>0&&bounds.height>0&&bounds.bottom>0&&bounds.top<window.innerHeight&&bounds.right>0&&bounds.left<window.innerWidth;let workspaceLink=show&&!workspaceVisible;$('floatingWorkspace').classList.toggle('hidden',!workspaceLink);$('uploadFloatingActions').classList.toggle('hidden',!show||(!listed&&!restorable&&!workspaceLink));$('floatingApply').disabled=validationInProgress||!!stagedReview||!!suspendedReview;$('floatingRestore').disabled=validationInProgress;}
+const renderMultiV1320=multiRender;multiRender=function(){renderMultiV1320();syncFloatingWorkspace();};
+const switchTabV1320=switchTab;switchTab=function(id){let result=switchTabV1320(id);syncFloatingWorkspace();return result;};
+// v1.3.23 – expose Step 7 whenever the workspace is outside the viewport.
+$('floatingWorkspace').onclick=()=>openReviewStep('multiWorkspace');
+const workspaceVisibilityObserver=new IntersectionObserver(()=>syncFloatingWorkspace(),{threshold:0});
+workspaceVisibilityObserver.observe($('multiWorkspace'));
+window.addEventListener('resize',syncFloatingWorkspace,{passive:true});
+$('multiWorkspace').addEventListener('toggle',syncFloatingWorkspace);
+$('floatingRestore').onclick=()=>{$('restoreData').click();syncFloatingWorkspace();};
+$('floatingApply').onclick=()=>{if(!hasListedStatements()||validationInProgress)return;if(unappliedSelection){if(!confirm('Some selected files have not been added to the list. Apply only the listed statements and keep the other files for later?'))return;let selected=unappliedSelection;unappliedSelection=false;let ok=!queuedStatements.length&&!listReviewActive||applyQueuedStatements();unappliedSelection=selected;if(ok){batchSyncInput();batchRender();multiRender();navigatePendingDestination('overview','all');}else openReviewStep('multiWorkspace');return;}if(queuedStatements.length||listReviewActive){if(!applyQueuedStatements()){openReviewStep('multiWorkspace');return;}}navigatePendingDestination('overview','all');};
+const onFileChosenV1320=onFileChosen;onFileChosen=function(){onFileChosenV1320();syncFloatingWorkspace();};
+// The original listener resolves the current function through the event dispatch; keep status correct immediately during validation.
+$('parseFile').addEventListener('click',syncFloatingWorkspace);
+
+setupSource();
+$('openFaq').onclick=()=>switchTab('faq');$('faqBack').onclick=()=>switchTab('overview');$('premiumBackOverview').onclick=()=>switchTab('overview');$('premiumBackUpload').onclick=()=>switchTab('upload');
+

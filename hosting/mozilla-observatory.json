@@ -1,0 +1,87 @@
+{
+  "title": "AjeWise v1.5.19 — External HTTP configuration assessment",
+  "scope": "Public Trial staging hostname only",
+  "hostname": "ajewise-rc6-test.bigxpt.workers.dev",
+  "assessment_service": "MDN HTTP Observatory (Mozilla)",
+  "source": "User-supplied five-page printed PDF of external scanner result; not independently rerun by reviewer",
+  "scan_time_utc": "2026-12-08T17:42:46Z",
+  "grade": "A+",
+  "score": 115,
+  "nominal_score_base": 100,
+  "reported_tests_passed": 12,
+  "reported_tests_total": 12,
+  "reference_url": "https://developer.mozilla.org/en-US/observatory/analyze?host=ajewise-rc6-test.bigxpt.workers.dev",
+  "original_pdf_sha256": "e7a60d550b1adb4b54a402bded05aa034c63cdb168a9e2dfc9bce526fbe2ca2e",
+  "original_pdf_size_bytes": 1116871,
+  "observations": [
+    {
+      "pages": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "control": "CSP",
+      "result": "Implemented, restrictive script policy; inline styles permitted (CSP subcheck failed). Raw policy includes default-src none, connect-src none and form-action none."
+    },
+    {
+      "pages": [
+        1,
+        3
+      ],
+      "control": "Cookies",
+      "result": "None detected by scan."
+    },
+    {
+      "pages": [
+        1
+      ],
+      "control": "HSTS",
+      "result": "Preloaded, as reported by Mozilla. No explicit Strict-Transport-Security header visible in raw header listing."
+    },
+    {
+      "pages": [
+        1,
+        4
+      ],
+      "control": "Referrer, frame and MIME restrictions",
+      "result": "no-referrer, DENY and nosniff; frame-ancestors none."
+    },
+    {
+      "pages": [
+        1,
+        2
+      ],
+      "control": "CORS / cross-origin isolation",
+      "result": "CORS exposure not detected; COEP, COOP and CORP not implemented."
+    },
+    {
+      "pages": [
+        1
+      ],
+      "control": "Subresource integrity",
+      "result": "Not implemented; scanner reports same/similar-origin scripts. Prior staging evidence shows CSP script hashes, which are not SRI."
+    },
+    {
+      "pages": [
+        3,
+        4
+      ],
+      "control": "Hosting headers",
+      "result": "Cloudflare, no-store, network error reporting configured; camera/microphone/geolocation permissions restricted."
+    }
+  ],
+  "correlation": {
+    "observatory_etag": "W/\"839ba661c3e53a1543c42470147c40dd\"",
+    "prior_capture_etag": "\"839ba661c3e53a1543c42470147c40dd\"",
+    "interpretation": "Same opaque ETag value, differing weak/strong prefix; corroborative only, not a cryptographic verification of the Mozilla response body."
+  },
+  "decision": "Retain current application unchanged on basis of this report alone; review optional hardening with regression testing if warranted.",
+  "limitations": [
+    "Overall 12/12 scoring result does not mean every CSP subcheck passed.",
+    "This is a hosting/header assessment, not a source-code audit, privacy audit, TLS assessment or certification.",
+    "No conclusion about production or private editions.",
+    "Original PDF includes personal author metadata and opaque hosting identifiers; keep original private. This summary omits those identifiers and metadata.",
+    "Latest OWASP findings remain subject to documented validation."
+  ]
+}

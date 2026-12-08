@@ -1,0 +1,184 @@
+('span'),value=document.createElement('b');label.textContent=String(k??'');value.textContent=String(v??'');row.append(label,value);nodes.push(row)}if(content.foot){const foot=document.createElement('div');foot.className='tip-foot';foot.textContent=String(content.foot);nodes.push(foot)}t.replaceChildren(...nodes);t.classList.remove('hidden');moveTip(e)};el.addEventListener('mouseenter',show);el.addEventListener('mousemove',moveTip);el.addEventListener('mouseleave',()=>getTooltip().classList.add('hidden'));el.addEventListener('focus',()=>{const r=el.getBoundingClientRect();show({clientX:r.left+r.width/2,clientY:r.top})});el.addEventListener('blur',()=>getTooltip().classList.add('hidden'))}
+const tipContent=(title,lines,foot='')=>({title,lines,foot});
+function flowMovingAverage(rows,days=7){
+ if(!rows.length)return [];
+ const day=k=>Date.parse(k+'T00:00:00Z')/86400000;
+ const first=day(rows[0].k);
+ let left=0,c=0,d=0;
+ return rows.map((q,i)=>{
+  const t=day(q.k);c+=q.c;d+=q.d;
+  while(left<i&&day(rows[left].k)<t-(days-1)){c-=rows[left].c;d-=rows[left].d;left++}
+  const n=Math.min(days,t-first+1);
+  return {...q,mc:c/n,md:d/n,averageDays:n};
+ });
+}
+function syncFlowSeriesFocus(){
+ const isLine=flowChartType==='line', focus=flowSeriesFocus, chart=$('flowChart');
+ const seriesLabel=isLine?'lines':'bar series';
+ chart.dataset.focus=focus||'both';
+ const available=!!chart.querySelector('.flow-series, .flow-bar');
+ for(const [id,side,label] of [['flowCreditLegendBtn','credit','credits'],['flowDebitLegendBtn','debit','debits']]){
+  const el=$(id), selected=focus===side;
+  el.disabled=!available;
+  el.setAttribute('aria-pressed',String(selected));
+  el.classList.toggle('is-muted',available&&!!focus&&!selected);
+  el.title=!available?'':selected?`Restore both ${seriesLabel}`:`Highlight ${label}`;
+ }
+ for(const point of chart.querySelectorAll('.flow-point, .flow-bar'))point.setAttribute('tabindex',focus&&point.dataset.side!==focus?'-1':'0');
+ $('flowLegendHint').classList.toggle('hidden',!available);
+ $('flowLegendHint').textContent=focus?`Click the selected legend again to restore both ${seriesLabel}.`:`Click a legend to highlight its ${isLine?'line':'bars'}.`;
+}
+function toggleFlowSeries(side){
+ if(!$('flowChart').querySelector('.flow-series, .flow-bar'))return;
+ flowSeriesFocus=flowSeriesFocus===side?null:side;
+ if(tooltip)tooltip.classList.add('hidden');
+ syncFlowSeriesFocus();
+}
+function syncFlowRangeWidths(){
+ const ctl=$('flowPageControls');if(!ctl.classList.contains('daily-view-switch')||!ctl.getClientRects().length)return;
+ const nav=$('flowWindowNav'),shortBtn=$('flow48Days'),allBtn=$('flowAllDates'),allInner=$('flowAllInner');
+ // Measure intrinsic contents rather than the animated, clipped containers.
+ for(const [name,el] of [['nav-width',nav],['short-width',shortBtn],['all-short-width',allBtn],['all-full-width',allInner]])ctl.style.setProperty('--flow-'+name,Math.ceil(el.getBoundingClientRect().width)+'px');
+ ctl.style.setProperty('--flow-switch-height',Math.ceil(Math.max(40,nav.offsetHeight,shortBtn.offsetHeight,allInner.offsetHeight))+'px');
+}
+function drawFlow(){
+ if(tooltip)tooltip.classList.add('hidden');
+ const isLine=flowChartType==='line', include=includeInternalTransfers;
+ // The originating chart ignores its own date selection, but retains all other filters.
+ const selfHighlight=!!(flowPicked&&chartDateRange);
+ const flowRows=analyticalCashRows(selfHighlight?getFiltered({skipChartDate:true,includeMatched:true}):selectedMonths.size?getFiltered({skipMonths:true,includeMatched:true}):getFiltered({includeMatched:true}));
+ const monthHighlight=selectedMonths.size>0||selfHighlight;
+ const isHighlighted=k=>selfHighlight?((k.length===7?monthEnd(k):k)>=chartDateRange[0]&&(k.length===7?k+'-01':k)<=chartDateRange[1]):selectedMonths.has(k.slice(0,7));
+ const isPicked=(k,side)=>selfHighlight&&isHighlighted(k)&&flowPicked===side;
+ $('flowTransferDesc').textContent=include?'Money received and paid out, including transfers between your own accounts.':'Money received and paid out, excluding known transfers between your own accounts.';
+ $('flowTransferNote').textContent=include?'Chart shows gross bank activity; headline external and economic KPIs are unchanged.':'Matched and classified own-fund movements are excluded. Unknown transfers remain until reviewed.';
+ const grouped=new Map();
+ for(const r of flowRows){let k=r.t.slice(0,chartMode==='day'?10:7),x=grouped.get(k)||{k,c:0,d:0,nc:0,nd:0};x.c+=r.c;x.d+=r.d;if(r.c)x.nc++;if(r.d)x.nd++;grouped.set(k,x)}
+ const all=[...grouped.values()].sort((a,b)=>a.k.localeCompare(b.k));
+ const isDay=chartMode==='day';let data=all;
+ const chunk=48,showAll=isDay&&flowAllDates;if(isDay&&!showAll){let maxOffset=Math.max(0,all.length-chunk);dailyOffset=Math.max(0,Math.min(dailyOffset,maxOffset));let end=all.length-dailyOffset;data=all.slice(Math.max(0,end-chunk),end)}
+ const canAverage=showAll&&isLine, useAverage=canAverage&&flowAverage;
+ const lineDay=isDay&&isLine,avgControls=$('flowAverageControls');
+ avgControls.classList.toggle('hidden',!lineDay);avgControls.inert=!canAverage;avgControls.setAttribute('aria-hidden',String(!canAverage));
+ $('flowAverageNote').classList.toggle('hidden',!useAverage||!data.length);
+ for(const [id,on] of [['flowActualBtn',!useAverage],['flowAverageBtn',useAverage]]){$(id).classList.toggle('on',on);$(id).setAttribute('aria-pressed',String(on))}
+ const avgLabel=`${flowAverageDays}-day`;
+ $('flowAverageBtn').textContent=`${avgLabel} moving average`;
+ $('flowAverageBtn').title=`Trailing average over ${flowAverageDays} calendar ${flowAverageDays===1?'day':'days'}`;
+ $('flowAvgUp').disabled=flowAverageDays>=FLOW_AVG_MAX;
+ $('flowAvgDown').disabled=flowAverageDays<=FLOW_AVG_MIN;
+ $('flowAverageNote').textContent=`Trailing ${avgLabel} calendar average ending on each posting date. Dates with no matching postings contribute zero; initial periods shorter than ${flowAverageDays} calendar ${flowAverageDays===1?'day':'days'} use the available days from the first matching posting. Only posting dates are plotted. Tooltips show actual daily totals and moving averages; selecting a point highlights it here and filters other views to its posting date.`;
+ $('flowCreditLegend').textContent=useAverage?`Credits · ${avgLabel} average`:include?'Posted credits':'Money received';
+ $('flowDebitLegend').textContent=useAverage?`Debits · ${avgLabel} average`:include?'Posted debits':'Money paid out';
+ if(useAverage)data=flowMovingAverage(data,flowAverageDays);
+ const creditKey=useAverage?'mc':'c',debitKey=useAverage?'md':'d';
+ const ctl=$('flowPageControls');ctl.classList.toggle('hidden',!isDay);
+ const allBtn=$('flowAllDates'),win=$('flowWindowSwitch'),nav=$('flowWindowNav'),shortBtn=$('flow48Days'),allSwitch=$('flowAllSwitch'),allInner=$('flowAllInner');
+  ctl.classList.toggle('daily-view-switch',isDay);allBtn.setAttribute('aria-pressed',String(showAll));allBtn.textContent='All dates';allBtn.title='Show all matching posting dates in one chart';
+  const collapsed=isDay&&showAll;nav.inert=collapsed;nav.setAttribute('aria-hidden',String(collapsed));shortBtn.inert=!collapsed;shortBtn.tabIndex=collapsed?0:-1;shortBtn.setAttribute('aria-hidden',String(!collapsed));shortBtn.setAttribute('aria-pressed',String(!showAll));
+  if(collapsed&&nav.contains(document.activeElement))allBtn.focus({preventScroll:true});
+ $('flowEarlier').disabled=!isDay||showAll||dailyOffset>=Math.max(0,all.length-chunk);
+ $('flowLater').disabled=!isDay||showAll||dailyOffset===0;
+ const pageEnd=all.length-Math.min(dailyOffset,Math.max(0,all.length-chunk)),pageData=isDay&&showAll?all.slice(Math.max(0,pageEnd-chunk),pageEnd):data;
+  $('flowPageLabel').textContent=pageData.length?`${displayPeriod(pageData[0].k)} – ${displayPeriod(pageData[pageData.length-1].k)}`:'No dates';
+  if(isDay&&!ctl.classList.contains('hidden'))syncFlowRangeWidths();
+  win.classList.toggle('is-collapsed',collapsed);allSwitch.classList.toggle('is-expanded',showAll);
+ scopeTag('flowScope');
+ const flowScopeText=activeScope({skipMonths:true,skipChartDate:selfHighlight});
+ $('flowScope').textContent=`${flowScopeText?'FILTERED: '+flowScopeText:'FULL DATE SCOPE'} · ${flowRows.length.toLocaleString()} OF ${TX.length.toLocaleString()} POSTINGS · ${DATA.multiLedgers?($('accountFilter').value!=='all'||includeInternalTransfers?'ALL POSTED ENTRIES':'CONFIRMED INTERNAL PAIRS EXCLUDED'):otherBank()?'ALL POSTED ENTRIES':'WALLET ↔ OWEALTH '+(include?'INCLUDED':'EXCLUDED')}${includeThirdPartyFunds?'':' · THIRD-PARTY FUNDS EXCLUDED'}${selfHighlight?' · SELECTED '+flowPicked.toUpperCase()+' · '+(chartDateRange[0]===chartDateRange[1]?displayDate(chartDateRange[0]):chartDateRange.map(displayDate).join(' to '))+' · HIGHLIGHT ONLY HERE':monthHighlight?' · HIGHLIGHTED MONTHS (NOT FILTERED): '+[...selectedMonths].sort().map(displayMonth).join(', '):''}`;
+ $('flowChart').classList.toggle('flow-all-bars',showAll&&!isLine&&data.length>48);
+ $('flowChart').classList.toggle('flow-all-lines',showAll&&isLine);
+ if(!data.length){$('flowChart').replaceChildren(Object.assign(document.createElement('div'),{className:'empty',textContent:'No posted movements match the selected filters.'}));$('flowCount').textContent='No posting dates';syncFlowSeriesFocus();return}
+ const wideBars=showAll&&!isLine;
+ // Keep each pair of daily bars legible instead of squeezing hundreds into 900 units.
+ const W=wideBars?Math.max(900,75+data.length*13):900,H=275,L=65,R=10,T=22,B=44,h=H-T-B,w=W-L-R,slot=w/data.length;
+ const max=Math.max(1,...data.map(v=>Math.max(v[creditKey],v[debitKey])))*1.08;
+ const bw=isDay?(showAll?Math.min(6.4,slot*.36):Math.min(6.4,Math.max(2.8,slot*.27))):Math.min(15,slot*.23);
+ const gap=isDay?(showAll?Math.min(1.8,slot*.15):1.8):2.5;
+ const pointRadius=isDay?(showAll?Math.min(3.3,Math.max(.45,slot*.34)):3.3):4.8;
+ const pointStroke=showAll?Math.min(1.1,pointRadius*.4):1.1;
+  const svgNode=(tag,attrs={},text)=>{const el=document.createElementNS('http://www.w3.org/2000/svg',tag);for(const [k,v] of Object.entries(attrs))el.setAttribute(k,String(v));if(text!==undefined)el.textContent=String(text);return el};
+  const svg=svgNode('svg',{viewBox:`0 0 ${W} ${H}`,role:'img','aria-label':`${isDay?'Daily':'Monthly'} credit and debit posting ${isLine?'line':'bar'} chart${useAverage?`, ${avgLabel} moving average`:''}; ${isLine?'points':'bars'} are clickable`});if(wideBars)svg.style.setProperty('--flow-plot-width',W+'px');
+  for(let i=0;i<=4;i++){let y=T+h*i/4;svg.append(svgNode('line',{x1:L,x2:W-R,y1:y.toFixed(2),y2:y.toFixed(2),stroke:'#edeaf2'}),svgNode('text',{x:L-8,y:(y+4).toFixed(1),'font-size':10,fill:'#9b93b2','text-anchor':'end'},shortC(max*(4-i)/4)))}
+  if(monthHighlight){const spans=[];for(let i=0;i<data.length;){if(!isHighlighted(data[i].k)){i++;continue;}const start=i;while(i<data.length&&isHighlighted(data[i].k))i++;spans.push([L+start*slot,(i-start)*slot]);}const rects=()=>spans.map(([x,width])=>svgNode('rect',{x,y:T,width,height:h}));const defs=svgNode('defs'),clip=svgNode('clipPath',{id:'flowSelectedMonthsClip'}),bands=svgNode('g',{class:'flow-month-bands',fill:'#169c84',opacity:'.075','pointer-events':'none'});clip.append(...rects());defs.append(clip);bands.append(...rects());svg.append(defs,bands);}
+  const dateLabelWidth=dateDisplayFormat==='DD MMMM YYYY'?115:dateDisplayFormat==='DD MMM YYYY'?85:70;const labelEvery=Math.max(1,Math.ceil(data.length/(wideBars?Math.max(5,Math.floor(w/dateLabelWidth)):isDay?Math.min(9,Math.floor(w/dateLabelWidth)):11)));
+  if(isLine){for(const [key,col,side] of [[creditKey,'#17bd94','credit'],[debitKey,'#7053B8','debit']]){const points=data.map((q,i)=>`${(L+slot*(i+.5)).toFixed(2)},${(T+h-h*q[key]/max).toFixed(2)}`).join(' ');const line=()=>svgNode('polyline',{class:'flow-series','data-side':side,points,fill:'none',stroke:col,'stroke-width':showAll?(useAverage?1:0.8):2.5,'stroke-linejoin':'round','stroke-linecap':'round','pointer-events':'none'});if(monthHighlight){const dim=svgNode('g',{class:'flow-month-dim-line'}),hi=svgNode('g',{class:'flow-month-highlight-line','clip-path':'url(#flowSelectedMonthsClip)'});dim.append(line());hi.append(line());svg.append(dim,hi)}else svg.append(line());}}
+  for(let i=0;i<data.length;i++){let q=data[i],cx=L+slot*(i+.5),pairStart=cx-gap/2-bw;const vals=[[q[creditKey],'#17bd94',pairStart,'credit'],[q[debitKey],'#7053B8',cx+gap/2,'debit']];const attrs=(side,val,kind)=>({class:kind+(monthHighlight?(isHighlighted(q.k)?' flow-month-selected':' flow-month-dim'):'')+(isPicked(q.k,side)?' flow-picked':''),'data-date':q.k,'data-side':side,tabindex:0,role:'button','aria-pressed':isPicked(q.k,side),'aria-label':`${displayPeriod(q.k)} ${side}${kind==='flow-point'&&useAverage?` ${avgLabel} average`:''}: ${moneyC(val)}. Click to highlight this date and filter other dashboard views`});if(isLine){for(const [val,col,,side] of vals){const cy=T+h-h*val/max,g=svgNode('g',attrs(side,val,'flow-point'));g.append(svgNode('ellipse',{class:'flow-point-hit',cx:cx.toFixed(2),cy:cy.toFixed(2),rx:Math.min(7,slot*.49).toFixed(2),ry:7}),svgNode('circle',{class:'flow-point-marker',cx:cx.toFixed(2),cy:cy.toFixed(2),r:Math.max(3.6,pointRadius),fill:col,stroke:'white','stroke-width':pointStroke}));svg.append(g)}}else for(const [val,col,x,side] of vals){if(!val)continue;let ht=Math.max(1.3,h*val/max);svg.append(svgNode('rect',{...attrs(side,val,'flow-bar'),x:x.toFixed(2),y:(T+h-ht).toFixed(2),width:bw.toFixed(2),height:ht.toFixed(2),rx:showAll?Math.min(2,bw/2):2,fill:col}))}if(i%labelEvery===0||i===data.length-1){let lab=isDay?displayDate(q.k):displayMonth(q.k);svg.append(svgNode('text',{x:cx.toFixed(2),y:T+h+18,'text-anchor':'middle','font-size':9.5,fill:monthHighlight&&isHighlighted(q.k)?'#117c6a':'#847c9d','font-weight':monthHighlight&&isHighlighted(q.k)?700:400},lab))}}
+  $('flowChart').replaceChildren(svg);syncFlowSeriesFocus();
+ $('flowCount').textContent=`${data.length} ${isDay?'posting days':'months'} shown${showAll?(wideBars&&data.length>48?' • All matching posting dates loaded; scroll horizontally to explore • use 48-day view for detail':' • All matching posting dates; use 48-day view for more detail'):isDay&&all.length>chunk?` • ${all.length} posting days available; use earlier/later or All dates`:''} ${useAverage?` • ${avgLabel} moving average`:''}${monthHighlight?' • Selection highlighted; all matching dates retained'+(data.some(q=>isHighlighted(q.k))?'':' (selection outside this view)'):''} • select a ${isLine?'point':'bar'} to highlight here and filter other views; select again to clear`;
+ const by=new Map(data.map(q=>[q.k,q]));
+ for(const el of $('flowChart').querySelectorAll('[data-date]')){
+  const q=by.get(el.dataset.date);
+  const details=[['Posted credits',moneyC(q.c)],['Credit entries',String(q.nc)],['Posted debits',moneyC(q.d)],['Debit entries',String(q.nd)],['Net posted movement',signedC(q.c-q.d)]];
+  if(useAverage)details.unshift(['Average credits',moneyC(q.mc)],['Average debits',moneyC(q.md)],['Calendar days averaged',String(q.averageDays)]);
+  bindTip(el,tipContent(`Cash flow · ${displayPeriod(q.k)}`,details,(useAverage?'Moving averages use trailing calendar days. Actual chart postings are shown separately; click to highlight here and filter other views.':'Actual posted entries in the chart; click to highlight here and filter other views.')+(otherBank()?' Actual account postings.':` Wallet ↔ OWealth transfers ${include?'included':'excluded'}.`)));
+  const click=()=>{let k=q.k,lo=k.length===7?k+'-01':k,hi=k.length===7?monthEnd(k):k;setChartDate(lo,hi,el.dataset.side)};
+  el.addEventListener('click',click);el.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();click()}})
+ }
+}
+function compositionDirectionMatches(r){return compositionDirection==='both'||(compositionDirection==='credit'?r.c>0:r.d>0);}
+function compositionBasis(){
+ const raw=getFiltered({skipComposition:true,includeMatched:true}),cache=fiBuild();
+ return compositionView==='category'?fiVisibleAllocations(raw,cache).filter(r=>compositionDirectionMatches(r)&&(includeInternalTransfers||!cashMovementKind(r,cache))):analyticalCashRows(raw,cache);
+}
+// v1.3.62: distinct, fixed transaction-type hues; not assigned by chart ranking.
+const compositionTypeColors=new Map([
+ ['Incoming transfer','#17bd94'],['Outgoing transfer','#6041ad'],
+ ['Other bill / merchant payment','#C28B25'],['Airtime & data','#397DC5'],
+ ['Card payment','#C64D76'],['Refund / reversal','#71863A'],
+ ['Other Classes','#9cafbf'],['Other payment','#D66E3E'],
+ ['OWealth interest','#2E6788'],['Card refund / reversal','#A85D42'],
+ ['Other receipt','#A45B94'],['Interest credit','#497C55'],['Dividend credit','#9D6741'],
+ ['Stamp duty','#826E52'],['VAT / bank fee','#5E7084'],
+ ['OWealth → Wallet','#247D8D'],['Wallet → OWealth','#B77CBE'],
+ ['Refund → OWealth','#A48545'],['Spend & Save deposit','#417A54'],
+ ['Spend & Save withdrawal','#BC655A'],['SafeBox deposit','#536CA8'],
+ ['SafeBox withdrawal','#AE7C39'],['Pocket → OWealth','#547F79'],
+ ['Other savings posting','#8476A1']
+]);
+// v1.3.60: fixed, hue-separated category colours. Common categories have explicit identities.
+const compositionCategoryColors=new Map([
+ ['service','#119D88'],['other_direct','#6041AD'],['inventory','#CC8B35'],['staff','#3F79BB'],['drawings','#B95076'],['biz_utilities','#718C42'],['interest_income','#D07844'],['biz_fees','#38627E'],
+ ['employment','#3F79BB'],['sales','#6041AD'],['businessrevenue','#718C42'],['consultancy','#B95076'],['bonuses','#CC8B35'],['commission','#D07844'],['freelance','#7666B6'],['rental','#38627E'],['dividend','#B95076'],['gifts_received','#A35B97'],['support_received','#748EBC'],['grants','#98734A'],['pension','#397E78'],['invest_gain','#718C42'],
+ ['food','#CC8B35'],['rent','#6041AD'],['utilities','#3F79BB'],['transport','#119D88'],['health','#B95076'],['education','#718C42'],['telecom','#D07844'],['shopping','#A35B97'],['entertainment','#7666B6'],['bank_fees','#38627E'],['biz_rent','#A35B97'],['biz_telecom','#D07844'],['marketing','#748EBC'],['biz_repairs','#98734A'],['unknown','#67778C'],['unidentified_credit','#67778C'],['unidentified_debit','#67778C']
+]);
+const compositionCategoryPalette=['#119D88','#6041AD','#CC8B35','#3F79BB','#B95076','#718C42','#D07844','#38627E','#A35B97','#98734A','#748EBC','#397E78','#7666B6','#67778C','#B15A48','#A5A345'];
+const compositionPalette=['#119D88','#6041AD','#C28B25','#397DC5','#C64D76','#71863A','#D66E3E','#2E6788','#A45B94','#9D6741','#547F79','#5E7084','#B77CBE','#417A54','#BC655A','#536CA8'];
+function compositionColor(key){
+ if(key==='__other__')return '#9cafbf';
+ const fixed=compositionView==='type'?compositionTypeColors:compositionCategoryColors;
+ if(fixed.has(key))return fixed.get(key);
+ // Stable mapping, never driven by rank, current amount, or filters.
+ let hash=2166136261;for(const ch of compositionView+':'+key){hash^=ch.codePointAt(0);hash=Math.imul(hash,16777619)}hash>>>=0;
+ const palette=compositionView==='category'?compositionCategoryPalette:compositionPalette;return palette[hash%palette.length];
+}
+function compositionGroups(basis=compositionBasis()){
+ let by=new Map(),cache=fiBuild();for(let r of basis){let key=compositionView==='category'?fiCategory(r,cache):r.cat,name=compositionView==='category'?(FI_CATS[key]||key):key;let q=by.get(key)||{key,name,count:0,c:0,d:0,amount:0,names:[key]};q.count++;q.c+=r.c;q.d+=r.d;q.amount+=r.c+r.d;by.set(key,q)}
+ let all=[...by.values()].sort((a,b)=>b[compMode]-a[compMode]||a.name.localeCompare(b.name));
+ if(all.length>7){let kept=all.slice(0,6),others=all.slice(6);kept.push({key:'__other__',name:compositionView==='category'?'Other Categories':'Other Classes',count:sum(others,'count'),c:sum(others,'c'),d:sum(others,'d'),amount:sum(others,'amount'),names:others.flatMap(x=>x.names)});return kept}return all;
+}
+function syncCompositionView(){
+ const category=compositionView==='category';
+ $('compDirection').hidden=!category;for(const b of $('compDirection').querySelectorAll('[data-comp-direction]')){const on=b.dataset.compDirection===compositionDirection;b.classList.toggle('on',on);b.setAttribute('aria-pressed',String(on));}
+ $('compositionTitle').textContent=category?'Categories of Transactions':'Types of Transactions';
+ $('compositionDescription').textContent=category?'See how your transactions are grouped by economic category.':'See how your transactions are grouped by number or amount.';
+ $('compViewToggle').textContent=category?'← Types':'Categories →';$('compViewToggle').setAttribute('aria-pressed',String(category));$('compViewToggle').setAttribute('aria-label',category?'Switch to types of transactions':'Switch to categories of transactions');
+ $('donutSvg').setAttribute('aria-label',(category?'Categories':'Types')+' of transactions by count or amount'+(category?' · '+compositionDirection:''));
+ $('compositionNote').textContent=category?'Economic categories use the current classifications, including unclassified entries. Approved splits contribute separate allocation entries; amounts are counted only once. Own-fund and third-party filters apply. Amounts show posted movement, not net income or expenditure.':'Amount mode shows the sum of matching posted debit and credit values, subject to the dashboard-wide transfer filter. It is not the amount of unique earnings or expenditure.';
+}
+function switchCompositionView(){
+ const viewport=$('compositionViewport'),slide=$('compositionSlide'),direction=compositionView==='type'?1:-1;
+ for(const anim of compositionAnimations)anim.cancel();compositionAnimations=[];viewport.querySelectorAll('.composition-outgoing').forEach(el=>el.remove());
+ const animate=!matchMedia('(prefers-reduced-motion: reduce)').matches&&typeof slide.animate==='function';
+ let old=null;if(animate){old=slide.cloneNode(true);old.removeAttribute('id');old.querySelectorAll('[id]').forEach(el=>el.removeAttribute('id'));old.classList.add('composition-outgoing');old.inert=true;old.setAttribute('aria-hidden','true');viewport.appendChild(old);}
+ const hadSelection=!!selectedComposition;compositionView=direction===1?'category':'type';selectedComposition=selectedCompositionNames=null;getTooltip().classList.add('hidden');if(hadSelection){page=exPage=0;refresh()}else{drawDonut();layoutMosaic()}
+ if(animate){const opts={duration:420,easing:'cubic-bezier(.22,.8,.25,1)'};const exit=old.animate([{transform:'translateX(0)'},{transform:`translateX(${-direction*100}%)`}],opts),enter=slide.animate([{transform:`translateX(${direction*100}%)`},{transform:'translateX(0)'}],opts);compositionAnimations=[exit,enter];exit.onfinish=()=>old.remove();exit.oncancel=()=>old.remove();}
+}
+function arcPoint(cx,cy,r,deg){let t=deg*Math.PI/180;return {x:cx+r*Math.cos(t),y:cy+r*Math.sin(t)}}
+function arcLine(cx,cy,r,a,b){let p=arcPoint(cx,cy,r,a),q=arcPoint(cx,cy,r,b);return `M ${p.x.toFixed(3)} ${p.y.toFixed(3)} A ${r} ${r} 0 ${b-a>180?1:0} 1 ${q.x.toFixed(3)} ${q.y.toFixed(3)}`}
+function arcWidths(arr,metric){let space=360-14.5*arr.length,min=6.0,total=arr.reduce((s,x)=>s+x[metric],0);if(!total)return arr.map(_=>space/arr.length);let ideal=arr.map(x=>space*x[metric]/total),small=ideal.map(v=>v<min),minimum=small.reduce((s,v)=>s+(v?min:0),0),remaining=ideal.reduce((s,v,i)=>s+(small[i]?0:v),0);return ideal.map((v,i)=>small[i]?min:remaining?(space-minimum)*v/remaining:space/arr.length)}
+function drawDonut(){
+ syncCompositionView();let basis=compositionBasis(),arr=compositionGroups(basis),metric=compMode==='count'?'count':'amount';let totalEntries=basis.length,totalAmount=basis.reduce((z,r)=>z+r.c+r.d,0);
+ scopeTag('compScope',{count:compositionView==='category'?new Set(basis.map(fiRowKey)).size:totalEntries});if(compositionView==='category'&&compositionDirection!=='both')$('compScope').textContent+=' · '+compositionDirection.toUpperCase()+' CATEGORIES ONLY';
+ const svg=$('donutSvg'),legend=$('donutLegend'),ns='http://www.w3.org/2000/svg';
+ const svgNode=(tag,attrs)=>{const node=document.createEl

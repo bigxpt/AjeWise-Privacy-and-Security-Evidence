@@ -1,0 +1,86 @@
+nsfer:'<path d="M3 8h17l-4-4m4 4-4 4M21 16H4l4-4m-4 4 4 4"/>',
+ wallet:'<rect x="3" y="5" width="18" height="14" rx="3"/><path d="M21 10h-5a2 2 0 0 0 0 4h5M16 12h.01"/>',
+ surplus:'<path d="M4 18h16M5 14l5-5 4 3 5-7m-4 0h4v4"/>',
+ balance:'<path d="M12 3v17M4 20h16M4 7h16M6 7l-3 7h6L6 7Zm12 0-3 7h6l-3-7Z"/>',
+ fee:'<circle cx="7" cy="7" r="2.5"/><circle cx="17" cy="17" r="2.5"/><path d="M5 19 19 5"/>',
+ flag:'<path d="M5 21V4m0 1c5-4 9 4 14 0v10c-5 4-9-4-14 0"/>',
+ alert:'<path d="M10.4 4.5 3 18a1.4 1.4 0 0 0 1.2 2h15.6a1.4 1.4 0 0 0 1.2-2L13.6 4.5a1.8 1.8 0 0 0-3.2 0ZM12 9v4m0 3h.01"/>',
+ critical:'<circle cx="12" cy="12" r="9"/><path d="M12 7v6m0 4h.01"/>',
+ info:'<circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-8h.01"/>',
+ check:'<circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/>',
+ filecheck:'<path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9Zm0 0v6h6m-12 5 3 3 5-6"/>',
+ filequestion:'<path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9Zm0 0v6h6M10 12a2.3 2.3 0 1 1 3 2.1c-1 .5-1 1-1 1.9m0 2h.01"/>',
+ copy:'<rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/>',
+ link:'<path d="m10 13 4-4m-6 7-1 1a4 4 0 0 1-6-6l4-4a4 4 0 0 1 6 0m2 4a4 4 0 0 0 6 0l4-4a4 4 0 0 0-6-6l-1 1" transform="translate(1 2) scale(.9)"/>',
+ chart:'<path d="M4 4v16h16M8 16v-5m5 5V7m5 9v-8"/>',
+ pie:'<path d="M12 3v9h9A9 9 0 0 0 12 3Zm-3 1.5A9 9 0 1 0 20 15H9Z"/>',
+ home:'<path d="m3 10 9-7 9 7M5 9v11h14V9m-9 11v-6h4v6"/>',
+ business:'<rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V4h8v3M3 12h18m-11 0v3h4v-3"/>',
+ calendar:'<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4m10-4v4M3 10h18m-13 5h2m4 0h2m-8 3h2"/>',
+ budget:'<rect x="4" y="3" width="16" height="18" rx="2"/><path d="M7 7h10M8 12h2m4 0h2m-8 4h2m4 0h2"/>',
+ target:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/>',
+ gap:'<path d="M4 19V7m16 12V7M4 12h5m6 0h5m-11-3 3 3-3 3m6-6-3 3 3 3"/>',
+ shield:'<path d="m12 3 8 3v6c0 5-4 8-8 9-4-1-8-4-8-9V6Z"/><path d="m8 12 3 3 5-6"/>',
+ reserve:'<rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="12" cy="12" r="4"/><path d="M12 8v2m0 4v2m-4-4h2m4 0h2M7 20v1m10-1v1"/>',
+ debt:'<rect x="3" y="5" width="18" height="14" rx="3"/><path d="M3 10h18M7 15h3m4 0h3"/>',
+ clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+ refund:'<path d="M4 10h10a6 6 0 0 1 0 12M4 10l5-5m-5 5 5 5" transform="translate(0 -2)"/>',
+ savings:'<path d="M4 11V8l4 1a9 9 0 0 1 5-1c4 0 7 3 7 6v3h-3l-1 3h-3v-2H9v2H6l-1-3H3v-5h3M16 12h.01M9 5h5"/>',
+ investment:'<path d="M12 21v-9M12 15C4 15 3 8 3 5c5 0 9 4 9 10Zm0-3c0-6 4-9 9-9 0 5-3 9-9 9M7 21h10"/>',
+ asset:'<path d="m12 3 9 5v8l-9 5-9-5V8Zm0 10 9-5m-9 5L3 8m9 5v8M7.5 5.5l9 5"/>',
+ coins:'<ellipse cx="12" cy="6" rx="8" ry="3"/><path d="M4 6v5c0 4 16 4 16 0V6M4 11v5c0 4 16 4 16 0v-5"/>',
+ trend:'<path d="M3 19h18M3 15l6-6 4 4 7-8m-5 0h5v5"/>',
+ loss:'<path d="M3 19h18M3 5l6 6 4-4 7 8m-5 0h5v-5"/>',
+ forecast:'<path d="M3 20h18M4 15l5-4 4 3m0 0 3-4m2-2 3-4M18 4h3v3"/>',
+ freedom:'<rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 7.5-2M12 14v3"/>',
+ list:'<rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8m-8 4h8m-8 4h8"/>',
+ };
+ const map=new Map();function group(type,labels){labels.split('|').forEach(k=>map.set(k.toLowerCase(),type));}
+ group('income','Classified income|External cash inflow|Gross posted credits|Settlement / posted credits|Total money in|Estimated monthly income|Potentially sustainable receipts|Business operating receipts|Gross savings allocations|Equity financing received');
+ group('expense','Classified expenditure|External cash outflow|Gross posted debits|Settlement / posted debits|Total money out|Direct business payments|Operating payments|Average classified expenditure|Average classified monthly spending|Estimated monthly expenditure|Estimated essential monthly spending|Estimated essential monthly living costs|Historical designated monthly living costs|Monthly discretionary spending|Potentially reducible spending|Confirmed essential costs plus debt service');
+ group('surplus','Classified surplus|Personal & household surplus|Business cash surplus|Mixed-scope surplus|Operating cash surplus|Total classified business cash surplus|Estimated monthly surplus / deficit|Average residual after capital payments');
+ group('transfer','Net external cash movement|Net posted cash movement|Internal transfer postings|Net non-income / non-expense cash movement');
+ group('link','Matched internal transfer pairs|Matched internal receipts|Matched internal payments');
+ group('receive','Internal transfers received|Classified unmatched own-fund receipts|Funds received for safekeeping|Receivables recovered|Investment capital recovered|Asset sale proceeds');
+ group('send','Internal transfers sent|Classified unmatched own-fund payments|Funds returned to owners|Payments on behalf of owners|Equity withdrawals / distributions');
+ group('wallet','Date-window closing balance|Recorded account balance|Estimated cash after custodial obligations|Account balance');
+ group('balance','Running balance differences|Budget variance|Savings target variance|Investment target variance|Configured adjustment offsets');
+ group('fee','Identifiable fees|Identifiable bank charges|Other operating charges');
+ group('flag','Audit-flagged entries|Flagged entries|All detected flags');
+ group('critical','Critical priority|Invalid debit or credit entries');
+ group('alert','High priority|Medium priority|Unmatched / excess debits|Unclassified credits|Unclassified debits|Unidentified credit value|Unidentified debit value');
+ group('info','Low priority');
+ group('filecheck','Evidence-verified entries|Documented posted value|Mapped adjustments');
+ group('filequestion','Not evidence-verified|Unreported running balances|Missing references');
+ group('copy','Repeated references within ledger|Similar payment candidates');
+ group('pie','Classification coverage|Historical debt payment ratio|Historical personal debt payment ratio|Debt service ratio|Estimated savings rate proxy|Savings rate proxy|Recorded net savings allocation rate|Operating cash surplus margin|Confirmed income coverage');
+ group('budget','Monthly budget');
+ group('loss','Planned monthly reduction|Recorded cash investment losses');
+ group('refund','Mapped recovery / reversal value|Refunds / reversals to review|Savings withdrawals|Emergency savings withdrawals');
+ group('clock','Pending adjustment postings|Pending adjustment value|Designated recurring spending|Historical monthly emergency obligations');
+ group('shield','Outstanding custodial obligations|Recorded custodial obligations|Potential emergency coverage|Emergency fund coverage|Coverage from confirmed reserves|Confirmed obligation coverage');
+ group('target','Suggested emergency fund target|Emergency target incl. obligations|Confirmed obligation reserve target|Full independence capital target|Capital target progress');
+ group('gap','Potential emergency fund gap|Emergency fund gap|Emergency target gap|Confirmed obligation reserve gap|Estimated monthly independence gap|Estimated annual independence gap|Monthly independence gap|Annual independence gap');
+ group('debt','Average monthly debt payments|Declared liabilities|Total liabilities for net worth|Receivables created');
+ group('savings','Emergency savings allocations|Monthly net savings allocation|Net savings allocations|Potential annual savings (10% scenario)|Potential annual savings');
+ group('investment','Investment contributions|Gross investment purchases|Net investment contributions|Monthly net investment contributions|Historical monthly investment contributions|Historical net monthly investment contributions');
+ group('asset','Asset acquisitions|Net worth');
+ group('coins','Interest / passive income|Historical monthly passive income|Realised investment profit');
+ group('trend','Recent classified income change|Recent income change');
+ group('forecast','Projected assets (nominal scenario)|Projected assets in today’s naira (scenario)|Projected assets in today’s naira');
+ group('freedom','Historical passive income coverage|Passive income coverage|Sustainable passive income coverage');
+ function choose(k){if(map.has(k))return map.get(k);if(/priority|flag|invalid|unidentified|unclassified/.test(k))return 'alert';if(/gap|shortfall/.test(k))return 'gap';if(/target|progress/.test(k))return 'target';if(/ratio|margin|rate|coverage/.test(k))return 'pie';if(/project|forecast|scenario/.test(k))return 'forecast';if(/saving/.test(k))return 'savings';if(/invest/.test(k))return 'investment';if(/transfer|movement/.test(k))return 'transfer';if(/balance|cash available/.test(k))return 'wallet';if(/liabilit|debt|loan/.test(k))return 'debt';if(/asset|wealth/.test(k))return 'asset';if(/surplus|profit/.test(k))return 'surplus';if(/expense|spend|debit|payment|outflow/.test(k))return 'expense';if(/income|credit|receipt|revenue|inflow/.test(k))return 'income';if(/fee|charge/.test(k))return 'fee';if(/verified|document/.test(k))return 'filecheck';if(/monthly|annual|period/.test(k))return 'calendar';return 'list';}
+ function sync(){document.querySelectorAll('.kpi,.stat-panel').forEach(card=>{const label=card.querySelector('.kpi-lbl,small');if(!label)return;const key=(card.dataset.kpiKey||label.dataset.kpiKey||label.textContent).trim().toLowerCase();const type=choose(key);let slot=card.querySelector(':scope > .fed-kpi-svg');if(slot?.dataset.icon===type)return;if(!slot){slot=document.createElement('span');slot.className='fed-kpi-svg';slot.setAttribute('aria-hidden','true');card.append(slot);}slot.dataset.icon=type;slot.innerHTML=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" focusable="false" aria-hidden="true">${paths[type]}</svg>`;card.classList.add('fed-has-kpi-svg');});}
+ let pending=false;const schedule=()=>{if(!pending){pending=true;queueMicrotask(()=>{pending=false;sync();});}};sync();new MutationObserver(records=>{if(records.some(r=>!r.target.closest?.('.fed-kpi-svg')))schedule();}).observe(document.querySelector('.main'),{childList:true,subtree:true,characterData:true});
+})();
+
+
+const fiOwnerBaseSwitch=switchTab;switchTab=function(id){const before=active,result=fiOwnerBaseSwitch(id);if(before!==active&&fiOwnerDirty===DATA)refresh();return result};
+
+// Reset options share the existing workspace removal implementation.
+$('resetTop').onclick=()=>{const dlg=$('dashboardResetDialog');if(!dlg.open)dlg.showModal();$('resetCancelChoice').focus();};
+$('resetCancelChoice').onclick=()=>$('dashboardResetDialog').close();
+$('resetViewChoice').onclick=()=>{$('dashboardResetDialog').close();resetDashboardView();};
+$('resetWorkspaceChoice').onclick=()=>{if(validationInProgress)stopPendingValidation();$('dashboardResetDialog').close();removeAllWorkspaceStatements(true);resetDashboardView();switchTab('overview');};
+for(const th of document.querySelectorAll('[data-month-sort]'))th.querySelector('button').onclick=()=>{const key=th.dataset.monthSort;monthReconcileSort={key,dir:monthReconcileSort.key===key?-monthReconcileSort.dir:1};drawMonthTable();};
+const monthDetailsPanel=document.querySelector('.monthly-details');monthDetailsPanel.addEventListener('toggle',()=>{if(monthDetailsPanel.open&&active==='overview')requestAnimationFrame(()=>monthDetailsPanel.querySelector('summary').scrollIntoView({block:'nearest'}));});

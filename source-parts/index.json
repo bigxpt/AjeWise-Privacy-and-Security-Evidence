@@ -1,0 +1,288 @@
+{
+  "note": "Current executable source sections, exact UTF-8 bytes; concatenate parts in order. Offsets refer to the full Public Trial HTML. The embedded dataset, markup and assets are not included here. The complete application can be fetched from staging. Existing application copyright and third-party notices apply; not an open-source licence.",
+  "application_sha256": "5413f1b49e1f9a200309fc392ebc97a772c05747eb582e26ff3c0a6b5092f004",
+  "scripts": [
+    {
+      "build": "current",
+      "script_number": 1,
+      "description": "Embedded JSZip library",
+      "start_in_html_bytes": 4650745,
+      "end_exclusive_in_html_bytes": 4748379,
+      "sha256": "66ba1dc092282ed247db4672397078434816ed77eb09a3fc25166f3dad62ee6c",
+      "size_bytes": 97634,
+      "parts": [
+        {
+          "file": "current-script-01-part-01.txt",
+          "size_bytes": 24000,
+          "sha256": "2ff46329ee6a12662d2f82c4fd6196c8d190a990a7fd2e2dbf9d9380ebde05e3",
+          "start_in_script_bytes": 0,
+          "end_exclusive": 24000
+        },
+        {
+          "file": "current-script-01-part-02.txt",
+          "size_bytes": 24000,
+          "sha256": "9317651052662c79c62bb3f219c2a621a4aa0f7cce963b740d3083a93e2ed09c",
+          "start_in_script_bytes": 24000,
+          "end_exclusive": 48000
+        },
+        {
+          "file": "current-script-01-part-03.txt",
+          "size_bytes": 24000,
+          "sha256": "f34bc0903b826630d314949f0916be4884c5e42931f586fbc6016d11ac8a8ed3",
+          "start_in_script_bytes": 48000,
+          "end_exclusive": 72000
+        },
+        {
+          "file": "current-script-01-part-04.txt",
+          "size_bytes": 24000,
+          "sha256": "8afd858452b38b39bec47091dde879173fa58e7164a914531491ed9edae76f05",
+          "start_in_script_bytes": 72000,
+          "end_exclusive": 96000
+        },
+        {
+          "file": "current-script-01-part-05.txt",
+          "size_bytes": 1634,
+          "sha256": "3ecca86f7f014d8f60fbb9d17693152103265c1078fb6449876e5e82e6f5d70b",
+          "start_in_script_bytes": 96000,
+          "end_exclusive": 97634
+        }
+      ]
+    },
+    {
+      "build": "current",
+      "script_number": 2,
+      "description": "Main application: import, calculations, review, export and rendering",
+      "start_in_html_bytes": 4748397,
+      "end_exclusive_in_html_bytes": 5359124,
+      "sha256": "e0c900ac46a72808505d152aefcea66306724e04a54235e1938b6009590f390c",
+      "size_bytes": 610727,
+      "parts": [
+        {
+          "file": "current-script-02-part-01.txt",
+          "size_bytes": 24000,
+          "sha256": "974dfe6eb28493f4be9a13094f22d404ff92f3a0209d1a2f6d3fbcb99c0dffd9",
+          "start_in_script_bytes": 0,
+          "end_exclusive": 24000
+        },
+        {
+          "file": "current-script-02-part-02.txt",
+          "size_bytes": 24000,
+          "sha256": "6455f7da5523d637e773e42478194f297715bf21cd6bf73162b4d5cf564cd2ff",
+          "start_in_script_bytes": 24000,
+          "end_exclusive": 48000
+        },
+        {
+          "file": "current-script-02-part-03.txt",
+          "size_bytes": 24000,
+          "sha256": "a8478459ef888b2e2ce46e189606d09769cbce9241255cfd528605eaccc1cdaa",
+          "start_in_script_bytes": 48000,
+          "end_exclusive": 72000
+        },
+        {
+          "file": "current-script-02-part-04.txt",
+          "size_bytes": 24000,
+          "sha256": "1ec14ba6268db512e1e6aa283959f644b5689e18c9d8690986a313280a5da530",
+          "start_in_script_bytes": 72000,
+          "end_exclusive": 96000
+        },
+        {
+          "file": "current-script-02-part-05.txt",
+          "size_bytes": 24000,
+          "sha256": "41f3932f4f4cc1efc96faa9a7d1ceda2c8f550be68ce00c2b6748018b63141bc",
+          "start_in_script_bytes": 96000,
+          "end_exclusive": 120000
+        },
+        {
+          "file": "current-script-02-part-06.txt",
+          "size_bytes": 24000,
+          "sha256": "f640073cd936aba977e29e531261df82999a538d4ee7a348b3454c9571782c3f",
+          "start_in_script_bytes": 120000,
+          "end_exclusive": 144000
+        },
+        {
+          "file": "current-script-02-part-07.txt",
+          "size_bytes": 24000,
+          "sha256": "3d69812bd5e91dc39a3d9d9bd232dfc2b8cde28984b6e9a53330e885417937dd",
+          "start_in_script_bytes": 144000,
+          "end_exclusive": 168000
+        },
+        {
+          "file": "current-script-02-part-08.txt",
+          "size_bytes": 24000,
+          "sha256": "862ccfeae35064b301302e7b1812173f3f5ad7c835d71d3309e3d4b9334496f8",
+          "start_in_script_bytes": 168000,
+          "end_exclusive": 192000
+        },
+        {
+          "file": "current-script-02-part-09.txt",
+          "size_bytes": 24000,
+          "sha256": "65e21285399754e4d5fcdf2c2a2e9c5025324ffa54455d4d09e971d321cc6ad2",
+          "start_in_script_bytes": 192000,
+          "end_exclusive": 216000
+        },
+        {
+          "file": "current-script-02-part-10.txt",
+          "size_bytes": 24000,
+          "sha256": "9c46a6cc330ced4c1673319548275e7df97172c94abae1b9a77745b812d5a42b",
+          "start_in_script_bytes": 216000,
+          "end_exclusive": 240000
+        },
+        {
+          "file": "current-script-02-part-11.txt",
+          "size_bytes": 24000,
+          "sha256": "c349634d9eb609fdbca56ad8a60c58b69454bc8e6337c66dc149961ceeedd34f",
+          "start_in_script_bytes": 240000,
+          "end_exclusive": 264000
+        },
+        {
+          "file": "current-script-02-part-12.txt",
+          "size_bytes": 24000,
+          "sha256": "59f67ba8594e225366a11de428c8cd85a60eda48d1bb00bb65d08fe4e195ccf3",
+          "start_in_script_bytes": 264000,
+          "end_exclusive": 288000
+        },
+        {
+          "file": "current-script-02-part-13.txt",
+          "size_bytes": 24000,
+          "sha256": "63ea268dc908a5fbf9b40ca47fdb78204c51f714a9c6eeb0aa331d6ed1328bd1",
+          "start_in_script_bytes": 288000,
+          "end_exclusive": 312000
+        },
+        {
+          "file": "current-script-02-part-14.txt",
+          "size_bytes": 24000,
+          "sha256": "9bf39b60b3509a0916bb7b7b93c635e80653d382d9924106d6f4f52310c750a3",
+          "start_in_script_bytes": 312000,
+          "end_exclusive": 336000
+        },
+        {
+          "file": "current-script-02-part-15.txt",
+          "size_bytes": 24000,
+          "sha256": "9e49660a54d99fba74c44a8a7646fb241ee82f0525fb8956f8bf231f227084fa",
+          "start_in_script_bytes": 336000,
+          "end_exclusive": 360000
+        },
+        {
+          "file": "current-script-02-part-16.txt",
+          "size_bytes": 24000,
+          "sha256": "bd80dc1cbe31edead8800bc2815cd6e3d6dcd40e3acd0d56f7746f645e01b644",
+          "start_in_script_bytes": 360000,
+          "end_exclusive": 384000
+        },
+        {
+          "file": "current-script-02-part-17.txt",
+          "size_bytes": 24000,
+          "sha256": "988c7f8bb3d79f6c1f82674bde21585d748d55c597630f1755a336851c7951c1",
+          "start_in_script_bytes": 384000,
+          "end_exclusive": 408000
+        },
+        {
+          "file": "current-script-02-part-18.txt",
+          "size_bytes": 24000,
+          "sha256": "31d2260cd29ed865768e98db72185673b5ea2ba3fd9f27e469bd2c2c6add0124",
+          "start_in_script_bytes": 408000,
+          "end_exclusive": 432000
+        },
+        {
+          "file": "current-script-02-part-19.txt",
+          "size_bytes": 24000,
+          "sha256": "4d44e8dfaf270c8230c563caa7972b416d9f6a26b3fbcdae9d65c0f98080ce6e",
+          "start_in_script_bytes": 432000,
+          "end_exclusive": 456000
+        },
+        {
+          "file": "current-script-02-part-20.txt",
+          "size_bytes": 24000,
+          "sha256": "bed18a621a9c024e935884ff3080345cf3b99331487ea597763e791f960266e1",
+          "start_in_script_bytes": 456000,
+          "end_exclusive": 480000
+        },
+        {
+          "file": "current-script-02-part-21.txt",
+          "size_bytes": 24000,
+          "sha256": "8fae7026011618d4edb3f73319c5337fe69d9437c97011082a0290850be0ea6b",
+          "start_in_script_bytes": 480000,
+          "end_exclusive": 504000
+        },
+        {
+          "file": "current-script-02-part-22.txt",
+          "size_bytes": 24000,
+          "sha256": "6b733aa7e836ff087bc0bfec81c09c196ed340b43e7eda19fe6d94a6b06f7791",
+          "start_in_script_bytes": 504000,
+          "end_exclusive": 528000
+        },
+        {
+          "file": "current-script-02-part-23.txt",
+          "size_bytes": 24000,
+          "sha256": "14755570eac543177fac725947cff96752e4d8a90f7214c6d060ca3f57b79fe7",
+          "start_in_script_bytes": 528000,
+          "end_exclusive": 552000
+        },
+        {
+          "file": "current-script-02-part-24.txt",
+          "size_bytes": 24000,
+          "sha256": "770b810d4dd8e5249cdfe442aba2ad3eb757b879ae4510d553d215815410b650",
+          "start_in_script_bytes": 552000,
+          "end_exclusive": 576000
+        },
+        {
+          "file": "current-script-02-part-25.txt",
+          "size_bytes": 24000,
+          "sha256": "a11f17855ed749f565589cff3cac143a94967b03dd0f1ce80a107dd501da03a3",
+          "start_in_script_bytes": 576000,
+          "end_exclusive": 600000
+        },
+        {
+          "file": "current-script-02-part-26.txt",
+          "size_bytes": 10727,
+          "sha256": "e0ba46abcc23a9023e306cb91b31ea45bbce7088d07ebd9b89ae046f4eb1392a",
+          "start_in_script_bytes": 600000,
+          "end_exclusive": 610727
+        }
+      ]
+    },
+    {
+      "build": "current",
+      "script_number": 3,
+      "description": "KPI and supplemental display logic",
+      "start_in_html_bytes": 5360868,
+      "end_exclusive_in_html_bytes": 5396422,
+      "sha256": "985582ea08c73d8b0a24c935eb71c13bc548fc2ad0d2fd931b78fdd7e269baca",
+      "size_bytes": 35554,
+      "parts": [
+        {
+          "file": "current-script-03-part-01.txt",
+          "size_bytes": 24000,
+          "sha256": "f3fd83ec4978871c560973aac4a46141a4dc63806fbd120c1b82cb8165ec905b",
+          "start_in_script_bytes": 0,
+          "end_exclusive": 24000
+        },
+        {
+          "file": "current-script-03-part-02.txt",
+          "size_bytes": 11554,
+          "sha256": "92945492f9b5aa578155bc12f26d5dea4e43c3e83c9473f1bc616e84596c8b55",
+          "start_in_script_bytes": 24000,
+          "end_exclusive": 35554
+        }
+      ]
+    },
+    {
+      "build": "current",
+      "script_number": 4,
+      "description": "Privacy verification UI",
+      "start_in_html_bytes": 5396458,
+      "end_exclusive_in_html_bytes": 5403320,
+      "sha256": "e10440b9203d6a0d309b211fccae68c0eb878bb17014f792650ecdabcf28d482",
+      "size_bytes": 6862,
+      "parts": [
+        {
+          "file": "current-script-04-part-01.txt",
+          "size_bytes": 6862,
+          "sha256": "e10440b9203d6a0d309b211fccae68c0eb878bb17014f792650ecdabcf28d482",
+          "start_in_script_bytes": 0,
+          "end_exclusive": 6862
+        }
+      ]
+    }
+  ]
+}

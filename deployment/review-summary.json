@@ -1,0 +1,23 @@
+{
+  "capture_utc": "2026-12-08T16:20:12.6503258Z",
+  "origin": "https://ajewise-rc6-test.bigxpt.workers.dev",
+  "capture_operator": "Developer/user-operated PowerShell HTTP retrieval; supplied archive reviewed and hashes recalculated by ChatGPT. Not an independent third-party network capture.",
+  "verified_resource_count": 15,
+  "all_status_200": true,
+  "all_saved_body_hashes_and_sizes_match": true,
+  "current_source_identical_to_application": true,
+  "application_executable_script_hashes_match": true,
+  "portal_executable_script_hashes_match": true,
+  "redactions": [
+    "Report-To response header (opaque Cloudflare endpoint token)",
+    "CF-RAY response header (request trace identifier)"
+  ],
+  "notes": [
+    "NEL header retained; reporting is configured, not evidence of statement transmission.",
+    "HSTS not present in captured response headers.",
+    "CF-Cache-Status HIT observed alongside Cache-Control no-store.",
+    "No Set-Cookie, Cookie, Authorization, Proxy-Authorization response headers observed.",
+    "No runtime network capture, independent third-party audit, production-origin capture or manifest signature is established by this evidence.",
+    "Downloaded response bodies are omitted from this supplement; retrieve them from the public resource paths and compare hashes."
+  ]
+}

@@ -1,0 +1,242 @@
+{
+  "scope": "Developer/AI-assisted preliminary triage; not a scanner reclassification or independent audit.",
+  "application_sha256": "5413f1b49e1f9a200309fc392ebc97a772c05747eb582e26ff3c0a6b5092f004",
+  "reports": {
+    "IAST": {
+      "critical": 0,
+      "high": 0,
+      "medium": 0,
+      "low": 2
+    },
+    "SAST": {
+      "critical": 0,
+      "high": 10,
+      "medium": 30,
+      "low": 1
+    }
+  },
+  "provisional_counts": {
+    "Likely false positive": 36,
+    "Further validation": 3,
+    "Rule not applicable": 2,
+    "Low contextual risk": 2
+  },
+  "findings": [
+    {
+      "id": "SAST-0001",
+      "severity": "High",
+      "disposition": "Likely false positive"
+    },
+    {
+      "id": "SAST-0002",
+      "severity": "High",
+      "disposition": "Likely false positive"
+    },
+    {
+      "id": "SAST-0003",
+      "severity": "High",
+      "disposition": "Further validation"
+    },
+    {
+      "id": "SAST-0004",
+      "severity": "High",
+      "disposition": "Likely false positive"
+    },
+    {
+      "id": "SAST-0005",
+      "severity": "High",
+      "disposition": "Further validation"
+    },
+    {
+      "id": "SAST-0006",
+      "severity": "High",
+      "disposition": "Likely false positive"
+    },
+    {
+      "id": "SAST-0007",
+      "severity": "High",
+      "disposition": "Likely false positive"
+    },
+    {
+      "id": "SAST-0008",
+      "severity": "High",
+      "disposition": "Likely false positive"
+    },
+    {
+      "id": "SAST-0009",
+      "severity": "High",
+      "disposition": "Likely false positive"
+    },
+    {
+      "id": "SAST-0010",
+      "severity": "High",
+      "disposition": "Likely false positive"
+    },
+    {
+      "id": "SAST-0011",
+      "severity": "Medium",
+      "disposition": "Likely false positive"
+    },
+    {
+      "id": "SAST-0012",
+      "severity": "Medium",
+      "disposition": "Likely false positive"
+    },
+    {
+      "id": "SAST-0013",
+      "severity": "Medium",
+      "disposition": "Likely false positive"
+    },
+    {
+      "id": "SAST-0014",
+      "severity": "Medium",
+      "disposition": "Likely false positive"
+    },
+    {
+      "id": "SAST-0015",
+      "severity": "Medium",
+      "disposition": "Likely false positive"
+    },
+    {
+      "id": "SAST-0016",
+      "severity": "Medium",
+      "disposition": "Likely false positive"
+    },
+    {
+      "id": "SAST-0017",
+      "severity": "Medium",
+      "disposition": "Likely false positive"
+    },
+    {
+      "id": "SAST-0018",
+      "severity": "Medium",
+      "disposition": "Likely false positive"
+    },
+    {
+      "id": "SAST-0019",
+      "severity": "Medium",
+      "disposition": "Likely false positive"
+    },
+    {
+      "id": "SAST-0020",
+      "severity": "Medium",
+      "disposition": "Likely false positive"
+    },
+    {
+      "id": "SAST-0021",
+      "severity": "Medium",
+      "disposition": "Likely false positive"
+    },
+    {
+      "id": "SAST-0022",
+      "severity": "Medium",
+      "disposition": "Likely false positive"
+    },
+    {
+      "id": "SAST-0023",
+      "severity": "Medium",
+      "disposition": "Likely false positive"
+    },
+    {
+      "id": "SAST-0024",
+      "severity": "Medium",
+      "disposition": "Likely false positive"
+    },
+    {
+      "id": "SAST-0025",
+      "severity": "Medium",
+      "disposition": "Likely false positive"
+    },
+    {
+      "id": "SAST-0026",
+      "severity": "Medium",
+      "disposition": "Likely false positive"
+    },
+    {
+      "id": "SAST-0027",
+      "severity": "Medium",
+      "disposition": "Likely false positive"
+    },
+    {
+      "id": "SAST-0028",
+      "severity": "Medium",
+      "disposition": "Likely false positive"
+    },
+    {
+      "id": "SAST-0029",
+      "severity": "Medium",
+      "disposition": "Likely false positive"
+    },
+    {
+      "id": "SAST-0030",
+      "severity": "Medium",
+      "disposition": "Likely false positive"
+    },
+    {
+      "id": "SAST-0031",
+      "severity": "Medium",
+      "disposition": "Likely false positive"
+    },
+    {
+      "id": "SAST-0032",
+      "severity": "Medium",
+      "disposition": "Likely false positive"
+    },
+    {
+      "id": "SAST-0033",
+      "severity": "Medium",
+      "disposition": "Likely false positive"
+    },
+    {
+      "id": "SAST-0034",
+      "severity": "Medium",
+      "disposition": "Likely false positive"
+    },
+    {
+      "id": "SAST-0035",
+      "severity": "Medium",
+      "disposition": "Likely false positive"
+    },
+    {
+      "id": "SAST-0036",
+      "severity": "Medium",
+      "disposition": "Likely false positive"
+    },
+    {
+      "id": "SAST-0037",
+      "severity": "Medium",
+      "disposition": "Rule not applicable"
+    },
+    {
+      "id": "SAST-0038",
+      "severity": "Medium",
+      "disposition": "Low contextual risk"
+    },
+    {
+      "id": "SAST-0039",
+      "severity": "Medium",
+      "disposition": "Low contextual risk"
+    },
+    {
+      "id": "SAST-0040",
+      "severity": "Medium",
+      "disposition": "Rule not applicable"
+    },
+    {
+      "id": "SAST-0041",
+      "severity": "Low",
+      "disposition": "Further validation"
+    },
+    {
+      "id": "IAST-0001",
+      "severity": "Low",
+      "disposition": "Likely false positive"
+    },
+    {
+      "id": "IAST-0002",
+      "severity": "Low",
+      "disposition": "Likely false positive"
+    }
+  ],
+  "follow_up": "Three findings (SAST-0003, 0005, 0041) concern two rendering areas; subsequent targeted local tests passed. Full data-flow coverage remains incomplete. No overall clearance or ASVS level claimed."
+}

@@ -1,0 +1,3001 @@
+               OWASP PTK Security Report
+               Website Vulnerability Scanner Report
+
+
+
+                                               ajewise-rc6-test.bigxpt.workers.dev
+
+
+Summary
+Risk ratings:
+Critical:         0
+High:                             10
+Medium:                                                            30
+Low:               1
+Info:             0
+
+Engine             Critical                  High             Medium                  Low            Info           Total
+SAST               0                         10               30                      1              0              41
+Total              0                         10               30                      1              0              41
+
+
+Confirmed high-risk issues detected; prioritize remediation.
+Exposure & Hygiene:
+Headers: No header issues detected or data unavailable.
+Token/storage: Tokens in storage: No; Cookie HttpOnly missing: No
+Dependencies: No high-risk dependencies identified or data unavailable.
+
+Remediation Plan:
+
+Bucket                                            Items
+Fix now (0–7 days)                                10
+Fix soon (7–30 days)                              30
+Backlog                                           1
+
+
+
+General Information
+
+SAST
+SAST-0001 - DOM-based XSS (taint flow)
+https://ajewise-rc6-test.bigxpt.workers.dev/ L1821:C116
+
+ HIGH       Confidence: 88
+Source / Sink:
+Source: Name: document.querySelector; File: https://ajewise-rc6-test.bigxpt.workers.dev/ :: inline-script[#1]; Location:
+L1844:47–L1844:92
+Sink: Name: card.after; File: https://ajewise-rc6-test.bigxpt.workers.dev/ :: inline-script[#1]; Location: L1821:116–L1821:133
+
+Taint Trace:
+• SOURCE
+   Label: document.querySelector
+   File: https://ajewise-rc6-test.bigxpt.workers.dev/ :: inline-script[#1]
+   Location: L1844:C47 !’ L1844:C92
+• PROPAGATION
+   Label: root
+   File: https://ajewise-rc6-test.bigxpt.workers.dev/ :: inline-script[#1]
+   Location: L1844:C42 !’ L1844:C46
+• PROPAGATION
+   Label: root.querySelector
+OWASP      PTK - ajewise-rc6-test.bigxpt.workers.dev - 2026-12-08 18:20 - Page 1/47
+   File: https://ajewise-rc6-test.bigxpt.workers.dev/ :: inline-script[#1]
+Source Code:
+Source context:
+for(const {r,c,target,delta} of slice){const tr=node('tr'),date=node('td'),party=node('td'),category=node('td'),b=no
+fi-inline-transaction',displayDate(dateOnly(r))+' !—');b.type='button';b.dataset.a=Strin…
+const pagination=node('div','pagination'),buttons=node('div'),prev=node('button','','Previous'),next=node('button','
+next.type='button';prev.setAttribute('data-inline-prev','');next.setAttribute('data-…
+window.addEventListener('resize',()=>{let root=document.querySelector('.fi-evidence-active'),panel=root?.querySelect
+evidence'),card=root?.querySelector('.fi-kpi-selected');if(panel&&card)fiKpiEvidencePlace…
+
+function fiRecoveryTarget(r,c){let d=fiDef(c),k=d.attrs.target,t=fiDef(k);if(!k||!FI_DEFS.has(k)||k===c||d.scope!=..
+Node Type:
+CallExpression
+Description:
+Detects flows where untrusted DOM-derived data (location, element values, storage, message data) reaches HTML/JS execution
+sinks (e.g., innerHTML, document.write, insertAdjacentHTML, location assignment, eval/Function) without passing through a
+recognized sanitizer.
+Recommendation:
+Prevent DOM-based XSS by never inserting untrusted strings directly into HTML or executing them as code. Prefer DOM/text
+APIs, safe templating, or a vetted sanitizer and apply context-aware encoding where needed.Primary: Use textContent / innerText
+or create DOM nodes instead of string-based HTML insertion. If you must insert HTML, sanitize it with a vetted library such as
+DOMPurify.Secondary: Apply context-sensitive encoding for attributes and JavaScript contexts, avoid eval/new
+Function/setTimeout with strings, and prefer safe templating engines.Controls: Use Content Security Policy (CSP), follow
+least-privilege principles, and validate/allow-list input shapes where practical.Testing: Add unit/browser tests for inline handlers
+and client-side flows that read from location, form inputs...
+CWE:
+CWE-79
+OWASP:
+A05:2025 - Injection, A03:2021 - Injection
+References:
+https://owasp.org/www-community/attacks/xss/
+https://cwe.mitre.org/data/definitions/79.html
+
+
+
+SAST-0002 - DOM-based XSS (taint flow)
+https://ajewise-rc6-test.bigxpt.workers.dev/ L1821:C430
+
+ HIGH       Confidence: 88
+Source / Sink:
+Source: Name: document.querySelector; File: https://ajewise-rc6-test.bigxpt.workers.dev/ :: inline-script[#1]; Location:
+L1844:47–L1844:92
+Sink: Name: end.after; File: https://ajewise-rc6-test.bigxpt.workers.dev/ :: inline-script[#1]; Location: L1821:430–L1821:446
+
+Taint Trace:
+• SOURCE
+   Label: document.querySelector
+   File: https://ajewise-rc6-test.bigxpt.workers.dev/ :: inline-script[#1]
+   Location: L1844:C47 !’ L1844:C92
+• PROPAGATION
+   Label: root
+   File: https://ajewise-rc6-test.bigxpt.workers.dev/ :: inline-script[#1]
+   Location: L1844:C42 !’ L1844:C46
+• PROPAGATION
+   Label: root.querySelector
+   File: https://ajewise-rc6-test.bigxpt.workers.dev/ :: inline-script[#1]
+   Location: L1844:C99 !’ L1844:C141
+• PROPAGATION
+   Label: window.addEventListener('resize',()=>{let
+   root=document.querySelector('.fi-evidence-active'),panel=root?.querySelector('.fi-inline-eviden...
+   File: https://ajewise-rc6-test.bigxpt.workers.dev/ :: inline-script[#1]
+   Location: L1844:C99 !’ L1844:C141
+• PROPAGATION
+   Label: panel
+   File: https://ajewise-rc6-test.bigxpt.workers.dev/ :: inline-script[#1]
+   Location: L1844:C93 !’ L1844:C98
+• SINK
+OWASP     PTK - ajewise-rc6-test.bigxpt.workers.dev - 2026-12-08 18:20 - Page 2/47
+   Label: end.after
+Source Code:
+Source context:
+for(const {r,c,target,delta} of slice){const tr=node('tr'),date=node('td'),party=node('td'),category=node('td'),b=no
+fi-inline-transaction',displayDate(dateOnly(r))+' !—');b.type='button';b.dataset.a=Strin…
+const pagination=node('div','pagination'),buttons=node('div'),prev=node('button','','Previous'),next=node('button','
+next.type='button';prev.setAttribute('data-inline-prev','');next.setAttribute('data-…
+window.addEventListener('resize',()=>{let root=document.querySelector('.fi-evidence-active'),panel=root?.querySelect
+evidence'),card=root?.querySelector('.fi-kpi-selected');if(panel&&card)fiKpiEvidencePlace…
+
+function fiRecoveryTarget(r,c){let d=fiDef(c),k=d.attrs.target,t=fiDef(k);if(!k||!FI_DEFS.has(k)||k===c||d.scope!=..
+Node Type:
+CallExpression
+Description:
+Detects flows where untrusted DOM-derived data (location, element values, storage, message data) reaches HTML/JS execution
+sinks (e.g., innerHTML, document.write, insertAdjacentHTML, location assignment, eval/Function) without passing through a
+recognized sanitizer.
+Recommendation:
+Prevent DOM-based XSS by never inserting untrusted strings directly into HTML or executing them as code. Prefer DOM/text
+APIs, safe templating, or a vetted sanitizer and apply context-aware encoding where needed.Primary: Use textContent / innerText
+or create DOM nodes instead of string-based HTML insertion. If you must insert HTML, sanitize it with a vetted library such as
+DOMPurify.Secondary: Apply context-sensitive encoding for attributes and JavaScript contexts, avoid eval/new
+Function/setTimeout with strings, and prefer safe templating engines.Controls: Use Content Security Policy (CSP), follow
+least-privilege principles, and validate/allow-list input shapes where practical.Testing: Add unit/browser tests for inline handlers
+and client-side flows that read from location, form inputs...
+CWE:
+CWE-79
+OWASP:
+A05:2025 - Injection, A03:2021 - Injection
+References:
+https://owasp.org/www-community/attacks/xss/
+https://cwe.mitre.org/data/definitions/79.html
+
+
+
+SAST-0003 - DOM-based XSS (taint flow)
+https://ajewise-rc6-test.bigxpt.workers.dev/ L2026:C828
+
+ HIGH       Confidence: 88
+Source / Sink:
+Source: Name: document.querySelector; File: https://ajewise-rc6-test.bigxpt.workers.dev/ :: inline-script[#1]; Location:
+L2026:694–L2026:747
+Sink: Name: footer.innerHTML; File: https://ajewise-rc6-test.bigxpt.workers.dev/ :: inline-script[#1]; Location:
+L2026:828–L2026:844
+Taint Trace:
+• SOURCE
+   Label: document.querySelector
+   File: https://ajewise-rc6-test.bigxpt.workers.dev/ :: inline-script[#1]
+   Location: L2026:C694 !’ L2026:C747
+• PROPAGATION
+   Label: footer
+   File: https://ajewise-rc6-test.bigxpt.workers.dev/ :: inline-script[#1]
+   Location: L2026:C687 !’ L2026:C693
+• PROPAGATION
+   Label: footer.dataset
+   File: https://ajewise-rc6-test.bigxpt.workers.dev/ :: inline-script[#1]
+   Location: L2026:C1069 !’ L2026:C1083
+• PROPAGATION
+   Label: ooter-note');if(footer){if(!footer.dataset.original)footer.dataset.original=footer.innerHTML;footer.innerHTML=otherBank()?'<st
+   rong>Import...
+   File: https://ajewise-rc6-test.bigxpt.workers.dev/ :: inline-script[#1]
+   Location: L2026:C845 !’ L2026:C1092
+• SINK
+   Label: footer.innerHTML
+   File: https://ajewise-rc6-test.bigxpt.workers.dev/ :: inline-script[#1]
+   Location: L2026:C828 !’ L2026:C1092
+OWASP PTK - ajewise-rc6-test.bigxpt.workers.dev - 2026-12-08 18:20 - Page 3/47
+Source Code:
+Source context:
+scheduleMobile();
+
+ss bank postings. Headline external and economic KPIs never count identified own-fund transfers.';}let
+footer=document.querySelector('#view-overview .footer-note');if(footer){if(!footer.dataset.original)footer.dataset.o
+// Unified local review settings. Original extracted labels remain immutable.
+const cpScope=()=>JSON.stringify([bankLabel(),String(DATA.account??''),!!DATA.synthetic]);
+
+Sink context:
+scheduleMobile();
+
+#view-overview .footer-note');if(footer){if(!footer.dataset.original)footer.dataset.original=footer.innerHTML;footer
+Bank()?'<strong>Important:</strong> Preliminary bank-statement analytics. Posted credits…
+// Unified local review settings. Original extracted labels remain immutable.
+const cpScope=()=>JSON.stringify([ban...
+Node Type:
+AssignmentExpression
+Description:
+Detects flows where untrusted DOM-derived data (location, element values, storage, message data) reaches HTML/JS execution
+sinks (e.g., innerHTML, document.write, insertAdjacentHTML, location assignment, eval/Function) without passing through a
+recognized sanitizer.
+Recommendation:
+Prevent DOM-based XSS by never inserting untrusted strings directly into HTML or executing them as code. Prefer DOM/text
+APIs, safe templating, or a vetted sanitizer and apply context-aware encoding where needed.Primary: Use textContent / innerText
+or create DOM nodes instead of string-based HTML insertion. If you must insert HTML, sanitize it with a vetted library such as
+DOMPurify.Secondary: Apply context-sensitive encoding for attributes and JavaScript contexts, avoid eval/new
+Function/setTimeout with strings, and prefer safe templating engines.Controls: Use Content Security Policy (CSP), follow
+least-privilege principles, and validate/allow-list input shapes where practical.Testing: Add unit/browser tests for inline handlers
+and client-side flows that read from location, form inputs...
+CWE:
+CWE-79
+OWASP:
+A05:2025 - Injection, A03:2021 - Injection
+References:
+https://owasp.org/www-community/attacks/xss/
+https://cwe.mitre.org/data/definitions/79.html
+
+
+
+SAST-0004 - DOM-based XSS (taint flow)
+https://ajewise-rc6-test.bigxpt.workers.dev/ L2103:C887
+
+ HIGH       Confidence: 79
+Source / Sink:
+Source: Name: localStorage.getItem; File: https://ajewise-rc6-test.bigxpt.workers.dev/ :: inline-script[#1]; Location: L51:14–L51:66
+Sink: Name: innerHTML; File: https://ajewise-rc6-test.bigxpt.workers.dev/ :: inline-script[#1]; Location: L2103:887–L2103:915
+
+Taint Trace:
+• SOURCE
+   Label: localStorage.getItem
+   File: https://ajewise-rc6-test.bigxpt.workers.dev/ :: inline-script[#1]
+   Location: L51:C14 !’ L51:C66
+• PROPAGATION
+   Label: saved
+   File: https://ajewise-rc6-test.bigxpt.workers.dev/ :: inline-script[#1]
+   Location: L51:C8 !’ L51:C13
+• PROPAGATION
+   Label: dateDisplayFormat
+   File: https://ajewise-rc6-test.bigxpt.workers.dev/ :: inline-script[#1]
+   Location: L51:C104 !’ L51:C121
+• PROPAGATION
+   Label: ssed],['Ownership alias sets',ownership],['Custom ledger
+   names',ledgerNamesExport().filter(x=>x.name).length],['Dashboard date format',da...
+   File: https://ajewise-rc6-test.bigxpt.workers.dev/ :: inline-script[#1]
+   Location: L2103:C820 !’ L2103:C863
+• PROPAGATION
+   Label: ismissed=(DATA.transferDismissed||[]).length,ownership=Object.keys(DATA.transferAliases||{}).length;let items=[['Saved
+OWASP      PTK - ajewise-rc6-test.bigxpt.workers.dev - 2026-12-08 18:20 - Page 4/47
+   classifications',n...
+Source Code:
+Source context:
+const DATE_DEFAULT='YYYY-MM-DD';
+let dateDisplayFormat=DATE_DEFAULT;
+try{let saved=localStorage.getItem('financialDashboardDateFormat');if(Object.hasOwn(DATE_FORMATS,saved))dateDisplayF
+at=saved}catch(_){}
+function displayDate(value){let s=String(value??''),m=s.match(/^(\d{4})-(\d{2})-(\d{2})$/);if(!m)return s;let
+[,y,mo,d]=m,month=DATE_MONTHS[+mo-1];if(!month)return s;switch(dateDisplayFormat){case 'DD/MM/YYYY':return `${…
+function displayMonth(value){let s=String(value??''),m=s.match(/^(\d{4})-(\d{2})$/);if(!m)return s;let
+[,y,mo]=m,month=DATE_MONTHS[+mo-1];if(!month)return s;switch(dateDisplayFormat){case 'DD/MM/YYYY':case
+'MM/DD/YYYY':r…
+
+Sink context:
+// Unified settings bundle: one active bank/account, exact transaction identities; legacy CSV is accepted.
+…
+gerNa...
+Node Type:
+AssignmentExpression
+Description:
+Detects flows where untrusted DOM-derived data (location, element values, storage, message data) reaches HTML/JS execution
+sinks (e.g., innerHTML, document.write, insertAdjacentHTML, location assignment, eval/Function) without passing through a
+recognized sanitizer.
+Recommendation:
+Prevent DOM-based XSS by never inserting untrusted strings directly into HTML or executing them as code. Prefer DOM/text
+APIs, safe templating, or a vetted sanitizer and apply context-aware encoding where needed.Primary: Use textContent / innerText
+or create DOM nodes instead of string-based HTML insertion. If you must insert HTML, sanitize it with a vetted library such as
+DOMPurify.Secondary: Apply context-sensitive encoding for attributes and JavaScript contexts, avoid eval/new
+Function/setTimeout with strings, and prefer safe templating engines.Controls: Use Content Security Policy (CSP), follow
+least-privilege principles, and validate/allow-list input shapes where practical.Testing: Add unit/browser tests for inline handlers
+and client-side flows that read from location, form inputs...
+CWE:
+CWE-79
+OWASP:
+A05:2025 - Injection, A03:2021 - Injection
+References:
+https://owasp.org/www-community/attacks/xss/
+https://cwe.mitre.org/data/definitions/79.html
+
+
+
+SAST-0005 - Template injection (taint flow)
+https://ajewise-rc6-test.bigxpt.workers.dev/ L2026:C828
+
+ HIGH       Confidence: 74
+Source / Sink:
+Source: Name: document.querySelector; File: https://ajewise-rc6-test.bigxpt.workers.dev/ :: inline-script[#1]; Location:
+L2026:694–L2026:747
+Sink: Name: footer.innerHTML; File: https://ajewise-rc6-test.bigxpt.workers.dev/ :: inline-script[#1]; Location:
+L2026:828–L2026:844
+Taint Trace:
+• SOURCE
+   Label: document.querySelector
+   File: https://ajewise-rc6-test.bigxpt.workers.dev/ :: inline-script[#1]
+   Location: L2026:C694 !’ L2026:C747
+• PROPAGATION
+   Label: footer
+   File: https://ajewise-rc6-test.bigxpt.workers.dev/ :: inline-script[#1]
+   Location: L2026:C687 !’ L2026:C693
+• PROPAGATION
+   Label: footer.dataset
+   File: https://ajewise-rc6-test.bigxpt.workers.dev/ :: inline-script[#1]
+   Location: L2026:C1069 !’ L2026:C1083
+• PROPAGATION
+   Label: ooter-note');if(footer){if(!footer.dataset.original)footer.dataset.original=footer.innerHTML;footer.innerHTML=otherBank()?'<st
+   rong>Import...
+   File: https://ajewise-rc6-test.bigxpt.workers.dev/ :: inline-script[#1]
+   Location: L2026:C845 !’ L2026:C1092
+OWASP
+• SINK PTK - ajewise-rc6-test.bigxpt.workers.dev - 2026-12-08 18:20 - Page 5/47
+Source Code:
+Source context:
+scheduleMobile();
+
+ss bank postings. Headline external and economic KPIs never count identified own-fund transfers.';}let
+footer=document.querySelector('#view-overview .footer-note');if(footer){if(!footer.dataset.original)footer.dataset.o
+// Unified local review settings. Original extracted labels remain immutable.
+const cpScope=()=>JSON.stringify([bankLabel(),String(DATA.account??''),!!DATA.synthetic]);
+
+Sink context:
+scheduleMobile();
+
+#view-overview .footer-note');if(footer){if(!footer.dataset.original)footer.dataset.original=footer.innerHTML;footer
+Bank()?'<strong>Important:</strong> Preliminary bank-statement analytics. Posted credits…
+// Unified local review settings. Original extracted labels remain immutable.
+const cpScope=()=>JSON.stringify([ban...
+Node Type:
+AssignmentExpression
+Description:
+Tainted data flows into client-side template sources or rendered HTML sinks.
+Recommendation:
+Avoid compiling templates from untrusted strings; use precompiled templates.Sanitize render output before inserting into the
+DOM.
+CWE:
+CWE-94
+OWASP:
+A05:2025 - Injection, A03:2021 - Injection
+References:
+https://owasp.org/www-community/attacks/Template_Injection
+https://cwe.mitre.org/data/definitions/94.html
+
+
+
+SAST-0006 - Template injection (taint flow)
+https://ajewise-rc6-test.bigxpt.workers.dev/ L2103:C887
+
+ HIGH       Confidence: 65
+Source / Sink:
+Source: Name: localStorage.getItem; File: https://ajewise-rc6-test.bigxpt.workers.dev/ :: inline-script[#1]; Location: L51:14–L51:66
+Sink: Name: innerHTML; File: https://ajewise-rc6-test.bigxpt.workers.dev/ :: inline-script[#1]; Location: L2103:887–L2103:915
+Taint Trace:
+• SOURCE
+   Label: localStorage.getItem
+   File: https://ajewise-rc6-test.bigxpt.workers.dev/ :: inline-script[#1]
+   Location: L51:C14 !’ L51:C66
+• PROPAGATION
+   Label: saved
+   File: https://ajewise-rc6-test.bigxpt.workers.dev/ :: inline-script[#1]
+   Location: L51:C8 !’ L51:C13
+• PROPAGATION
+   Label: dateDisplayFormat
+   File: https://ajewise-rc6-test.bigxpt.workers.dev/ :: inline-script[#1]
+   Location: L51:C104 !’ L51:C121
+• PROPAGATION
+   Label: ssed],['Ownership alias sets',ownership],['Custom ledger
+   names',ledgerNamesExport().filter(x=>x.name).length],['Dashboard date format',da...
+   File: https://ajewise-rc6-test.bigxpt.workers.dev/ :: inline-script[#1]
+   Location: L2103:C820 !’ L2103:C863
+• PROPAGATION
+   Label: ismissed=(DATA.transferDismissed||[]).length,ownership=Object.keys(DATA.transferAliases||{}).length;let items=[['Saved
+   classifications',n...
+   File: https://ajewise-rc6-test.bigxpt.workers.dev/ :: inline-script[#1]
+   Location: L2103:C345 !’ L2103:C864
+• PROPAGATION
+   Label: items
+   File: https://ajewise-rc6-test.bigxpt.workers.dev/
+OWASP      PTK - ajewise-rc6-test.bigxpt.workers.dev  :: inline-script[#1]
+                                                              - 2026-12-08 18:20 - Page 6/47
+   Location: L2103:C339 !’ L2103:C344
+Source Code:
+Source context:
+const DATE_DEFAULT='YYYY-MM-DD';
+let dateDisplayFormat=DATE_DEFAULT;
+try{let saved=localStorage.getItem('financialDashboardDateFormat');if(Object.hasOwn(DATE_FORMATS,saved))dateDisplayF
+at=saved}catch(_){}
+function displayDate(value){let s=String(value??''),m=s.match(/^(\d{4})-(\d{2})-(\d{2})$/);if(!m)return s;let
+[,y,mo,d]=m,month=DATE_MONTHS[+mo-1];if(!month)return s;switch(dateDisplayFormat){case 'DD/MM/YYYY':return `${…
+function displayMonth(value){let s=String(value??''),m=s.match(/^(\d{4})-(\d{2})$/);if(!m)return s;let
+[,y,mo]=m,month=DATE_MONTHS[+mo-1];if(!month)return s;switch(dateDisplayFormat){case 'DD/MM/YYYY':case
+'MM/DD/YYYY':r…
+
+Sink context:
+// Unified settings bundle: one active bank/account, exact transaction identities; legacy CSV is accepted.
+…
+gerNa...
+Node Type:
+AssignmentExpression
+Description:
+Tainted data flows into client-side template sources or rendered HTML sinks.
+Recommendation:
+Avoid compiling templates from untrusted strings; use precompiled templates.Sanitize render output before inserting into the
+DOM.
+CWE:
+CWE-94
+OWASP:
+A05:2025 - Injection, A03:2021 - Injection
+References:
+https://owasp.org/www-community/attacks/Template_Injection
+https://cwe.mitre.org/data/definitions/94.html
+
+
+
+SAST-0007 - DOM-based Link Manipulation (taint flow)
+https://ajewise-rc6-test.bigxpt.workers.dev/ L2108:C669
+
+ HIGH       Confidence: 65
+Source / Sink:
+Source: Name: localStorage.getItem; File: https://ajewise-rc6-test.bigxpt.workers.dev/ :: inline-script[#1]; Location: L51:14–L51:66
+Sink: Name: a.href; File: https://ajewise-rc6-test.bigxpt.workers.dev/ :: inline-script[#1]; Location: L2108:669–L2108:675
+Taint Trace:
+• SOURCE
+   Label: localStorage.getItem
+   File: https://ajewise-rc6-test.bigxpt.workers.dev/ :: inline-script[#1]
+   Location: L51:C14 !’ L51:C66
+• PROPAGATION
+   Label: saved
+   File: https://ajewise-rc6-test.bigxpt.workers.dev/ :: inline-script[#1]
+   Location: L51:C8 !’ L51:C13
+• PROPAGATION
+   Label: dateDisplayFormat
+   File: https://ajewise-rc6-test.bigxpt.workers.dev/ :: inline-script[#1]
+   Location: L51:C104 !’ L51:C121
+• PROPAGATION
+   Label: function settingsDownload(){let
+   payload={format:'Financial-Empowerment-Settings',version:10,ledgerNames:ledgerNamesExport(),dateFormat:da...
+   File: https://ajewise-rc6-test.bigxpt.workers.dev/ :: inline-script[#1]
+   Location: L2108:C40 !’ L2108:C540
+• PROPAGATION
+   Label: payload
+   File: https://ajewise-rc6-test.bigxpt.workers.dev/ :: inline-script[#1]
+   Location: L2108:C32 !’ L2108:C39
+• PROPAGATION
+   Label: JSON.stringify
+   File: https://ajewise-rc6-test.bigxpt.workers.dev/ :: inline-script[#1]
+   Location:
+OWASP      PTKL2108:C579    !’ L2108:C609
+                  - ajewise-rc6-test.bigxpt.workers.dev       - 2026-12-08 18:20 - Page 7/47
+Source Code:
+Source context:
+const DATE_DEFAULT='YYYY-MM-DD';
+let dateDisplayFormat=DATE_DEFAULT;
+try{let saved=localStorage.getItem('financialDashboardDateFormat');if(Object.hasOwn(DATE_FORMATS,saved))dateDisplayF
+at=saved}catch(_){}
+function displayDate(value){let s=String(value??''),m=s.match(/^(\d{4})-(\d{2})-(\d{2})$/);if(!m)return s;let
+[,y,mo,d]=m,month=DATE_MONTHS[+mo-1];if(!month)return s;switch(dateDisplayFormat){case 'DD/MM/YYYY':return `${…
+function displayMonth(value){let s=String(value??''),m=s.match(/^(\d{4})-(\d{2})$/);if(!m)return s;let
+[,y,mo]=m,month=DATE_MONTHS[+mo-1];if(!month)return s;switch(dateDisplayFormat){case 'DD/MM/YYYY':case
+'MM/DD/YYYY':r…
+
+Sink context:
+function custodyOwnerExport(){let tags=fiState().tags;return TX.filter(r=>tags[fiRowKey(r)]?.custodyOwner).map(r=>..
+Node Type:
+AssignmentExpression
+Description:
+Untrusted DOM data flows into link href attributes without recognised sanitisation. Attackers can surface malicious destinations in
+displayed links, aiding phishing or click-jacking scenarios.
+Recommendation:
+Allow-list link destinations or map tokens to server-side known URLs; do not reflect arbitrary strings into href attributes.Ensure
+displayed link text matches the trusted destination so users cannot be tricked into clicking a mismatched URL.Sanitise or
+normalise protocol and hostname components (e.g., enforce https, same-origin).
+CWE:
+CWE-451
+OWASP:
+A02:2025 - Security Misconfiguration, A05:2021 - Security Misconfiguration
+References:
+https://owasp.org/www-community/attacks/Content_Spoofing
+https://cwe.mitre.org/data/definitions/451.html
+
+
+
+SAST-0008 - Untrusted DOM data into navigation-adjacent sinks
+https://ajewise-rc6-test.bigxpt.workers.dev/ L59:C769
+
+ HIGH       Confidence: 75
+Source / Sink:
+Source: Name: localStorage.getItem; File: https://ajewise-rc6-test.bigxpt.workers.dev/ :: inline-script[#1]; Location: L51:14–L51:66
+Sink: Name: select.value; File: https://ajewise-rc6-test.bigxpt.workers.dev/ :: inline-script[#1]; Location: L59:769–L59:781
+Taint Trace:
+• SOURCE
+   Label: localStorage.getItem
+   File: https://ajewise-rc6-test.bigxpt.workers.dev/ :: inline-script[#1]
+   Location: L51:C14 !’ L51:C66
+• PROPAGATION
+   Label: saved
+   File: https://ajewise-rc6-test.bigxpt.workers.dev/ :: inline-script[#1]
+   Location: L51:C8 !’ L51:C13
+• PROPAGATION
+   Label: dateDisplayFormat
+   File: https://ajewise-rc6-test.bigxpt.workers.dev/ :: inline-script[#1]
+   Location: L51:C104 !’ L51:C121
+• SINK
+   Label: select.value
+   File: https://ajewise-rc6-test.bigxpt.workers.dev/ :: inline-script[#1]
+   Location: L59:C769 !’ L59:C799
+
+
+
+
+OWASP PTK - ajewise-rc6-test.bigxpt.workers.dev - 2026-12-08 18:20 - Page 8/47
+Source Code:
+Source context:
+const DATE_DEFAULT='YYYY-MM-DD';
+let dateDisplayFormat=DATE_DEFAULT;
+try{let saved=localStorage.getItem('financialDashboardDateFormat');if(Object.hasOwn(DATE_FORMATS,saved))dateDisplayF
+at=saved}catch(_){}
+function displayDate(value){let s=String(value??''),m=s.match(/^(\d{4})-(\d{2})-(\d{2})$/);if(!m)return s;let
+[,y,mo,d]=m,month=DATE_MONTHS[+mo-1];if(!month)return s;switch(dateDisplayFormat){case 'DD/MM/YYYY':return `${…
+function displayMonth(value){let s=String(value??''),m=s.match(/^(\d{4})-(\d{2})$/);if(!m)return s;let
+[,y,mo]=m,month=DATE_MONTHS[+mo-1];if(!month)return s;switch(dateDisplayFormat){case 'DD/MM/YYYY':case
+'MM/DD/YYYY':r…
+
+Sink context:
+const prettyTime=t=>displayTimestamp(t,DATA.bank==='Zenith Bank'||DATA.bank==='GTBank');
+const datePreviewMarkup=d...
+Node Type:
+AssignmentExpression
+Description:
+Untrusted data from DOM/location/storage/message sources flows into navigation-adjacent sinks
+(formAction/target/method/value/placeholder, history push/replace URL) without validation.
+Recommendation:
+Validate or allow-list values before assigning them to form metadata, placeholders, or styles. Prefer safe DOM APIs (textContent,
+dataset) when representing user data.Keep document.title and history.pushState/replaceState inputs confined to trusted sources;
+normalise or encode untrusted data first.When creating HTML documents dynamically, ensure the template string is static or
+sanitised with vetted libraries such as DOMPurify.
+CWE:
+CWE-451
+OWASP:
+A02:2025 - Security Misconfiguration, A05:2021 - Security Misconfiguration
+References:
+https://owasp.org/www-community/attacks/Content_Spoofing
+https://cwe.mitre.org/data/definitions/451.html
+
+
+
+SAST-0009 - Untrusted DOM data into navigation-adjacent sinks
+https://ajewise-rc6-test.bigxpt.workers.dev/ L1889:C1
+
+ HIGH       Confidence: 65
+Source / Sink:
+Source: Name: localStorage.getItem; File: https://ajewise-rc6-test.bigxpt.workers.dev/ :: inline-script[#1]; Location:
+L1605:76–L1605:117
+Sink: Name: value; File: https://ajewise-rc6-test.bigxpt.workers.dev/ :: inline-script[#1]; Location: L1889:1–L1889:26
+
+Taint Trace:
+• SOURCE
+   Label: localStorage.getItem
+   File: https://ajewise-rc6-test.bigxpt.workers.dev/ :: inline-script[#1]
+   Location: L1605:C76 !’ L1605:C117
+• PROPAGATION
+   Label: function fiOwnerReadJournal(){if(!awLegacyOwnerRead)return {};try{const
+   raw=localStorage.getItem(fiOwnerStorageKey())||'{}';if(raw.length...
+   File: https://ajewise-rc6-test.bigxpt.workers.dev/ :: inline-script[#1]
+   Location: L1605:C76 !’ L1605:C123
+• PROPAGATION
+   Label: raw
+   File: https://ajewise-rc6-test.bigxpt.workers.dev/ :: inline-script[#1]
+   Location: L1605:C72 !’ L1605:C75
+• PROPAGATION
+   Label: JSON.parse
+   File: https://ajewise-rc6-test.bigxpt.workers.dev/ :: inline-script[#1]
+   Location: L1605:C199 !’ L1605:C214
+• PROPAGATION
+   Label: x
+   File: https://ajewise-rc6-test.bigxpt.workers.dev/ :: inline-script[#1]
+   Location: L1605:C197 !’ L1605:C198
+• PROPAGATION
+OWASP PTK - ajewise-rc6-test.bigxpt.workers.dev - 2026-12-08 18:20 - Page 9/47
+   Label: ey())||'{}';if(raw.length>5*1024*1024)throw Error('Legacy journal size limit');const x=JSON.parse(raw);return x&&typeof
+Source Code:
+Source context:
+function fiOwnerStorageKey(){let k=fiOwnerDataKeys.get(DATA);if(k)return k;let
+h=fiOwnerHash(JSON.stringify([!!DATA.synthetic,DATA.periodStart,DATA.periodEnd,TX.length]));for(const x of
+[...fiOwnerIndex().hashes].sort())…
+let awLegacyOwnerRead=false;
+function fiOwnerReadJournal(){if(!awLegacyOwnerRead)return {};try{const
+raw=localStorage.getItem(fiOwnerStorageKey())||'{}';if(raw.length>5*1024*1024)throw Error('Legacy journal size limit
+x=JSON.parse(raw);retur…
+function fiOwnerRestoreLocal(st,onlyMissing=false){const saved=fiOwnerReadJournal(),
+keys=Object.keys(saved);if(!keys.length)return;const by=fiOwnerIndex().byHash;for(const k of keys){const
+r=by.get(k),v=saved[k];if(r&&v…
+function fiOwnerRemember(st,key){(st.ownerAutoTracked??={})[key]=true;(st.ownerAutoPen...
+Node Type:
+AssignmentExpression
+Description:
+Untrusted data from DOM/location/storage/message sources flows into navigation-adjacent sinks
+(formAction/target/method/value/placeholder, history push/replace URL) without validation.
+Recommendation:
+Validate or allow-list values before assigning them to form metadata, placeholders, or styles. Prefer safe DOM APIs (textContent,
+dataset) when representing user data.Keep document.title and history.pushState/replaceState inputs confined to trusted sources;
+normalise or encode untrusted data first.When creating HTML documents dynamically, ensure the template string is static or
+sanitised with vetted libraries such as DOMPurify.
+CWE:
+CWE-451
+OWASP:
+A02:2025 - Security Misconfiguration, A05:2021 - Security Misconfiguration
+References:
+https://owasp.org/www-community/attacks/Content_Spoofing
+https://cwe.mitre.org/data/definitions/451.html
+
+
+
+SAST-0010 - Untrusted DOM data into navigation-adjacent sinks
+https://ajewise-rc6-test.bigxpt.workers.dev/ L1890:C1
+
+ HIGH       Confidence: 65
+Source / Sink:
+Source: Name: localStorage.getItem; File: https://ajewise-rc6-test.bigxpt.workers.dev/ :: inline-script[#1]; Location:
+L1605:76–L1605:117
+Sink: Name: value; File: https://ajewise-rc6-test.bigxpt.workers.dev/ :: inline-script[#1]; Location: L1890:1–L1890:28
+
+Taint Trace:
+• SOURCE
+   Label: localStorage.getItem
+   File: https://ajewise-rc6-test.bigxpt.workers.dev/ :: inline-script[#1]
+   Location: L1605:C76 !’ L1605:C117
+• PROPAGATION
+   Label: function fiOwnerReadJournal(){if(!awLegacyOwnerRead)return {};try{const
+   raw=localStorage.getItem(fiOwnerStorageKey())||'{}';if(raw.length...
+   File: https://ajewise-rc6-test.bigxpt.workers.dev/ :: inline-script[#1]
+   Location: L1605:C76 !’ L1605:C123
+• PROPAGATION
+   Label: raw
+   File: https://ajewise-rc6-test.bigxpt.workers.dev/ :: inline-script[#1]
+   Location: L1605:C72 !’ L1605:C75
+• PROPAGATION
+   Label: JSON.parse
+   File: https://ajewise-rc6-test.bigxpt.workers.dev/ :: inline-script[#1]
+   Location: L1605:C199 !’ L1605:C214
+• PROPAGATION
+   Label: x
+   File: https://ajewise-rc6-test.bigxpt.workers.dev/ :: inline-script[#1]
+   Location: L1605:C197 !’ L1605:C198
+• PROPAGATION
+   Label: ey())||'{}';if(raw.length>5*1024*1024)throw Error('Legacy journal size limit');const x=JSON.parse(raw);return x&&typeof
+   x==='object'&&!Ar...
+OWASP      PTK - ajewise-rc6-test.bigxpt.workers.dev - 2026-12-08 18:20 - Page 10/47
+   File: https://ajewise-rc6-test.bigxpt.workers.dev/ :: inline-script[#1]
+Source Code:
+Source context:
+function fiOwnerStorageKey(){let k=fiOwnerDataKeys.get(DATA);if(k)return k;let
+h=fiOwnerHash(JSON.stringify([!!DATA.synthetic,DATA.periodStart,DATA.periodEnd,TX.length]));for(const x of
+[...fiOwnerIndex().hashes].sort())…
+let awLegacyOwnerRead=false;
+function fiOwnerReadJournal(){if(!awLegacyOwnerRead)return {};try{const
+raw=localStorage.getItem(fiOwnerStorageKey())||'{}';if(raw.length>5*1024*1024)throw Error('Legacy journal size limit
+x=JSON.parse(raw);retur…
+function fiOwnerRestoreLocal(st,onlyMissing=false){const saved=fiOwnerReadJournal(),
+keys=Object.keys(saved);if(!keys.length)return;const by=fiOwnerIndex().byHash;for(const k of keys){const
+r=by.get(k),v=saved[k];if(r&&v…
+function fiOwnerRemember(st,key){(st.ownerAutoTracked??={})[key]=true;(st.ownerAutoPen...
+Node Type:
+AssignmentExpression
+Description:
+Untrusted data from DOM/location/storage/message sources flows into navigation-adjacent sinks
+(formAction/target/method/value/placeholder, history push/replace URL) without validation.
+Recommendation:
+Validate or allow-list values before assigning them to form metadata, placeholders, or styles. Prefer safe DOM APIs (textContent,
+dataset) when representing user data.Keep document.title and history.pushState/replaceState inputs confined to trusted sources;
+normalise or encode untrusted data first.When creating HTML documents dynamically, ensure the template string is static or
+sanitised with vetted libraries such as DOMPurify.
+CWE:
+CWE-451
+OWASP:
+A02:2025 - Security Misconfiguration, A05:2021 - Security Misconfiguration
+References:
+https://owasp.org/www-community/attacks/Content_Spoofing
+https://cwe.mitre.org/data/definitions/451.html
+
+
+
+SAST-0011 - Inline event handler built from dynamic data
+https://ajewise-rc6-test.bigxpt.workers.dev/ L15:C46967
+
+ MEDIUM         Confidence: 58
+Source / Sink:
+Source: Name: o.port1.onmessage; File: https://ajewise-rc6-test.bigxpt.workers.dev/ :: inline-script[#0]; Location:
+L15:46967–L15:46986
+Sink: Name: o.port1.onmessage; File: https://ajewise-rc6-test.bigxpt.workers.dev/ :: inline-script[#0]; Location:
+L15:46967–L15:46984
+Taint Trace:
+• STEP
+
+Source Code:
+Source context:
+*/
+
+=null},t.document.documentElement.appendChild(e)}:function(){setTimeout(u,0)};else{var o=new
+t.MessageChannel;o.port1.onmessage=u,r=function(){o.port2.postMessage(0)}}var h=[];function u(){var e,t;n=!0;for(var
+r=h.length…
+
+Sink context:
+*/
+
+=null},t.document.documentElement.appendChild(e)}:function(){setTimeout(u,0)};else{var o=new
+t.MessageChannel;o.port1.onmessage=u,r=function(){o.port2.postMessage(0)}}var h=[];function u(){var e,t;n=!0;for(var
+r=h.length…
+Node Type:
+AssignmentExpression
+Description:
+Assigning dynamic strings to inline event handlers (on* properties or setAttribute('on...', ...)) can execute attacker-controlled
+JavaScript.
+
+
+
+
+OWASP PTK - ajewise-rc6-test.bigxpt.workers.dev - 2026-12-08 18:20 - Page 11/47
+Recommendation:
+Prevent DOM-based XSS by never inserting untrusted strings directly into HTML or executing them as code. Prefer DOM/text
+APIs, safe templating, or a vetted sanitizer and apply context-aware encoding where needed.Primary: Use textContent / innerText
+or create DOM nodes instead of string-based HTML insertion. If you must insert HTML, sanitize it with a vetted library such as
+DOMPurify.Secondary: Apply context-sensitive encoding for attributes and JavaScript contexts, avoid eval/new
+Function/setTimeout with strings, and prefer safe templating engines.Controls: Use Content Security Policy (CSP), follow
+least-privilege principles, and validate/allow-list input shapes where practical.Testing: Add unit/browser tests for inline handlers
+and client-side flows that read from location, form inputs...
+CWE:
+CWE-79
+OWASP:
+A05:2025 - Injection, A03:2021 - Injection
+References:
+https://owasp.org/www-community/attacks/xss/
+https://cwe.mitre.org/data/definitions/79.html
+
+
+
+SAST-0012 - Inline event handler built from dynamic data
+https://ajewise-rc6-test.bigxpt.workers.dev/ L15:C95896
+
+ MEDIUM         Confidence: 58
+Source / Sink:
+Source: Name: r.onmessage; File: https://ajewise-rc6-test.bigxpt.workers.dev/ :: inline-script[#0]; Location: L15:95896–L15:95909
+Sink: Name: r.onmessage; File: https://ajewise-rc6-test.bigxpt.workers.dev/ :: inline-script[#0]; Location: L15:95896–L15:95907
+
+Taint Trace:
+• STEP
+
+Source Code:
+Source context:
+*/
+
+stMessage&&!r.importScripts){var e=!0,t=r.onmessage;return r.onmessage=function(){e=!1},r.postMessage("","*"),r.onme
+e}}()?(a="setImmediate$"+Math.random()+"$",r.addEventListener?r.addEventListener("message",d,!1)…
+
+Sink context:
+*/
+
+stMessage&&!r.importScripts){var e=!0,t=r.onmessage;return r.onmessage=function(){e=!1},r.postMessage("","*"),r.onme
+e}}()?(a="setImmediate$"+Math.random()+"$",r.addEventListener?r.addEventListener("message",d,!1)…
+Node Type:
+AssignmentExpression
+Description:
+Assigning dynamic strings to inline event handlers (on* properties or setAttribute('on...', ...)) can execute attacker-controlled
+JavaScript.
+Recommendation:
+Prevent DOM-based XSS by never inserting untrusted strings directly into HTML or executing them as code. Prefer DOM/text
+APIs, safe templating, or a vetted sanitizer and apply context-aware encoding where needed.Primary: Use textContent / innerText
+or create DOM nodes instead of string-based HTML insertion. If you must insert HTML, sanitize it with a vetted library such as
+DOMPurify.Secondary: Apply context-sensitive encoding for attributes and JavaScript contexts, avoid eval/new
+Function/setTimeout with strings, and prefer safe templating engines.Controls: Use Content Security Policy (CSP), follow
+least-privilege principles, and validate/allow-list input shapes where practical.Testing: Add unit/browser tests for inline handlers
+and client-side flows that read from location, form inputs...
+CWE:
+CWE-79
+OWASP:
+A05:2025 - Injection, A03:2021 - Injection
+References:
+https://owasp.org/www-community/attacks/xss/
+https://cwe.mitre.org/data/definitions/79.html
+
+
+
+
+OWASP PTK - ajewise-rc6-test.bigxpt.workers.dev - 2026-12-08 18:20 - Page 12/47
+SAST-0013 - Inline event handler built from dynamic data
+https://ajewise-rc6-test.bigxpt.workers.dev/ L493:C282
+
+ MEDIUM         Confidence: 58
+Source / Sink:
+Source: Name: onclick; File: https://ajewise-rc6-test.bigxpt.workers.dev/ :: inline-script[#1]; Location: L493:282–L493:335
+Sink: Name: onclick; File: https://ajewise-rc6-test.bigxpt.workers.dev/ :: inline-script[#1]; Location: L493:282–L493:329
+
+Taint Trace:
+• STEP
+
+Source Code:
+Source context:
+ce','Balance date','Source of balance','Status'])header.append(node('th','',h));thead.append(header);for(const x of
+snap.items){const row=node('tr');for(const v of [x.label,moneyC(x.b),x.date?displayDate(x.date):'Not rep…
+tAttribute('aria-expanded','true');b.setAttribute('aria-controls',panel.id);b.textContent='Hide supporting entries
+%´';fiKpiEvidencePlace(panel,card);…
+'Earlier / incomplete evidence']));function close(){closeOverviewKpiEvidence();b.focus({preventScroll:true});}panel.
+i-inline-close').onclick=close;panel.addEventListener('keydown',e=>{if(e.key==='Escape'…
+  };
+}
+
+Sink context:
+ce','Balance date','Source of balance','Status'])header.append(node('th','',h));thead.append(header);for(const x of
+snap.items){const row=node('tr');for(const v of [...
+Node Type:
+AssignmentExpression
+Description:
+Assigning dynamic strings to inline event handlers (on* properties or setAttribute('on...', ...)) can execute attacker-controlled
+JavaScript.
+Recommendation:
+Prevent DOM-based XSS by never inserting untrusted strings directly into HTML or executing them as code. Prefer DOM/text
+APIs, safe templating, or a vetted sanitizer and apply context-aware encoding where needed.Primary: Use textContent / innerText
+or create DOM nodes instead of string-based HTML insertion. If you must insert HTML, sanitize it with a vetted library such as
+DOMPurify.Secondary: Apply context-sensitive encoding for attributes and JavaScript contexts, avoid eval/new
+Function/setTimeout with strings, and prefer safe templating engines.Controls: Use Content Security Policy (CSP), follow
+least-privilege principles, and validate/allow-list input shapes where practical.Testing: Add unit/browser tests for inline handlers
+and client-side flows that read from location, form inputs...
+CWE:
+CWE-79
+OWASP:
+A05:2025 - Injection, A03:2021 - Injection
+References:
+https://owasp.org/www-community/attacks/xss/
+https://cwe.mitre.org/data/definitions/79.html
+
+
+
+SAST-0014 - Inline event handler built from dynamic data
+https://ajewise-rc6-test.bigxpt.workers.dev/ L1363
+
+ MEDIUM         Confidence: 58
+Source / Sink:
+Source: Name: onclick; File: https://ajewise-rc6-test.bigxpt.workers.dev/ :: inline-script[#1]; Location: L1363:0–L1363:36
+Sink: Name: onclick; File: https://ajewise-rc6-test.bigxpt.workers.dev/ :: inline-script[#1]; Location: L1363:0–L1363:24
+
+Taint Trace:
+• STEP
+
+
+
+
+OWASP PTK - ajewise-rc6-test.bigxpt.workers.dev - 2026-12-08 18:20 - Page 13/47
+Source Code:
+Source context:
+  $('multiWorkspaceStatus').textContent=`${queuedStatements.length} statement(s) awaiting Apply all.`;
+}
+$('batchAddAll').onclick=batchAddAll;
+for(let b of document.querySelectorAll('.nav-btn'))b.addEventListener('click',()=>switchTab(b.dataset.tab));
+$('postingRangeBtn').onclick=()=>{if(postingDateMode==='range')return;syncPostingDateMode('range');refreshPostingDat
+
+Sink context:
+  $('multiWorkspaceStatus').textContent=`${queuedStatements.length} statement(s) awaiting Apply all.`;
+}
+$('batchAddAll').onclick=batchAddAll;
+for(let b of document.querySelectorAll('.nav-btn'))b.addEventListener('click',()=>switchTab(b.dataset.tab));
+$('postingRangeBtn').onclick=()=>{if(postingDateMode==='range')return;syncPostingDateMode('range');refreshPostingDat
+Node Type:
+AssignmentExpression
+Description:
+Assigning dynamic strings to inline event handlers (on* properties or setAttribute('on...', ...)) can execute attacker-controlled
+JavaScript.
+Recommendation:
+Prevent DOM-based XSS by never inserting untrusted strings directly into HTML or executing them as code. Prefer DOM/text
+APIs, safe templating, or a vetted sanitizer and apply context-aware encoding where needed.Primary: Use textContent / innerText
+or create DOM nodes instead of string-based HTML insertion. If you must insert HTML, sanitize it with a vetted library such as
+DOMPurify.Secondary: Apply context-sensitive encoding for attributes and JavaScript contexts, avoid eval/new
+Function/setTimeout with strings, and prefer safe templating engines.Controls: Use Content Security Policy (CSP), follow
+least-privilege principles, and validate/allow-list input shapes where practical.Testing: Add unit/browser tests for inline handlers
+and client-side flows that read from location, form inputs...
+CWE:
+CWE-79
+OWASP:
+A05:2025 - Injection, A03:2021 - Injection
+References:
+https://owasp.org/www-community/attacks/xss/
+https://cwe.mitre.org/data/definitions/79.html
+
+
+
+SAST-0015 - Inline event handler built from dynamic data
+https://ajewise-rc6-test.bigxpt.workers.dev/ L1370
+
+ MEDIUM         Confidence: 58
+Source / Sink:
+Source: Name: onclick; File: https://ajewise-rc6-test.bigxpt.workers.dev/ :: inline-script[#1]; Location: L1370:0–L1370:44
+Sink: Name: onclick; File: https://ajewise-rc6-test.bigxpt.workers.dev/ :: inline-script[#1]; Location: L1370:0–L1370:25
+
+Taint Trace:
+• STEP
+
+Source Code:
+Source context:
+for(let id of ['fromDate','toDate','accountFilter','directionFilter','impactFilter','classFilter','riskFilter','minA
+versals'])$(id).addEventListener(id==='minAmount'||id==='searchInput'?'input…
+function resetDashboardView(){fiHideOwnTransfers=true;resetControls();flowChartType='bar';flowSeriesFocus=null;setBu
+wBarBtn','flowLineBtn'],'flowBarBtn');$('flowBarBtn').setAttribute('aria-pressed','true');$('…
+$('resetFilters').onclick=resetDashboardView;$('resetTop').onclick=resetDashboardView;$('clearBanner').onclick=clear
+
+$('clearMonths').onclick=()=>setMonthSelection(new Set());
+
+Sink context:
+for(let id of ['fromDate','toDate','accountFilter','directionFilter','impactFilter','classFilter','riskFilter','minA
+Node Type:
+AssignmentExpression
+Description:
+Assigning dynamic strings to inline event handlers (on* properties or setAttribute('on...', ...)) can execute attacker-controlled
+JavaScript.
+
+
+
+
+OWASP PTK - ajewise-rc6-test.bigxpt.workers.dev - 2026-12-08 18:20 - Page 14/47
+Recommendation:
+Prevent DOM-based XSS by never inserting untrusted strings directly into HTML or executing them as code. Prefer DOM/text
+APIs, safe templating, or a vetted sanitizer and apply context-aware encoding where needed.Primary: Use textContent / innerText
+or create DOM nodes instead of string-based HTML insertion. If you must insert HTML, sanitize it with a vetted library such as
+DOMPurify.Secondary: Apply context-sensitive encoding for attributes and JavaScript contexts, avoid eval/new
+Function/setTimeout with strings, and prefer safe templating engines.Controls: Use Content Security Policy (CSP), follow
+least-privilege principles, and validate/allow-list input shapes where practical.Testing: Add unit/browser tests for inline handlers
+and client-side flows that read from location, form inputs...
+CWE:
+CWE-79
+OWASP:
+A05:2025 - Injection, A03:2021 - Injection
+References:
+https://owasp.org/www-community/attacks/xss/
+https://cwe.mitre.org/data/definitions/79.html
+
+
+
+SAST-0016 - Inline event handler built from dynamic data
+https://ajewise-rc6-test.bigxpt.workers.dev/ L1370:C45
+
+ MEDIUM         Confidence: 58
+Source / Sink:
+Source: Name: onclick; File: https://ajewise-rc6-test.bigxpt.workers.dev/ :: inline-script[#1]; Location: L1370:45–L1370:85
+Sink: Name: onclick; File: https://ajewise-rc6-test.bigxpt.workers.dev/ :: inline-script[#1]; Location: L1370:45–L1370:66
+
+Taint Trace:
+• STEP
+
+Source Code:
+Source context:
+for(let id of ['fromDate','toDate','accountFilter','directionFilter','impactFilter','classFilter','riskFilter','minA
+versals'])$(id).addEventListener(id==='minAmount'||id==='searchInput'?'input…
+function resetDashboardView(){fiHideOwnTransfers=true;resetControls();flowChartType='bar';flowSeriesFocus=null;setBu
+wBarBtn','flowLineBtn'],'flowBarBtn');$('flowBarBtn').setAttribute('aria-pressed','true');$('…
+$('resetFilters').onclick=resetDashboardView;$('resetTop').onclick=resetDashboardView;$('clearBanner').onclick=clear
+
+$('clearMonths').onclick=()=>setMonthSelection(new Set());
+
+Sink context:
+for(let id of ['fromDate','toDate','accountFilter','directionFilter','impactFilter','classFilter','riskFilter','minA
+Node Type:
+AssignmentExpression
+Description:
+Assigning dynamic strings to inline event handlers (on* properties or setAttribute('on...', ...)) can execute attacker-controlled
+JavaScript.
+Recommendation:
+Prevent DOM-based XSS by never inserting untrusted strings directly into HTML or executing them as code. Prefer DOM/text
+APIs, safe templating, or a vetted sanitizer and apply context-aware encoding where needed.Primary: Use textContent / innerText
+or create DOM nodes instead of string-based HTML insertion. If you must insert HTML, sanitize it with a vetted library such as
+DOMPurify.Secondary: Apply context-sensitive encoding for attributes and JavaScript contexts, avoid eval/new
+Function/setTimeout with strings, and prefer safe templating engines.Controls: Use Content Security Policy (CSP), follow
+least-privilege principles, and validate/allow-list input shapes where practical.Testing: Add unit/browser tests for inline handlers
+and client-side flows that read from location, form inputs...
+CWE:
+CWE-79
+OWASP:
+A05:2025 - Injection, A03:2021 - Injection
+References:
+https://owasp.org/www-community/attacks/xss/
+https://cwe.mitre.org/data/definitions/79.html
+
+
+
+
+OWASP PTK - ajewise-rc6-test.bigxpt.workers.dev - 2026-12-08 18:20 - Page 15/47
+SAST-0017 - Inline event handler built from dynamic data
+https://ajewise-rc6-test.bigxpt.workers.dev/ L1370:C86
+
+ MEDIUM         Confidence: 58
+Source / Sink:
+Source: Name: onclick; File: https://ajewise-rc6-test.bigxpt.workers.dev/ :: inline-script[#1]; Location: L1370:86–L1370:128
+Sink: Name: onclick; File: https://ajewise-rc6-test.bigxpt.workers.dev/ :: inline-script[#1]; Location: L1370:86–L1370:110
+
+Taint Trace:
+• STEP
+
+Source Code:
+Source context:
+for(let id of ['fromDate','toDate','accountFilter','directionFilter','impactFilter','classFilter','riskFilter','minA
+versals'])$(id).addEventListener(id==='minAmount'||id==='searchInput'?'input…
+function resetDashboardView(){fiHideOwnTransfers=true;resetControls();flowChartType='bar';flowSeriesFocus=null;setBu
+wBarBtn','flowLineBtn'],'flowBarBtn');$('flowBarBtn').setAttribute('aria-pressed','true');$('…
+$('resetFilters').onclick=resetDashboardView;$('resetTop').onclick=resetDashboardView;$('clearBanner').onclick=clear
+
+$('clearMonths').onclick=()=>setMonthSelection(new Set());
+
+Sink context:
+for(let id of ['fromDate','toDate','accountFilter','directionFilter','impactFilter','classFilter','riskFilter','minA
+Node Type:
+AssignmentExpression
+Description:
+Assigning dynamic strings to inline event handlers (on* properties or setAttribute('on...', ...)) can execute attacker-controlled
+JavaScript.
+Recommendation:
+Prevent DOM-based XSS by never inserting untrusted strings directly into HTML or executing them as code. Prefer DOM/text
+APIs, safe templating, or a vetted sanitizer and apply context-aware encoding where needed.Primary: Use textContent / innerText
+or create DOM nodes instead of string-based HTML insertion. If you must insert HTML, sanitize it with a vetted library such as
+DOMPurify.Secondary: Apply context-sensitive encoding for attributes and JavaScript contexts, avoid eval/new
+Function/setTimeout with strings, and prefer safe templating engines.Controls: Use Content Security Policy (CSP), follow
+least-privilege principles, and validate/allow-list input shapes where practical.Testing: Add unit/browser tests for inline handlers
+and client-side flows that read from location, form inputs...
+CWE:
+CWE-79
+OWASP:
+A05:2025 - Injection, A03:2021 - Injection
+References:
+https://owasp.org/www-community/attacks/xss/
+https://cwe.mitre.org/data/definitions/79.html
+
+
+
+SAST-0018 - Inline event handler built from dynamic data
+https://ajewise-rc6-test.bigxpt.workers.dev/ L1373
+
+ MEDIUM         Confidence: 58
+Source / Sink:
+Source: Name: onclick; File: https://ajewise-rc6-test.bigxpt.workers.dev/ :: inline-script[#1]; Location: L1373:0–L1373:38
+Sink: Name: onclick; File: https://ajewise-rc6-test.bigxpt.workers.dev/ :: inline-script[#1]; Location: L1373:0–L1373:22
+
+Taint Trace:
+• STEP
+
+Source Code:
+Source context:
+$('clearMonths').onclick=()=>setMonthSelection(new Set());
+$('clearDate').onclick=clearChartDates;
+$('clearComposition').onclick=()=>{selectedComposition=selectedCompositionNames=null;refresh();$('compViewToggle').f
+eventScroll:true})};
+
+
+
+
+OWASP PTK - ajewise-rc6-test.bigxpt.workers.dev - 2026-12-08 18:20 - Page 16/47
+Source Code:
+$('awcpDownload').addEventListener('click',awcpExport);
+
+Sink context:
+$('clearMonths').onclick=()=>setMonthSelection(new Set());
+$('clearDate').onclick=clearChartDates;
+$('clearComposition').onclick=()=>{selectedComposition=selectedCompositionNames=null;refresh();$('compViewToggle').f
+eventScroll:true})};
+$('awcpDownload').addEventListener('click',awcpExport);
+Node Type:
+AssignmentExpression
+Description:
+Assigning dynamic strings to inline event handlers (on* properties or setAttribute('on...', ...)) can execute attacker-controlled
+JavaScript.
+Recommendation:
+Prevent DOM-based XSS by never inserting untrusted strings directly into HTML or executing them as code. Prefer DOM/text
+APIs, safe templating, or a vetted sanitizer and apply context-aware encoding where needed.Primary: Use textContent / innerText
+or create DOM nodes instead of string-based HTML insertion. If you must insert HTML, sanitize it with a vetted library such as
+DOMPurify.Secondary: Apply context-sensitive encoding for attributes and JavaScript contexts, avoid eval/new
+Function/setTimeout with strings, and prefer safe templating engines.Controls: Use Content Security Policy (CSP), follow
+least-privilege principles, and validate/allow-list input shapes where practical.Testing: Add unit/browser tests for inline handlers
+and client-side flows that read from location, form inputs...
+CWE:
+CWE-79
+OWASP:
+A05:2025 - Injection, A03:2021 - Injection
+References:
+https://owasp.org/www-community/attacks/xss/
+https://cwe.mitre.org/data/definitions/79.html
+
+
+
+SAST-0019 - Inline event handler built from dynamic data
+https://ajewise-rc6-test.bigxpt.workers.dev/ L1418
+
+ MEDIUM         Confidence: 58
+Source / Sink:
+Source: Name: onclick; File: https://ajewise-rc6-test.bigxpt.workers.dev/ :: inline-script[#1]; Location: L1418:0–L1418:49
+Sink: Name: onclick; File: https://ajewise-rc6-test.bigxpt.workers.dev/ :: inline-script[#1]; Location: L1418:0–L1418:27
+Taint Trace:
+• STEP
+
+Source Code:
+Source context:
+};
+for(const [id,include] of [['globalIncludeInternal',true],['globalExcludeInternal',false]])$(id).onclick=()=>{if(inc
+=include)return;includeInternalTransfers=include;page=exPage=0;getTooltip().class…
+$('compViewToggle').onclick=switchCompositionView;
+$('compDirection').querySelectorAll('[data-comp-direction]').forEach(b=>b.onclick=()=>{const
+next=b.dataset.compDirection;if(compositionDirection===next)return;compositionDirection=next;const
+hadSelection=!!selectedCompo…
+$('compCount').onclick=()=>{compMode='count';setButtons(['compCount','compAmount'],'compCount');drawDonut();layoutMo
+)};
+
+Sink context:
+};
+for(const [id,include] of
+[['globalIncludeInternal',true],['globalExcludeInternal',false]])$(id).onclick=()=>{if(includeInternalTransfers===..
+Node Type:
+AssignmentExpression
+Description:
+Assigning dynamic strings to inline event handlers (on* properties or setAttribute('on...', ...)) can execute attacker-controlled
+JavaScript.
+
+
+
+
+OWASP PTK - ajewise-rc6-test.bigxpt.workers.dev - 2026-12-08 18:20 - Page 17/47
+Recommendation:
+Prevent DOM-based XSS by never inserting untrusted strings directly into HTML or executing them as code. Prefer DOM/text
+APIs, safe templating, or a vetted sanitizer and apply context-aware encoding where needed.Primary: Use textContent / innerText
+or create DOM nodes instead of string-based HTML insertion. If you must insert HTML, sanitize it with a vetted library such as
+DOMPurify.Secondary: Apply context-sensitive encoding for attributes and JavaScript contexts, avoid eval/new
+Function/setTimeout with strings, and prefer safe templating engines.Controls: Use Content Security Policy (CSP), follow
+least-privilege principles, and validate/allow-list input shapes where practical.Testing: Add unit/browser tests for inline handlers
+and client-side flows that read from location, form inputs...
+CWE:
+CWE-79
+OWASP:
+A05:2025 - Injection, A03:2021 - Injection
+References:
+https://owasp.org/www-community/attacks/xss/
+https://cwe.mitre.org/data/definitions/79.html
+
+
+
+SAST-0020 - Inline event handler built from dynamic data
+https://ajewise-rc6-test.bigxpt.workers.dev/ L1444
+
+ MEDIUM         Confidence: 58
+Source / Sink:
+Source: Name: onclick; File: https://ajewise-rc6-test.bigxpt.workers.dev/ :: inline-script[#1]; Location: L1444:0–L1444:36
+Sink: Name: onclick; File: https://ajewise-rc6-test.bigxpt.workers.dev/ :: inline-script[#1]; Location: L1444:0–L1444:22
+
+Taint Trace:
+• STEP
+
+Source Code:
+Source context:
+$('uploadFile').addEventListener('change',()=>batchSelect([...$('uploadFile').files]));
+$('dropArea').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();$('uploadFile').cli
+$('parseFile').onclick=previewImport;
+$('applyFile').onclick=()=>commitStagedReview();
+$('applyAddAnother').onclick=addValidatedToList;
+
+Sink context:
+$('uploadFile').addEventListener('change',()=>batchSelect([...$('uploadFile').files]));
+$('dropArea').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();$('uploadFile').cli
+$('parseFile').onclick=previewImport;
+$('applyFile').onclick=()=>commitStagedReview();
+$('applyAddAnother').onclick=addValidatedToList;
+Node Type:
+AssignmentExpression
+Description:
+Assigning dynamic strings to inline event handlers (on* properties or setAttribute('on...', ...)) can execute attacker-controlled
+JavaScript.
+Recommendation:
+Prevent DOM-based XSS by never inserting untrusted strings directly into HTML or executing them as code. Prefer DOM/text
+APIs, safe templating, or a vetted sanitizer and apply context-aware encoding where needed.Primary: Use textContent / innerText
+or create DOM nodes instead of string-based HTML insertion. If you must insert HTML, sanitize it with a vetted library such as
+DOMPurify.Secondary: Apply context-sensitive encoding for attributes and JavaScript contexts, avoid eval/new
+Function/setTimeout with strings, and prefer safe templating engines.Controls: Use Content Security Policy (CSP), follow
+least-privilege principles, and validate/allow-list input shapes where practical.Testing: Add unit/browser tests for inline handlers
+and client-side flows that read from location, form inputs...
+CWE:
+CWE-79
+OWASP:
+A05:2025 - Injection, A03:2021 - Injection
+References:
+https://owasp.org/www-community/attacks/xss/
+https://cwe.mitre.org/data/definitions/79.html
+
+
+
+
+OWASP PTK - ajewise-rc6-test.bigxpt.workers.dev - 2026-12-08 18:20 - Page 18/47
+SAST-0021 - Inline event handler built from dynamic data
+https://ajewise-rc6-test.bigxpt.workers.dev/ L1446
+
+ MEDIUM         Confidence: 58
+Source / Sink:
+Source: Name: onclick; File: https://ajewise-rc6-test.bigxpt.workers.dev/ :: inline-script[#1]; Location: L1446:0–L1446:47
+Sink: Name: onclick; File: https://ajewise-rc6-test.bigxpt.workers.dev/ :: inline-script[#1]; Location: L1446:0–L1446:28
+
+Taint Trace:
+• STEP
+
+Source Code:
+Source context:
+$('parseFile').onclick=previewImport;
+$('applyFile').onclick=()=>commitStagedReview();
+$('applyAddAnother').onclick=addValidatedToList;
+$('pendingStay').onclick=closePendingNavigation;
+$('pendingStatementDialog').addEventListener('cancel',e=>{e.preventDefault();closePendingNavigation()});
+
+Sink context:
+$('parseFile').onclick=previewImport;
+$('applyFile').onclick=()=>commitStagedReview();
+$('applyAddAnother').onclick=addValidatedToList;
+$('pendingStay').onclick=closePendingNavigation;
+$('pendingStatementDialog').addEventListener('cancel',e=>{e.preventDefault();closePendingNavigation()});
+Node Type:
+AssignmentExpression
+Description:
+Assigning dynamic strings to inline event handlers (on* properties or setAttribute('on...', ...)) can execute attacker-controlled
+JavaScript.
+Recommendation:
+Prevent DOM-based XSS by never inserting untrusted strings directly into HTML or executing them as code. Prefer DOM/text
+APIs, safe templating, or a vetted sanitizer and apply context-aware encoding where needed.Primary: Use textContent / innerText
+or create DOM nodes instead of string-based HTML insertion. If you must insert HTML, sanitize it with a vetted library such as
+DOMPurify.Secondary: Apply context-sensitive encoding for attributes and JavaScript contexts, avoid eval/new
+Function/setTimeout with strings, and prefer safe templating engines.Controls: Use Content Security Policy (CSP), follow
+least-privilege principles, and validate/allow-list input shapes where practical.Testing: Add unit/browser tests for inline handlers
+and client-side flows that read from location, form inputs...
+CWE:
+CWE-79
+OWASP:
+A05:2025 - Injection, A03:2021 - Injection
+References:
+https://owasp.org/www-community/attacks/xss/
+https://cwe.mitre.org/data/definitions/79.html
+
+
+
+SAST-0022 - Inline event handler built from dynamic data
+https://ajewise-rc6-test.bigxpt.workers.dev/ L1447
+
+ MEDIUM         Confidence: 58
+Source / Sink:
+Source: Name: onclick; File: https://ajewise-rc6-test.bigxpt.workers.dev/ :: inline-script[#1]; Location: L1447:0–L1447:47
+Sink: Name: onclick; File: https://ajewise-rc6-test.bigxpt.workers.dev/ :: inline-script[#1]; Location: L1447:0–L1447:24
+
+Taint Trace:
+• STEP
+
+
+
+
+OWASP PTK - ajewise-rc6-test.bigxpt.workers.dev - 2026-12-08 18:20 - Page 19/47
+Source Code:
+Source context:
+$('applyFile').onclick=()=>commitStagedReview();
+$('applyAddAnother').onclick=addValidatedToList;
+$('pendingStay').onclick=closePendingNavigation;
+$('pendingStatementDialog').addEventListener('cancel',e=>{e.preventDefault();closePendingNavigation()});
+$('pendingLater').onclick=()=>{let
+id=closePendingNavigation();suspendStagedReview();if(!stagedReview&&unappliedSelection)showStageMessage('Pending
+statement retained in this session. Return to Settings to continue.');if…
+
+Sink context:
+$('applyFile').onclick=()=>commitStagedReview();
+$('applyAddAnother').onclick=addValidatedToList;
+$('pendingStay').onclick=closePendingNavigation;
+$('pendingStatementDialog').addEventListener('cancel',e=>{e.preventDefault();closePendingNavigation()});
+$('pendingLater').onclick=()=>{let id=cl...
+Node Type:
+AssignmentExpression
+Description:
+Assigning dynamic strings to inline event handlers (on* properties or setAttribute('on...', ...)) can execute attacker-controlled
+JavaScript.
+Recommendation:
+Prevent DOM-based XSS by never inserting untrusted strings directly into HTML or executing them as code. Prefer DOM/text
+APIs, safe templating, or a vetted sanitizer and apply context-aware encoding where needed.Primary: Use textContent / innerText
+or create DOM nodes instead of string-based HTML insertion. If you must insert HTML, sanitize it with a vetted library such as
+DOMPurify.Secondary: Apply context-sensitive encoding for attributes and JavaScript contexts, avoid eval/new
+Function/setTimeout with strings, and prefer safe templating engines.Controls: Use Content Security Policy (CSP), follow
+least-privilege principles, and validate/allow-list input shapes where practical.Testing: Add unit/browser tests for inline handlers
+and client-side flows that read from location, form inputs...
+CWE:
+CWE-79
+OWASP:
+A05:2025 - Injection, A03:2021 - Injection
+References:
+https://owasp.org/www-community/attacks/xss/
+https://cwe.mitre.org/data/definitions/79.html
+
+
+
+SAST-0023 - Inline event handler built from dynamic data
+https://ajewise-rc6-test.bigxpt.workers.dev/ L1508:C2093
+
+ MEDIUM         Confidence: 58
+Source / Sink:
+Source: Name: onchange; File: https://ajewise-rc6-test.bigxpt.workers.dev/ :: inline-script[#1]; Location: L1508:2093–L1508:2126
+Sink: Name: onchange; File: https://ajewise-rc6-test.bigxpt.workers.dev/ :: inline-script[#1]; Location: L1508:2093–L1508:2119
+
+Taint Trace:
+• STEP
+
+Source Code:
+Source context:
+function fiScopeOptions(selected,all=false){return
+Object.entries(FI_SCOPE_NAMES).filter(([k])=>all||k!=='all').map(([k,v])=>`<option value="${k}"
+${selected===k?'selected':''}>${esc(v)}</option>`).join('')}
+}</label><label class="fi-field">Sustainable income ${tri('sustainable',[['verify','Requires verification'],['yes','
+sustainable'],['no','Not sustainable']])}</label><label class="fi-field" id="fiRecoveryT…
+VERY_ROLES.has(t);for(let k of Object.keys(FI_ATTRS))box.querySelector(`[data-fi-attr="${k}"]`).checked=a[k]};$('fiC
+.onchange=update;$('fiCustomScope').onchange=update;$('fiCustomAdd').onclick=()=>{try{let id=…
+
+Sink context:
+function fiScopeOptions(selected,all=false){return Object.entries(FI_SCOPE_NAMES).filter(([k])=>all||k!=='all').ma..
+Node Type:
+AssignmentExpression
+
+
+
+
+OWASP PTK - ajewise-rc6-test.bigxpt.workers.dev - 2026-12-08 18:20 - Page 20/47
+Description:
+Assigning dynamic strings to inline event handlers (on* properties or setAttribute('on...', ...)) can execute attacker-controlled
+JavaScript.
+Recommendation:
+Prevent DOM-based XSS by never inserting untrusted strings directly into HTML or executing them as code. Prefer DOM/text
+APIs, safe templating, or a vetted sanitizer and apply context-aware encoding where needed.Primary: Use textContent / innerText
+or create DOM nodes instead of string-based HTML insertion. If you must insert HTML, sanitize it with a vetted library such as
+DOMPurify.Secondary: Apply context-sensitive encoding for attributes and JavaScript contexts, avoid eval/new
+Function/setTimeout with strings, and prefer safe templating engines.Controls: Use Content Security Policy (CSP), follow
+least-privilege principles, and validate/allow-list input shapes where practical.Testing: Add unit/browser tests for inline handlers
+and client-side flows that read from location, form inputs...
+CWE:
+CWE-79
+OWASP:
+A05:2025 - Injection, A03:2021 - Injection
+References:
+https://owasp.org/www-community/attacks/xss/
+https://cwe.mitre.org/data/definitions/79.html
+
+
+
+SAST-0024 - Inline event handler built from dynamic data
+https://ajewise-rc6-test.bigxpt.workers.dev/ L1508:C2127
+
+ MEDIUM         Confidence: 58
+Source / Sink:
+Source: Name: onchange; File: https://ajewise-rc6-test.bigxpt.workers.dev/ :: inline-script[#1]; Location: L1508:2127–L1508:2161
+Sink: Name: onchange; File: https://ajewise-rc6-test.bigxpt.workers.dev/ :: inline-script[#1]; Location: L1508:2127–L1508:2154
+
+Taint Trace:
+• STEP
+
+Source Code:
+Source context:
+function fiScopeOptions(selected,all=false){return
+Object.entries(FI_SCOPE_NAMES).filter(([k])=>all||k!=='all').map(([k,v])=>`<option value="${k}"
+${selected===k?'selected':''}>${esc(v)}</option>`).join('')}
+ustainable income ${tri('sustainable',[['verify','Requires verification'],['yes','User-designated sustainable'],['no
+sustainable']])}</label><label class="fi-field" id="fiRecoveryTarget" ${FI_RECOVERY_ROLES.has(typ…
+ect.keys(FI_ATTRS))box.querySelector(`[data-fi-attr="${k}"]`).checked=a[k]};$('fiCustomType').onchange=update;$('fiC
+e').onchange=update;$('fiCustomAdd').onclick=()=>{try{let id=fiManagerEdit||'custom_'+Array.fro…
+
+Sink context:
+function fiScopeOptions(selected,all=false){return Object.entries(FI_SCOPE_NAMES).filter(([k])=>all||k!=='all').ma..
+Node Type:
+AssignmentExpression
+Description:
+Assigning dynamic strings to inline event handlers (on* properties or setAttribute('on...', ...)) can execute attacker-controlled
+JavaScript.
+Recommendation:
+Prevent DOM-based XSS by never inserting untrusted strings directly into HTML or executing them as code. Prefer DOM/text
+APIs, safe templating, or a vetted sanitizer and apply context-aware encoding where needed.Primary: Use textContent / innerText
+or create DOM nodes instead of string-based HTML insertion. If you must insert HTML, sanitize it with a vetted library such as
+DOMPurify.Secondary: Apply context-sensitive encoding for attributes and JavaScript contexts, avoid eval/new
+Function/setTimeout with strings, and prefer safe templating engines.Controls: Use Content Security Policy (CSP), follow
+least-privilege principles, and validate/allow-list input shapes where practical.Testing: Add unit/browser tests for inline handlers
+and client-side flows that read from location, form inputs...
+CWE:
+CWE-79
+OWASP:
+A05:2025 - Injection, A03:2021 - Injection
+
+
+
+
+OWASP PTK - ajewise-rc6-test.bigxpt.workers.dev - 2026-12-08 18:20 - Page 21/47
+References:
+https://owasp.org/www-community/attacks/xss/
+https://cwe.mitre.org/data/definitions/79.html
+
+
+
+SAST-0025 - Inline event handler built from dynamic data
+https://ajewise-rc6-test.bigxpt.workers.dev/ L1894:C1
+
+ MEDIUM         Confidence: 58
+Source / Sink:
+Source: Name: note.oninput; File: https://ajewise-rc6-test.bigxpt.workers.dev/ :: inline-script[#1]; Location: L1894:1–L1894:19
+Sink: Name: note.oninput; File: https://ajewise-rc6-test.bigxpt.workers.dev/ :: inline-script[#1]; Location: L1894:1–L1894:13
+
+Taint Trace:
+• STEP
+
+Source Code:
+Source context:
+const note=$('fiEvidenceNote'), status=$('fiEvidenceStatus');
+const clear=()=>{error.hidden=true;note.removeAttribute('aria-invalid')};clear();
+note.oninput=clear;status.onchange=clear;
+$('fiEvidenceCancel').onclick=()=>dlg.close();$('fiEvidenceClose').onclick=()=>dlg.close();
+dlg.onclick=e=>{if(e.target===dlg){let
+b=dlg.getBoundingClientRect();if(e.clientX<b.left||e.clientX>b.right||e.clientY<b.top||e.clientY>b.bottom)dlg.close(
+
+Sink context:
+const note=$('fiEvidenceNote'), status=$('fiEvidenceStatus');
+const clear=()=>{error.hidden=true;note.removeAttribute('aria-invalid')};clear();
+note.oninput=clear;status.onchange=clear;
+$('fiEvidenceCancel').onclick=()=>dlg.close();$('fiEvidenceClose').onclick=()=>dlg.close();
+dlg.onclick=e=>{if(e.target===dlg){let b=dlg.getBo...
+Node Type:
+AssignmentExpression
+Description:
+Assigning dynamic strings to inline event handlers (on* properties or setAttribute('on...', ...)) can execute attacker-controlled
+JavaScript.
+Recommendation:
+Prevent DOM-based XSS by never inserting untrusted strings directly into HTML or executing them as code. Prefer DOM/text
+APIs, safe templating, or a vetted sanitizer and apply context-aware encoding where needed.Primary: Use textContent / innerText
+or create DOM nodes instead of string-based HTML insertion. If you must insert HTML, sanitize it with a vetted library such as
+DOMPurify.Secondary: Apply context-sensitive encoding for attributes and JavaScript contexts, avoid eval/new
+Function/setTimeout with strings, and prefer safe templating engines.Controls: Use Content Security Policy (CSP), follow
+least-privilege principles, and validate/allow-list input shapes where practical.Testing: Add unit/browser tests for inline handlers
+and client-side flows that read from location, form inputs...
+CWE:
+CWE-79
+OWASP:
+A05:2025 - Injection, A03:2021 - Injection
+References:
+https://owasp.org/www-community/attacks/xss/
+https://cwe.mitre.org/data/definitions/79.html
+
+
+
+
+OWASP PTK - ajewise-rc6-test.bigxpt.workers.dev - 2026-12-08 18:20 - Page 22/47
+SAST-0026 - Inline event handler built from dynamic data
+https://ajewise-rc6-test.bigxpt.workers.dev/ L1894:C20
+
+ MEDIUM         Confidence: 58
+Source / Sink:
+Source: Name: status.onchange; File: https://ajewise-rc6-test.bigxpt.workers.dev/ :: inline-script[#1]; Location: L1894:20–L1894:41
+Sink: Name: status.onchange; File: https://ajewise-rc6-test.bigxpt.workers.dev/ :: inline-script[#1]; Location: L1894:20–L1894:35
+
+Taint Trace:
+• STEP
+
+Source Code:
+Source context:
+const note=$('fiEvidenceNote'), status=$('fiEvidenceStatus');
+const clear=()=>{error.hidden=true;note.removeAttribute('aria-invalid')};clear();
+note.oninput=clear;status.onchange=clear;
+$('fiEvidenceCancel').onclick=()=>dlg.close();$('fiEvidenceClose').onclick=()=>dlg.close();
+dlg.onclick=e=>{if(e.target===dlg){let
+b=dlg.getBoundingClientRect();if(e.clientX<b.left||e.clientX>b.right||e.clientY<b.top||e.clientY>b.bottom)dlg.close(
+
+Sink context:
+const note=$('fiEvidenceNote'), status=$('fiEvidenceStatus');
+const clear=()=>{error.hidden=true;note.removeAttribute('aria-invalid')};clear();
+note.oninput=clear;status.onchange=clear;
+$('fiEvidenceCancel').onclick=()=>dlg.close();$('fiEvidenceClose').onclick=()=>dlg.close();
+dlg.onclick=e=>{if(e.target===dlg){let b=dlg.getBo...
+Node Type:
+AssignmentExpression
+Description:
+Assigning dynamic strings to inline event handlers (on* properties or setAttribute('on...', ...)) can execute attacker-controlled
+JavaScript.
+Recommendation:
+Prevent DOM-based XSS by never inserting untrusted strings directly into HTML or executing them as code. Prefer DOM/text
+APIs, safe templating, or a vetted sanitizer and apply context-aware encoding where needed.Primary: Use textContent / innerText
+or create DOM nodes instead of string-based HTML insertion. If you must insert HTML, sanitize it with a vetted library such as
+DOMPurify.Secondary: Apply context-sensitive encoding for attributes and JavaScript contexts, avoid eval/new
+Function/setTimeout with strings, and prefer safe templating engines.Controls: Use Content Security Policy (CSP), follow
+least-privilege principles, and validate/allow-list input shapes where practical.Testing: Add unit/browser tests for inline handlers
+and client-side flows that read from location, form inputs...
+CWE:
+CWE-79
+OWASP:
+A05:2025 - Injection, A03:2021 - Injection
+References:
+https://owasp.org/www-community/attacks/xss/
+https://cwe.mitre.org/data/definitions/79.html
+
+
+
+SAST-0027 - Inline event handler built from dynamic data
+https://ajewise-rc6-test.bigxpt.workers.dev/ L1910:C1940
+
+ MEDIUM         Confidence: 58
+Source / Sink:
+Source: Name: onclick; File: https://ajewise-rc6-test.bigxpt.workers.dev/ :: inline-script[#1]; Location: L1910:1940–L1910:1979
+Sink: Name: onclick; File: https://ajewise-rc6-test.bigxpt.workers.dev/ :: inline-script[#1]; Location: L1910:1940–L1910:1966
+
+Taint Trace:
+• STEP
+
+
+
+
+OWASP PTK - ajewise-rc6-test.bigxpt.workers.dev - 2026-12-08 18:20 - Page 23/47
+Source Code:
+Source context:
+}
+function fiBind(root,m){let st=fiState();fiBindCustom(root);fiBindAnalytics(root,m);root.querySelectorAll('.fi-detai
+lick=()=>openListedTransaction(b));
+uery=value;fiPage=0;fiRangeAnchor=null;fiRangeOrder=null;fiSelected.clear();fiSelectionResult='';fiRender()}};$('fiS
+nclick=changeSearch;$('fiSearch').oninput=()=>fiSelectionSync(root);$('fiSearch').onkeydow…
+}
+const FI_REGISTER_HEADERS=['Date','Ledger','Row','Reference','Narration','Debit NGN','Credit NGN','Economic
+category','Review status','Evidence note'];
+
+Sink context:
+}
+function fiBind(root,m){let st=fiState();fiBindCustom(root);fiBindAnalytics(root,m);root.querySelectorAll('.fi-detai
+lick=()=>openListedTransaction(b));
+uery=value;fiPage=0;fiRangeAnchor=null;fiR...
+Node Type:
+AssignmentExpression
+Description:
+Assigning dynamic strings to inline event handlers (on* properties or setAttribute('on...', ...)) can execute attacker-controlled
+JavaScript.
+Recommendation:
+Prevent DOM-based XSS by never inserting untrusted strings directly into HTML or executing them as code. Prefer DOM/text
+APIs, safe templating, or a vetted sanitizer and apply context-aware encoding where needed.Primary: Use textContent / innerText
+or create DOM nodes instead of string-based HTML insertion. If you must insert HTML, sanitize it with a vetted library such as
+DOMPurify.Secondary: Apply context-sensitive encoding for attributes and JavaScript contexts, avoid eval/new
+Function/setTimeout with strings, and prefer safe templating engines.Controls: Use Content Security Policy (CSP), follow
+least-privilege principles, and validate/allow-list input shapes where practical.Testing: Add unit/browser tests for inline handlers
+and client-side flows that read from location, form inputs...
+CWE:
+CWE-79
+OWASP:
+A05:2025 - Injection, A03:2021 - Injection
+References:
+https://owasp.org/www-community/attacks/xss/
+https://cwe.mitre.org/data/definitions/79.html
+
+
+
+SAST-0028 - Inline event handler built from dynamic data
+https://ajewise-rc6-test.bigxpt.workers.dev/ L2001
+
+ MEDIUM         Confidence: 58
+Source / Sink:
+Source: Name: onclick; File: https://ajewise-rc6-test.bigxpt.workers.dev/ :: inline-script[#1]; Location: L2001:0–L2001:46
+Sink: Name: onclick; File: https://ajewise-rc6-test.bigxpt.workers.dev/ :: inline-script[#1]; Location: L2001:0–L2001:30
+
+Taint Trace:
+• STEP
+
+Source Code:
+Source context:
+document.body.append(mobileBar);
+function mobileCloseMenu(){setMenu(false);(document.querySelector('.top.is-masthead')?$('brandMenuToggle'):$('menuTo
+ocus({preventScroll:true})}
+$('mobileDrawerClose').onclick=mobileCloseMenu;
+$('mobileBackdrop').onclick=mobileCloseMenu;
+$('mobileFilters').onclick=()=>{setMenu(true);requestAnimationFrame(()=>document.querySelector('.filter-head').scrol
+ock:'start',behavior:'instant'}))};
+
+Sink context:
+document.body.append(mobileBar);
+function mobileCloseMenu(){setMenu(false);(document.querySelector('.top.is-masthead')?$('brandMenuToggle'):$('menuTo
+ocus({preventScroll:true})}
+$('mobileDrawerClose').onclick=mobileCloseMenu;
+$('mobileBackdrop').onclick=mobileCloseMenu;
+$('mobileFilters').onclick=()=>{setMenu(tru...
+
+
+
+
+OWASP PTK - ajewise-rc6-test.bigxpt.workers.dev - 2026-12-08 18:20 - Page 24/47
+Node Type:
+AssignmentExpression
+Description:
+Assigning dynamic strings to inline event handlers (on* properties or setAttribute('on...', ...)) can execute attacker-controlled
+JavaScript.
+Recommendation:
+Prevent DOM-based XSS by never inserting untrusted strings directly into HTML or executing them as code. Prefer DOM/text
+APIs, safe templating, or a vetted sanitizer and apply context-aware encoding where needed.Primary: Use textContent / innerText
+or create DOM nodes instead of string-based HTML insertion. If you must insert HTML, sanitize it with a vetted library such as
+DOMPurify.Secondary: Apply context-sensitive encoding for attributes and JavaScript contexts, avoid eval/new
+Function/setTimeout with strings, and prefer safe templating engines.Controls: Use Content Security Policy (CSP), follow
+least-privilege principles, and validate/allow-list input shapes where practical.Testing: Add unit/browser tests for inline handlers
+and client-side flows that read from location, form inputs...
+CWE:
+CWE-79
+OWASP:
+A05:2025 - Injection, A03:2021 - Injection
+References:
+https://owasp.org/www-community/attacks/xss/
+https://cwe.mitre.org/data/definitions/79.html
+
+
+
+SAST-0029 - Inline event handler built from dynamic data
+https://ajewise-rc6-test.bigxpt.workers.dev/ L2002
+
+ MEDIUM         Confidence: 58
+Source / Sink:
+Source: Name: onclick; File: https://ajewise-rc6-test.bigxpt.workers.dev/ :: inline-script[#1]; Location: L2002:0–L2002:43
+Sink: Name: onclick; File: https://ajewise-rc6-test.bigxpt.workers.dev/ :: inline-script[#1]; Location: L2002:0–L2002:27
+
+Taint Trace:
+• STEP
+
+Source Code:
+Source context:
+function mobileCloseMenu(){setMenu(false);(document.querySelector('.top.is-masthead')?$('brandMenuToggle'):$('menuTo
+ocus({preventScroll:true})}
+$('mobileDrawerClose').onclick=mobileCloseMenu;
+$('mobileBackdrop').onclick=mobileCloseMenu;
+$('mobileFilters').onclick=()=>{setMenu(true);requestAnimationFrame(()=>document.querySelector('.filter-head').scrol
+ock:'start',behavior:'instant'}))};
+mobileBar.querySelectorAll('[data-mobile-go]').forEach(b=>b.onclick=()=>{setMenu(false);switchTab(b.dataset.mobileGo
+
+Sink context:
+function mobileCloseMenu(){setMenu(false);(document.querySelector('.top.is-masthead')?$('brandMenuToggle'):$('menuTo
+ocus({preventScroll:true})}
+$('mobileDrawerClose').onclick=mobileCloseMenu;
+$('mobileBackdrop').onclick=mobil...
+Node Type:
+AssignmentExpression
+Description:
+Assigning dynamic strings to inline event handlers (on* properties or setAttribute('on...', ...)) can execute attacker-controlled
+JavaScript.
+Recommendation:
+Prevent DOM-based XSS by never inserting untrusted strings directly into HTML or executing them as code. Prefer DOM/text
+APIs, safe templating, or a vetted sanitizer and apply context-aware encoding where needed.Primary: Use textContent / innerText
+or create DOM nodes instead of string-based HTML insertion. If you must insert HTML, sanitize it with a vetted library such as
+DOMPurify.Secondary: Apply context-sensitive encoding for attributes and JavaScript contexts, avoid eval/new
+Function/setTimeout with strings, and prefer safe templating engines.Controls: Use Content Security Policy (CSP), follow
+least-privilege principles, and validate/allow-list input shapes where practical.Testing: Add unit/browser tests for inline handlers
+and client-side flows that read from location, form inputs...
+
+
+
+
+OWASP PTK - ajewise-rc6-test.bigxpt.workers.dev - 2026-12-08 18:20 - Page 25/47
+CWE:
+CWE-79
+OWASP:
+A05:2025 - Injection, A03:2021 - Injection
+References:
+https://owasp.org/www-community/attacks/xss/
+https://cwe.mitre.org/data/definitions/79.html
+
+
+
+SAST-0030 - Inline event handler built from dynamic data
+https://ajewise-rc6-test.bigxpt.workers.dev/ L2100:C106
+
+ MEDIUM         Confidence: 58
+Source / Sink:
+Source: Name: oninput; File: https://ajewise-rc6-test.bigxpt.workers.dev/ :: inline-script[#1]; Location: L2100:106–L2100:122
+Sink: Name: oninput; File: https://ajewise-rc6-test.bigxpt.workers.dev/ :: inline-script[#1]; Location: L2100:106–L2100:119
+
+Taint Trace:
+• STEP
+
+Source Code:
+Source context:
+ let allGroups=cpGroups(),visibleGroups=allGroups.map((g,i)=>({g,i})).filter(({g})=>!q||[g.canonical,...g.aliases].s
+y(name).includes(q)));$('cpGroupsCount').textContent=q?`${visibleGroups.length} of ${allGr…
+function cpSelection(){let cat=cpCatalog();let selected=[...cpSelected];$('cpSelected').innerHTML=selected.map((k,i)
+class="cp-selected-row"><span>${esc(cat.display.get(k)?.name||k)}</span><button type="button" cl…
+function cpBind(){for(let [id,fn] of [['cpSearch',()=>{cpPage=0;cpRender()}],['cpCanonical',cpSelection]])$(id).onin
+[id,fn] of [['cpPrev',()=>{cpPage--;cpRender()}],['cpNext',()=>{cpPage++;cpRender()}],['c…
+// Unified settings bundle: one active bank/account, exact transaction identities; legacy CSV is accepted.
+function...
+Node Type:
+AssignmentExpression
+Description:
+Assigning dynamic strings to inline event handlers (on* properties or setAttribute('on...', ...)) can execute attacker-controlled
+JavaScript.
+Recommendation:
+Prevent DOM-based XSS by never inserting untrusted strings directly into HTML or executing them as code. Prefer DOM/text
+APIs, safe templating, or a vetted sanitizer and apply context-aware encoding where needed.Primary: Use textContent / innerText
+or create DOM nodes instead of string-based HTML insertion. If you must insert HTML, sanitize it with a vetted library such as
+DOMPurify.Secondary: Apply context-sensitive encoding for attributes and JavaScript contexts, avoid eval/new
+Function/setTimeout with strings, and prefer safe templating engines.Controls: Use Content Security Policy (CSP), follow
+least-privilege principles, and validate/allow-list input shapes where practical.Testing: Add unit/browser tests for inline handlers
+and client-side flows that read from location, form inputs...
+CWE:
+CWE-79
+OWASP:
+A05:2025 - Injection, A03:2021 - Injection
+References:
+https://owasp.org/www-community/attacks/xss/
+https://cwe.mitre.org/data/definitions/79.html
+
+
+
+
+OWASP PTK - ajewise-rc6-test.bigxpt.workers.dev - 2026-12-08 18:20 - Page 26/47
+SAST-0031 - Inline event handler built from dynamic data
+https://ajewise-rc6-test.bigxpt.workers.dev/ L2100:C651
+
+ MEDIUM         Confidence: 58
+Source / Sink:
+Source: Name: onclick; File: https://ajewise-rc6-test.bigxpt.workers.dev/ :: inline-script[#1]; Location: L2100:651–L2100:667
+Sink: Name: onclick; File: https://ajewise-rc6-test.bigxpt.workers.dev/ :: inline-script[#1]; Location: L2100:651–L2100:664
+
+Taint Trace:
+• STEP
+
+Source Code:
+Source context:
+><strong>${esc(g.canonical)}</strong><small>${g.aliases.length} merged names · <span class="cp-approved-expand">View
+details</span><span class="cp-approved-collapse">Hide details</span></small></span></summary><div class…
+pSelected.delete(k));cpRender()});$('cpSelectionCount').textContent=cpSelected.size+'
+selected';$('cpApprove').disabled=cpSelected.size<2||!$('cpCanonical').value.trim()}…
+pprove',()=>{try{cpMerge(cpSelected,$('cpCanonical').value)}catch(e){$('cpMessage').textContent=e.message}}]])$(id).
+…
+// Unified settings bundle: one active bank/account, exact transaction identities; legacy CSV is accepted.
+…
+
+Sink context:
+><strong>${esc(g.canonical)}</strong><small>${g.aliases.length} merged names · <span class="cp-approved-expand">View
+details</span><sp...
+Node Type:
+AssignmentExpression
+Description:
+Assigning dynamic strings to inline event handlers (on* properties or setAttribute('on...', ...)) can execute attacker-controlled
+JavaScript.
+Recommendation:
+Prevent DOM-based XSS by never inserting untrusted strings directly into HTML or executing them as code. Prefer DOM/text
+APIs, safe templating, or a vetted sanitizer and apply context-aware encoding where needed.Primary: Use textContent / innerText
+or create DOM nodes instead of string-based HTML insertion. If you must insert HTML, sanitize it with a vetted library such as
+DOMPurify.Secondary: Apply context-sensitive encoding for attributes and JavaScript contexts, avoid eval/new
+Function/setTimeout with strings, and prefer safe templating engines.Controls: Use Content Security Policy (CSP), follow
+least-privilege principles, and validate/allow-list input shapes where practical.Testing: Add unit/browser tests for inline handlers
+and client-side flows that read from location, form inputs...
+CWE:
+CWE-79
+OWASP:
+A05:2025 - Injection, A03:2021 - Injection
+References:
+https://owasp.org/www-community/attacks/xss/
+https://cwe.mitre.org/data/definitions/79.html
+
+
+
+SAST-0032 - Inline event handler built from dynamic data
+https://ajewise-rc6-test.bigxpt.workers.dev/ L2113:C5323
+
+ MEDIUM         Confidence: 58
+Source / Sink:
+Source: Name: onclick; File: https://ajewise-rc6-test.bigxpt.workers.dev/ :: inline-script[#1]; Location: L2113:5323–L2113:5371
+Sink: Name: onclick; File: https://ajewise-rc6-test.bigxpt.workers.dev/ :: inline-script[#1]; Location: L2113:5323–L2113:5350
+
+Taint Trace:
+• STEP
+
+
+
+
+OWASP PTK - ajewise-rc6-test.bigxpt.workers.dev - 2026-12-08 18:20 - Page 27/47
+Source Code:
+Source context:
+…
+function settingsClearPreview(){cpPrepared=null;$('settingsPreview').innerHTML='';settingsSyncFileUI();}
+sabled'}>Confirm and restore settings</button> <button class="btn" id="settingsCancel">Cancel</button></div>`;$('set
+').onclick=settingsClearPreview;$('settingsApply').onclick=settingsApply}catch(e){if(source==…
+…
+…
+
+Sink context:
+…
+function settingsClearPreview(){cpPrepared=null;$('settingsPreview').innerHTML='';settingsSyncFileUI();}
+sabled'}>Confirm and restore settings</button> <button class="btn" id="settingsCancel">Cancel</button></div>`;$('set
+').onclick=settingsClearPreview;$('settingsApply').onclick=settingsApply}catch(e){if(source==…
+…
+…
+Node Type:
+AssignmentExpression
+Description:
+Assigning dynamic strings to inline event handlers (on* properties or setAttribute('on...', ...)) can execute attacker-controlled
+JavaScript.
+Recommendation:
+Prevent DOM-based XSS by never inserting untrusted strings directly into HTML or executing them as code. Prefer DOM/text
+APIs, safe templating, or a vetted sanitizer and apply context-aware encoding where needed.Primary: Use textContent / innerText
+or create DOM nodes instead of string-based HTML insertion. If you must insert HTML, sanitize it with a vetted library such as
+DOMPurify.Secondary: Apply context-sensitive encoding for attributes and JavaScript contexts, avoid eval/new
+Function/setTimeout with strings, and prefer safe templating engines.Controls: Use Content Security Policy (CSP), follow
+least-privilege principles, and validate/allow-list input shapes where practical.Testing: Add unit/browser tests for inline handlers
+and client-side flows that read from location, form inputs...
+CWE:
+CWE-79
+OWASP:
+A05:2025 - Injection, A03:2021 - Injection
+References:
+https://owasp.org/www-community/attacks/xss/
+https://cwe.mitre.org/data/definitions/79.html
+
+
+
+SAST-0033 - Inline event handler built from dynamic data
+https://ajewise-rc6-test.bigxpt.workers.dev/ L2113:C5372
+
+ MEDIUM         Confidence: 58
+Source / Sink:
+Source: Name: onclick; File: https://ajewise-rc6-test.bigxpt.workers.dev/ :: inline-script[#1]; Location: L2113:5372–L2113:5412
+Sink: Name: onclick; File: https://ajewise-rc6-test.bigxpt.workers.dev/ :: inline-script[#1]; Location: L2113:5372–L2113:5398
+
+Taint Trace:
+• STEP
+
+Source Code:
+Source context:
+…
+function settingsClearPreview(){cpPrepared=null;$('settingsPreview').innerHTML='';settingsSyncFileUI();}
+utton class="btn" id="settingsCancel">Cancel</button></div>`;$('settingsCancel').onclick=settingsClearPreview;$('set
+onclick=settingsApply}catch(e){if(source===DATA&&$('settingsFile').files[0]===file){let box…
+…
+…
+
+Sink context:
+…
+function settingsClearPreview(){cpPrepared=null;$('settingsPreview').innerHTML='';settingsSyncFileUI();}
+utton class="btn" id="settingsCancel">Cancel</button></div>`;$('settingsCancel').onclick=settingsClearPreview;$('set
+onclick=settingsApply}catch(e){if(source===DATA&&$('settingsFile').files[0]===file){let box…
+…
+…
+
+
+
+
+OWASP PTK - ajewise-rc6-test.bigxpt.workers.dev - 2026-12-08 18:20 - Page 28/47
+Node Type:
+AssignmentExpression
+Description:
+Assigning dynamic strings to inline event handlers (on* properties or setAttribute('on...', ...)) can execute attacker-controlled
+JavaScript.
+Recommendation:
+Prevent DOM-based XSS by never inserting untrusted strings directly into HTML or executing them as code. Prefer DOM/text
+APIs, safe templating, or a vetted sanitizer and apply context-aware encoding where needed.Primary: Use textContent / innerText
+or create DOM nodes instead of string-based HTML insertion. If you must insert HTML, sanitize it with a vetted library such as
+DOMPurify.Secondary: Apply context-sensitive encoding for attributes and JavaScript contexts, avoid eval/new
+Function/setTimeout with strings, and prefer safe templating engines.Controls: Use Content Security Policy (CSP), follow
+least-privilege principles, and validate/allow-list input shapes where practical.Testing: Add unit/browser tests for inline handlers
+and client-side flows that read from location, form inputs...
+CWE:
+CWE-79
+OWASP:
+A05:2025 - Injection, A03:2021 - Injection
+References:
+https://owasp.org/www-community/attacks/xss/
+https://cwe.mitre.org/data/definitions/79.html
+
+
+
+SAST-0034 - Inline event handler built from dynamic data
+https://ajewise-rc6-test.bigxpt.workers.dev/ L2115:C1258
+
+ MEDIUM         Confidence: 58
+Source / Sink:
+Source: Name: onclick; File: https://ajewise-rc6-test.bigxpt.workers.dev/ :: inline-script[#1]; Location: L2115:1258–L2115:1304
+Sink: Name: onclick; File: https://ajewise-rc6-test.bigxpt.workers.dev/ :: inline-script[#1]; Location: L2115:1258–L2115:1287
+
+Taint Trace:
+• STEP
+
+Source Code:
+Source context:
+bj.synthetic!==!!DATA.synthetic)&&!matchedSource.length)throw Error('Settings belong to another bank account or demo
+the matching statement first.');ledgerNamePlan=ledgerNameImportPlan(obj.ledgerNames);transfer…
+ias=alias;if(st.ownerAutoTracked?.[key])fiOwnerRemember(st,key);}else{if(st.tags[key]?.partyAlias)continue;st.tags[k
+[key],partyAlias:alias};}aliasCount++;}fiOwnerFlush(st);let custodyCount=0;for(let {key,o…
+rage could not be fully cleared.'}};$('dashboardDateFormat').onchange=e=>changeDatePreference(e.target.value);$('set
+nload').onclick=settingsDownload;const changed=()=>{$('settingsMessage').textContent='';settings…
+settingsBind();
+$('uploadReviewDetails').ontoggle=()=>{if(active==='upload')fiRender()};
+
+Sink context:
+bj.syntheti...
+Node Type:
+AssignmentExpression
+Description:
+Assigning dynamic strings to inline event handlers (on* properties or setAttribute('on...', ...)) can execute attacker-controlled
+JavaScript.
+Recommendation:
+Prevent DOM-based XSS by never inserting untrusted strings directly into HTML or executing them as code. Prefer DOM/text
+APIs, safe templating, or a vetted sanitizer and apply context-aware encoding where needed.Primary: Use textContent / innerText
+or create DOM nodes instead of string-based HTML insertion. If you must insert HTML, sanitize it with a vetted library such as
+DOMPurify.Secondary: Apply context-sensitive encoding for attributes and JavaScript contexts, avoid eval/new
+Function/setTimeout with strings, and prefer safe templating engines.Controls: Use Content Security Policy (CSP), follow
+least-privilege principles, and validate/allow-list input shapes where practical.Testing: Add unit/browser tests for inline handlers
+and client-side flows that read from location, form inputs...
+CWE:
+CWE-79
+
+
+
+
+OWASP PTK - ajewise-rc6-test.bigxpt.workers.dev - 2026-12-08 18:20 - Page 29/47
+OWASP:
+A05:2025 - Injection, A03:2021 - Injection
+References:
+https://owasp.org/www-community/attacks/xss/
+https://cwe.mitre.org/data/definitions/79.html
+
+
+
+SAST-0035 - Inline event handler built from dynamic data
+https://ajewise-rc6-test.bigxpt.workers.dev/ L2115:C1384
+
+ MEDIUM         Confidence: 58
+Source / Sink:
+Source: Name: onchange; File: https://ajewise-rc6-test.bigxpt.workers.dev/ :: inline-script[#1]; Location: L2115:1384–L2115:1418
+Sink: Name: onchange; File: https://ajewise-rc6-test.bigxpt.workers.dev/ :: inline-script[#1]; Location: L2115:1384–L2115:1410
+
+Taint Trace:
+• STEP
+
+Source Code:
+Source context:
+ the matching statement first.');ledgerNamePlan=ledgerNameImportPlan(obj.ledgerNames);transferPlan=transferImportPla
+ansferReview);txAliasPlan=txAliasImportPlan(obj.transactionAliases);custodyPlan=custodyOwnerImpo…
+.tags[key],partyAlias:alias};}aliasCount++;}fiOwnerFlush(st);let custodyCount=0;for(let {key,owner} of
+custodyPlan.changes){if(!byKey.has(key)||st.tags[key]?.custodyOwner)continue;st.tags[key]={...st.tags[key],custodyOw
+oad').onclick=settingsDownload;const changed=()=>{$('settingsMessage').textContent='';settingsClearPreview()};$('set
+nchange=changed;$('settingsRemove').onclick=()=>{$('settingsFile').value='';changed();$('se…
+settingsBind();
+$('uploadReviewDetails').ontoggle=()=>{if(active==='upload')fiRender()};
+
+Sink context:
+ the matchi...
+Node Type:
+AssignmentExpression
+Description:
+Assigning dynamic strings to inline event handlers (on* properties or setAttribute('on...', ...)) can execute attacker-controlled
+JavaScript.
+Recommendation:
+Prevent DOM-based XSS by never inserting untrusted strings directly into HTML or executing them as code. Prefer DOM/text
+APIs, safe templating, or a vetted sanitizer and apply context-aware encoding where needed.Primary: Use textContent / innerText
+or create DOM nodes instead of string-based HTML insertion. If you must insert HTML, sanitize it with a vetted library such as
+DOMPurify.Secondary: Apply context-sensitive encoding for attributes and JavaScript contexts, avoid eval/new
+Function/setTimeout with strings, and prefer safe templating engines.Controls: Use Content Security Policy (CSP), follow
+least-privilege principles, and validate/allow-list input shapes where practical.Testing: Add unit/browser tests for inline handlers
+and client-side flows that read from location, form inputs...
+CWE:
+CWE-79
+OWASP:
+A05:2025 - Injection, A03:2021 - Injection
+References:
+https://owasp.org/www-community/attacks/xss/
+https://cwe.mitre.org/data/definitions/79.html
+
+
+
+
+OWASP PTK - ajewise-rc6-test.bigxpt.workers.dev - 2026-12-08 18:20 - Page 30/47
+SAST-0036 - Inline event handler built from dynamic data
+https://ajewise-rc6-test.bigxpt.workers.dev/ L2115:C1899
+
+ MEDIUM         Confidence: 58
+Source / Sink:
+Source: Name: onclick; File: https://ajewise-rc6-test.bigxpt.workers.dev/ :: inline-script[#1]; Location: L2115:1899–L2115:1946
+Sink: Name: onclick; File: https://ajewise-rc6-test.bigxpt.workers.dev/ :: inline-script[#1]; Location: L2115:1899–L2115:1930
+
+Taint Trace:
+• STEP
+
+Source Code:
+Source context:
+(obj.version<4?fiMigrateLegacyCategories(obj.customCategories??[]):obj.customCategories??[]);let
+cls=obj.classifications;if(!cls||!Array.isArray(cls.headers)||!Array.isArray(cls.rows)||cls.rows.some(r=>!Array.isAr
+'settingsMessage').textContent=`Restored ${n.toLocaleString()} classifications, ${plan.added} counterparty groups an
+${categoryPlan.added} category definitions. ${plan.conflicts} conflicting groups skipped. ${transfers}…
+s[0];if(!file)return;let dt=new DataTransfer();dt.items.add(file);$('settingsFile').files=dt.files;changed()};$('set
+k=settingsPreview;settingsSyncFileUI();cpBind()}…
+settingsBind();
+$('uploadReviewDetails').ontoggle=()=>{if(active==='upload')fiRender()};
+
+Sink context:
+(obj.version<4?fiMigrateLegacyCategories(ob...
+Node Type:
+AssignmentExpression
+Description:
+Assigning dynamic strings to inline event handlers (on* properties or setAttribute('on...', ...)) can execute attacker-controlled
+JavaScript.
+Recommendation:
+Prevent DOM-based XSS by never inserting untrusted strings directly into HTML or executing them as code. Prefer DOM/text
+APIs, safe templating, or a vetted sanitizer and apply context-aware encoding where needed.Primary: Use textContent / innerText
+or create DOM nodes instead of string-based HTML insertion. If you must insert HTML, sanitize it with a vetted library such as
+DOMPurify.Secondary: Apply context-sensitive encoding for attributes and JavaScript contexts, avoid eval/new
+Function/setTimeout with strings, and prefer safe templating engines.Controls: Use Content Security Policy (CSP), follow
+least-privilege principles, and validate/allow-list input shapes where practical.Testing: Add unit/browser tests for inline handlers
+and client-side flows that read from location, form inputs...
+CWE:
+CWE-79
+OWASP:
+A05:2025 - Injection, A03:2021 - Injection
+References:
+https://owasp.org/www-community/attacks/xss/
+https://cwe.mitre.org/data/definitions/79.html
+
+
+
+SAST-0037 - Specify postMessage targetOrigin
+https://ajewise-rc6-test.bigxpt.workers.dev/ L15:C47000
+
+ MEDIUM         Confidence: 58
+Source / Sink:
+Source: Name: o.port2.postMessage; File: https://ajewise-rc6-test.bigxpt.workers.dev/ :: inline-script[#0]; Location:
+L15:47000–L15:47022
+Sink: Name: o.port2.postMessage; File: https://ajewise-rc6-test.bigxpt.workers.dev/ :: inline-script[#0]; Location:
+L15:47000–L15:47022
+Taint Trace:
+• STEP
+
+
+
+
+OWASP PTK - ajewise-rc6-test.bigxpt.workers.dev - 2026-12-08 18:20 - Page 31/47
+Source Code:
+Source context:
+*/
+
+.appendChild(e)}:function(){setTimeout(u,0)};else{var o=new
+t.MessageChannel;o.port1.onmessage=u,r=function(){o.port2.postMessage(0)}}var h=[];function u(){var e,t;n=!0;for(var
+r=h.length;r;){for(t=h,h=[],e=-1;++e<r;)t[e…
+
+Sink context:
+*/
+
+.appendChild(e)}:function(){setTimeout(u,0)};else{var o=new
+t.MessageChannel;o.port1.onmessage=u,r=function(){o.port2.postMessage(0)}}var h=[];function u(){var e,t;n=!0;for(var
+r=h.length;r;){for(t=h,h=[],e=-1;++e<r;)t[e…
+Node Type:
+CallExpression
+Description:
+postMessage without a targetOrigin argument allows the message to be delivered to any listening context.
+Recommendation:
+Always specify an exact targetOrigin and validate event.origin against a strict allow-list (exact match) before trusting
+event.data.Sanitize or validate structured payloads before invoking DOM APIs or dynamic execution sinks.Avoid propagating
+messages into navigation, cookie, or script sinks without proper verification.
+CWE:
+CWE-346
+OWASP:
+A02:2025 - Security Misconfiguration, A05:2021 - Security Misconfiguration
+References:
+https://owasp.org/www-project-web-security-testing-guide/latest/4-Web_Application_Security_Testing/11-Client-side_Testing/11-Te
+sting_Web_Messaging
+https://cwe.mitre.org/data/definitions/346.html
+
+
+
+SAST-0038 - Avoid postMessage with wildcard targetOrigin
+https://ajewise-rc6-test.bigxpt.workers.dev/ L15:C95874
+
+ MEDIUM         Confidence: 58
+Source / Sink:
+Source: Name: r.postMessage; File: https://ajewise-rc6-test.bigxpt.workers.dev/ :: inline-script[#0]; Location:
+L15:95874–L15:95895
+Sink: Name: r.postMessage; File: https://ajewise-rc6-test.bigxpt.workers.dev/ :: inline-script[#0]; Location: L15:95874–L15:95895
+
+Taint Trace:
+• STEP
+
+Source Code:
+Source context:
+*/
+
+})}:function(){if(r.postMessage&&!r.importScripts){var e=!0,t=r.onmessage;return r.onmessage=function(){e=!1},r.post
+*"),r.onmessage=t,e}}()?(a="setImmediate$"+Math.random()+"$",r.addEventListener?r.addEventLi…
+
+Sink context:
+*/
+
+})}:function(){if(r.postMessage&&!r.importScripts){var e=!0,t=r.onmessage;return r.onmessage=function(){e=!1},r.post
+*"),r.onmessage=t,e}}()?(a="setImmediate$"+Math.random()+"$",r.addEventListener?r.addEventLi…
+Node Type:
+CallExpression
+Description:
+postMessage invoked with '*' targetOrigin allows attackers to receive sensitive data or trigger privileged flows from any origin.
+Recommendation:
+Always specify an exact targetOrigin and validate event.origin against a strict allow-list (exact match) before trusting
+event.data.Sanitize or validate structured payloads before invoking DOM APIs or dynamic execution sinks.Avoid propagating
+messages into navigation, cookie, or script sinks without proper verification.
+
+
+
+
+OWASP PTK - ajewise-rc6-test.bigxpt.workers.dev - 2026-12-08 18:20 - Page 32/47
+CWE:
+CWE-346
+OWASP:
+A02:2025 - Security Misconfiguration, A05:2021 - Security Misconfiguration
+References:
+https://owasp.org/www-project-web-security-testing-guide/latest/4-Web_Application_Security_Testing/11-Client-side_Testing/11-Te
+sting_Web_Messaging
+https://cwe.mitre.org/data/definitions/346.html
+
+
+
+SAST-0039 - Avoid postMessage with wildcard targetOrigin
+https://ajewise-rc6-test.bigxpt.workers.dev/ L15:C96048
+
+ MEDIUM         Confidence: 58
+Source / Sink:
+Source: Name: r.postMessage; File: https://ajewise-rc6-test.bigxpt.workers.dev/ :: inline-script[#0]; Location:
+L15:96048–L15:96070
+Sink: Name: r.postMessage; File: https://ajewise-rc6-test.bigxpt.workers.dev/ :: inline-script[#0]; Location: L15:96048–L15:96070
+
+Taint Trace:
+• STEP
+
+Source Code:
+Source context:
+*/
+
+h.random()+"$",r.addEventListener?r.addEventListener("message",d,!1):r.attachEvent("onmessage",d),function(e){r.post
+a+e,"*")}):r.MessageChannel?((t=new MessageChannel).port1.onmessage=function(e){c(e.data)},funct…
+
+Sink context:
+*/
+
+h.random()+"$",r.addEventListener?r.addEventListener("message",d,!1):r.attachEvent("onmessage",d),function(e){r.post
+a+e,"*")}):r.MessageChannel?((t=new MessageChannel).port1.onmessage=function(e){c(e.data)},funct…
+Node Type:
+CallExpression
+Description:
+postMessage invoked with '*' targetOrigin allows attackers to receive sensitive data or trigger privileged flows from any origin.
+Recommendation:
+Always specify an exact targetOrigin and validate event.origin against a strict allow-list (exact match) before trusting
+event.data.Sanitize or validate structured payloads before invoking DOM APIs or dynamic execution sinks.Avoid propagating
+messages into navigation, cookie, or script sinks without proper verification.
+CWE:
+CWE-346
+OWASP:
+A02:2025 - Security Misconfiguration, A05:2021 - Security Misconfiguration
+References:
+https://owasp.org/www-project-web-security-testing-guide/latest/4-Web_Application_Security_Testing/11-Client-side_Testing/11-Te
+sting_Web_Messaging
+https://cwe.mitre.org/data/definitions/346.html
+
+
+
+
+OWASP PTK - ajewise-rc6-test.bigxpt.workers.dev - 2026-12-08 18:20 - Page 33/47
+SAST-0040 - Specify postMessage targetOrigin
+https://ajewise-rc6-test.bigxpt.workers.dev/ L15:C96165
+
+ MEDIUM         Confidence: 58
+Source / Sink:
+Source: Name: t.port2.postMessage; File: https://ajewise-rc6-test.bigxpt.workers.dev/ :: inline-script[#0]; Location:
+L15:96165–L15:96187
+Sink: Name: t.port2.postMessage; File: https://ajewise-rc6-test.bigxpt.workers.dev/ :: inline-script[#0]; Location:
+L15:96165–L15:96187
+Taint Trace:
+• STEP
+
+Source Code:
+Source context:
+*/
+
+essage(a+e,"*")}):r.MessageChannel?((t=new
+MessageChannel).port1.onmessage=function(e){c(e.data)},function(e){t.port2.postMessage(e)}):l&&"onreadystatechange"i
+l.createElement("script")?(s=l.documentElement,function(e){…
+
+Sink context:
+*/
+
+essage(a+e,"*")}):r.MessageChannel?((t=new
+MessageChannel).port1.onmessage=function(e){c(e.data)},function(e){t.port2.postMessage(e)}):l&&"onreadystatechange"i
+l.createElement("script")?(s=l.documentElement,function(e){…
+Node Type:
+CallExpression
+Description:
+postMessage without a targetOrigin argument allows the message to be delivered to any listening context.
+Recommendation:
+Always specify an exact targetOrigin and validate event.origin against a strict allow-list (exact match) before trusting
+event.data.Sanitize or validate structured payloads before invoking DOM APIs or dynamic execution sinks.Avoid propagating
+messages into navigation, cookie, or script sinks without proper verification.
+CWE:
+CWE-346
+OWASP:
+A02:2025 - Security Misconfiguration, A05:2021 - Security Misconfiguration
+References:
+https://owasp.org/www-project-web-security-testing-guide/latest/4-Web_Application_Security_Testing/11-Client-side_Testing/11-Te
+sting_Web_Messaging
+https://cwe.mitre.org/data/definitions/346.html
+
+
+
+SAST-0041 - Disallow insertAdjacentHTML()
+https://ajewise-rc6-test.bigxpt.workers.dev/ L921:C1
+
+ LOW       Confidence: 58
+Source / Sink:
+Source: Name: insertAdjacentHTML; File: https://ajewise-rc6-test.bigxpt.workers.dev/ :: inline-script[#1]; Location:
+L921:1–L921:89
+Sink: Name: insertAdjacentHTML; File: https://ajewise-rc6-test.bigxpt.workers.dev/ :: inline-script[#1]; Location: L921:1–L921:89
+
+Taint Trace:
+• STEP
+
+Source Code:
+Source context:
+ ];
+ $('reconciliationPanel').innerHTML=control.map(z=>`<div class="checkpoint ${z[0]}"><span
+class="sym">${z[1]}</span><div><strong>${esc(z[2])}</strong><p>${esc(displayDateText(z[3]))}</p></div></div>`).join(
+ $('reconciliationPanel').insertAdjacentHTML('beforeend',awQualityMarkup()+aw154Markup());$('reconcileChip').textCon
+
+
+
+
+OWASP PTK - ajewise-rc6-test.bigxpt.workers.dev - 2026-12-08 18:20 - Page 34/47
+Source Code:
+Bank()?`${DATA.bank} · ${TX.length.toLocaleString()} postings`:`${c.pairs.toLocaleString()} Wa…
+}
+
+Sink context:
+ ];
+ $('reconciliationPanel').innerHTML=control.map(z=>`<div class="checkpoint ${z[0]}"><span
+class="sym">${z[1]}</span><div><strong>${esc(z[2])}</strong><p>${esc(displayDateText(z[3]))}</p></div></div>`).join(
+ $('reconciliationPanel').insertAdjacentHTML('beforeend',awQualityMarkup()+aw154Markup());$('reconcileChip').tex...
+Node Type:
+CallExpression
+Description:
+insertAdjacentHTML parses and inserts HTML; unsafe with untrusted data.
+Recommendation:
+Prevent DOM-based XSS by never inserting untrusted strings directly into HTML or executing them as code. Prefer DOM/text
+APIs, safe templating, or a vetted sanitizer and apply context-aware encoding where needed.Primary: Use textContent / innerText
+or create DOM nodes instead of string-based HTML insertion. If you must insert HTML, sanitize it with a vetted library such as
+DOMPurify.Secondary: Apply context-sensitive encoding for attributes and JavaScript contexts, avoid eval/new
+Function/setTimeout with strings, and prefer safe templating engines.Controls: Use Content Security Policy (CSP), follow
+least-privilege principles, and validate/allow-list input shapes where practical.Testing: Add unit/browser tests for inline handlers
+and client-side flows that read from location, form inputs...
+CWE:
+CWE-79
+OWASP:
+A05:2025 - Injection, A03:2021 - Injection
+References:
+https://owasp.org/www-community/attacks/xss/
+https://cwe.mitre.org/data/definitions/79.html
+
+
+
+
+SAST Discovery
+GET https://ajewise-rc6-test.bigxpt.workers.dev/_blank
+File: https://ajewise-rc6-test.bigxpt.workers.dev/ :: inline-script[#3] | Location: L1:C4411
+xhr
+Details:
+- Discovery: nonprod-host
+- Environment: test
+- Route key: ajewise-rc6-test.bigxpt.workers.dev|GET|/_blank
+
+
+Surface debug-toggle: e.match_available
+File: https://ajewise-rc6-test.bigxpt.workers.dev/ :: inline-script[#0] | Location: L15:C63943
+Potentially gated client-side feature or debug/admin surface.
+Details:
+- Hints: e.match_available
+- Occurrences: 1
+- Files: https://ajewise-rc6-test.bigxpt.workers.dev/ :: inline-script[#0]
+- Route key: ajewise-rc6-test.bigxpt.workers.dev|*|/
+
+
+
+
+OWASP PTK - ajewise-rc6-test.bigxpt.workers.dev - 2026-12-08 18:20 - Page 35/47
+Surface feature-flag: r.flags
+File: https://ajewise-rc6-test.bigxpt.workers.dev/ :: inline-script[#0] | Location: L15:C78922
+Potentially gated client-side feature or debug/admin surface.
+Details:
+- Hints: r.flags
+- Occurrences: 10
+- Files: https://ajewise-rc6-test.bigxpt.workers.dev/ :: inline-script[#0]
+- Route key: ajewise-rc6-test.bigxpt.workers.dev|*|/
+
+
+Surface feature-flag: flagged
+File: https://ajewise-rc6-test.bigxpt.workers.dev/ :: inline-script[#1] | Location: L264:C2
+Potentially gated client-side feature or debug/admin surface.
+Details:
+- Hints: flagged
+- Occurrences: 1
+- Files: https://ajewise-rc6-test.bigxpt.workers.dev/ :: inline-script[#1]
+- Route key: ajewise-rc6-test.bigxpt.workers.dev|*|/
+
+
+Surface role-gate: root
+File: https://ajewise-rc6-test.bigxpt.workers.dev/ :: inline-script[#1] | Location: L457:C33
+Potentially gated client-side feature or debug/admin surface.
+Details:
+- Hints: root, root.contains, root.isConnected
+- Occurrences: 6
+- Files: https://ajewise-rc6-test.bigxpt.workers.dev/ :: inline-script[#1]
+- Admin-like surface
+- Route key: ajewise-rc6-test.bigxpt.workers.dev|*|/
+
+
+Surface debug-toggle: label
+File: https://ajewise-rc6-test.bigxpt.workers.dev/ :: inline-script[#1] | Location: L461:C211
+Potentially gated client-side feature or debug/admin surface.
+Details:
+- Hints: label
+- Occurrences: 9
+- Files: https://ajewise-rc6-test.bigxpt.workers.dev/ :: inline-script[#1], https://ajewise-rc6-test.bigxpt.workers.dev/ :: inline-script[#2]
+- Route key: ajewise-rc6-test.bigxpt.workers.dev|*|/
+
+
+Surface debug-toggle: available
+File: https://ajewise-rc6-test.bigxpt.workers.dev/ :: inline-script[#1] | Location: L564:C11
+Potentially gated client-side feature or debug/admin surface.
+Details:
+- Hints: available
+- Occurrences: 2
+- Files: https://ajewise-rc6-test.bigxpt.workers.dev/ :: inline-script[#1]
+- Route key: ajewise-rc6-test.bigxpt.workers.dev|*|/
+
+
+
+
+OWASP PTK - ajewise-rc6-test.bigxpt.workers.dev - 2026-12-08 18:20 - Page 36/47
+Surface debug-toggle: labelEvery
+File: https://ajewise-rc6-test.bigxpt.workers.dev/ :: inline-script[#1] | Location: L645:C1306
+Potentially gated client-side feature or debug/admin surface.
+Details:
+- Hints: labelEvery
+- Occurrences: 1
+- Files: https://ajewise-rc6-test.bigxpt.workers.dev/ :: inline-script[#1]
+- Route key: ajewise-rc6-test.bigxpt.workers.dev|*|/
+
+
+Surface debug-toggle: l.label
+File: https://ajewise-rc6-test.bigxpt.workers.dev/ :: inline-script[#1] | Location: L1005:C98
+Potentially gated client-side feature or debug/admin surface.
+Details:
+- Hints: l.label, l.label.includes
+- Occurrences: 1
+- Files: https://ajewise-rc6-test.bigxpt.workers.dev/ :: inline-script[#1]
+- Route key: ajewise-rc6-test.bigxpt.workers.dev|*|/
+
+
+Surface role-gate: importToken
+File: https://ajewise-rc6-test.bigxpt.workers.dev/ :: inline-script[#1] | Location: L1344:C58
+Potentially gated client-side feature or debug/admin surface.
+Details:
+- Hints: importToken
+- Occurrences: 4
+- Files: https://ajewise-rc6-test.bigxpt.workers.dev/ :: inline-script[#1]
+- Route key: ajewise-rc6-test.bigxpt.workers.dev|*|/
+
+
+Surface role-gate: fiCustodyRole
+File: https://ajewise-rc6-test.bigxpt.workers.dev/ :: inline-script[#1] | Location: L1472:C423
+Potentially gated client-side feature or debug/admin surface.
+Details:
+- Hints: fiCustodyRole
+- Occurrences: 3
+- Files: https://ajewise-rc6-test.bigxpt.workers.dev/ :: inline-script[#1]
+- Route key: ajewise-rc6-test.bigxpt.workers.dev|*|/
+
+
+Surface role-gate: FI_RECOVERY_ROLES
+File: https://ajewise-rc6-test.bigxpt.workers.dev/ :: inline-script[#1] | Location: L1472:C286
+Potentially gated client-side feature or debug/admin surface.
+Details:
+- Hints: FI_RECOVERY_ROLES, FI_RECOVERY_ROLES.has, role
+- Occurrences: 5
+- Files: https://ajewise-rc6-test.bigxpt.workers.dev/ :: inline-script[#1]
+- Route key: ajewise-rc6-test.bigxpt.workers.dev|*|/
+
+
+Surface role-gate: FI_OUT_ROLES
+File: https://ajewise-rc6-test.bigxpt.workers.dev/ :: inline-script[#1] | Location: L1472:C166
+Potentially gated client-side feature or debug/admin surface.
+Details:
+- Hints: FI_OUT_ROLES, FI_OUT_ROLES.has
+- Occurrences: 6
+- Files: https://ajewise-rc6-test.bigxpt.workers.dev/ :: inline-script[#1]
+- Route key: ajewise-rc6-test.bigxpt.workers.dev|*|/
+
+
+
+
+OWASP PTK - ajewise-rc6-test.bigxpt.workers.dev - 2026-12-08 18:20 - Page 37/47
+Surface role-gate: FI_IN_ROLES
+File: https://ajewise-rc6-test.bigxpt.workers.dev/ :: inline-script[#1] | Location: L1472:C86
+Potentially gated client-side feature or debug/admin surface.
+Details:
+- Hints: FI_IN_ROLES, FI_IN_ROLES.has
+- Occurrences: 4
+- Files: https://ajewise-rc6-test.bigxpt.workers.dev/ :: inline-script[#1]
+- Route key: ajewise-rc6-test.bigxpt.workers.dev|*|/
+
+
+Surface role-gate: role
+File: https://ajewise-rc6-test.bigxpt.workers.dev/ :: inline-script[#1] | Location: L1486:C36
+Potentially gated client-side feature or debug/admin surface.
+Details:
+- Hints: role
+- Occurrences: 9
+- Files: https://ajewise-rc6-test.bigxpt.workers.dev/ :: inline-script[#1]
+- Route key: ajewise-rc6-test.bigxpt.workers.dev|*|/
+
+
+Surface role-gate: FI_CREDIT_ROLES
+File: https://ajewise-rc6-test.bigxpt.workers.dev/ :: inline-script[#1] | Location: L1504:C317
+Potentially gated client-side feature or debug/admin surface.
+Details:
+- Hints: FI_CREDIT_ROLES, FI_CREDIT_ROLES.has
+- Occurrences: 1
+- Files: https://ajewise-rc6-test.bigxpt.workers.dev/ :: inline-script[#1]
+- Route key: ajewise-rc6-test.bigxpt.workers.dev|*|/
+
+
+Surface role-gate: FI_CAPITAL_ROLES
+File: https://ajewise-rc6-test.bigxpt.workers.dev/ :: inline-script[#1] | Location: L1504:C462
+Potentially gated client-side feature or debug/admin surface.
+Details:
+- Hints: FI_CAPITAL_ROLES, FI_CAPITAL_ROLES.has
+- Occurrences: 1
+- Files: https://ajewise-rc6-test.bigxpt.workers.dev/ :: inline-script[#1]
+- Route key: ajewise-rc6-test.bigxpt.workers.dev|*|/
+
+
+Surface role-gate: fiRoleAllows
+File: https://ajewise-rc6-test.bigxpt.workers.dev/ :: inline-script[#1] | Location: L1508:C1340
+Potentially gated client-side feature or debug/admin surface.
+Details:
+- Hints: fiRoleAllows
+- Occurrences: 1
+- Files: https://ajewise-rc6-test.bigxpt.workers.dev/ :: inline-script[#1]
+- Route key: ajewise-rc6-test.bigxpt.workers.dev|*|/
+
+
+Surface role-gate: fiRole
+File: https://ajewise-rc6-test.bigxpt.workers.dev/ :: inline-script[#1] | Location: L1537:C111
+Potentially gated client-side feature or debug/admin surface.
+Details:
+- Hints: fiRole, fiRoleAllows, role
+- Occurrences: 11
+- Files: https://ajewise-rc6-test.bigxpt.workers.dev/ :: inline-script[#1]
+- Route key: ajewise-rc6-test.bigxpt.workers.dev|*|/
+
+
+
+
+OWASP PTK - ajewise-rc6-test.bigxpt.workers.dev - 2026-12-08 18:20 - Page 38/47
+Surface feature-flag: toggle
+File: https://ajewise-rc6-test.bigxpt.workers.dev/ :: inline-script[#1] | Location: L1552:C145
+Potentially gated client-side feature or debug/admin surface.
+Details:
+- Hints: toggle
+- Occurrences: 3
+- Files: https://ajewise-rc6-test.bigxpt.workers.dev/ :: inline-script[#1]
+- Route key: ajewise-rc6-test.bigxpt.workers.dev|*|/
+
+
+Surface role-gate: r.role
+File: https://ajewise-rc6-test.bigxpt.workers.dev/ :: inline-script[#1] | Location: L1678:C67
+Potentially gated client-side feature or debug/admin surface.
+Details:
+- Hints: r.role
+- Occurrences: 9
+- Files: https://ajewise-rc6-test.bigxpt.workers.dev/ :: inline-script[#1]
+- Route key: ajewise-rc6-test.bigxpt.workers.dev|*|/
+
+
+Surface debug-toggle: labels
+File: https://ajewise-rc6-test.bigxpt.workers.dev/ :: inline-script[#1] | Location: L2013:C146
+Potentially gated client-side feature or debug/admin surface.
+Details:
+- Hints: labels
+- Occurrences: 1
+- Files: https://ajewise-rc6-test.bigxpt.workers.dev/ :: inline-script[#1]
+- Route key: ajewise-rc6-test.bigxpt.workers.dev|*|/
+
+
+Surface role-gate: Recover matching older unencrypted owner assignments into this session? Existi...
+File: https://ajewise-rc6-test.bigxpt.workers.dev/ :: inline-script[#1] | Location: L2115:C175
+Potentially gated client-side feature or debug/admin surface.
+Details:
+- Hints: Recover matching older unencrypted owner assignments into this session? Existing classifications are retained.
+- Occurrences: 1
+- Files: https://ajewise-rc6-test.bigxpt.workers.dev/ :: inline-script[#1]
+- Route key: ajewise-rc6-test.bigxpt.workers.dev|*|/
+
+
+Surface debug-toggle: unavailable
+File: https://ajewise-rc6-test.bigxpt.workers.dev/ :: inline-script[#2] | Location: L17:C1
+Potentially gated client-side feature or debug/admin surface.
+Details:
+- Hints: unavailable
+- Occurrences: 1
+- Files: https://ajewise-rc6-test.bigxpt.workers.dev/ :: inline-script[#2]
+- Route key: ajewise-rc6-test.bigxpt.workers.dev|*|/
+
+
+Surface debug-toggle: Not available
+File: https://ajewise-rc6-test.bigxpt.workers.dev/ :: inline-script[#2] | Location: L109:C61
+Potentially gated client-side feature or debug/admin surface.
+Details:
+- Hints: Not available
+- Occurrences: 1
+- Files: https://ajewise-rc6-test.bigxpt.workers.dev/ :: inline-script[#2]
+- Route key: ajewise-rc6-test.bigxpt.workers.dev|*|/
+
+
+
+
+OWASP PTK - ajewise-rc6-test.bigxpt.workers.dev - 2026-12-08 18:20 - Page 39/47
+Hidden parameter financialDashboardDateFormat
+File: https://ajewise-rc6-test.bigxpt.workers.dev/ :: inline-script[#1] | Location: L51:C14
+Observed via storage read, write.
+Details:
+- Hint types: generic
+- Occurrences: 2
+- Files: https://ajewise-rc6-test.bigxpt.workers.dev/ :: inline-script[#1]
+- Route key: ajewise-rc6-test.bigxpt.workers.dev|GET|/
+
+
+Gadget prototype-mutation
+File: https://ajewise-rc6-test.bigxpt.workers.dev/ :: inline-script[#0] | Location: L15:C2151
+prototype
+Details:
+- Occurrences: 10
+- Files: https://ajewise-rc6-test.bigxpt.workers.dev/ :: inline-script[#0]
+- Route key: ajewise-rc6-test.bigxpt.workers.dev|*|/
+
+
+Gadget code-exec-sink
+File: https://ajewise-rc6-test.bigxpt.workers.dev/ :: inline-script[#0] | Location: L15:C46918
+setTimeout
+Details:
+- Occurrences: 9
+- Files: https://ajewise-rc6-test.bigxpt.workers.dev/ :: inline-script[#0], https://ajewise-rc6-test.bigxpt.workers.dev/ ::
+inline-script[#1], https://ajewise-rc6-test.bigxpt.workers.dev/ :: inline-script[#3]
+- Route key: ajewise-rc6-test.bigxpt.workers.dev|*|/
+
+
+Gadget postmessage-emitter
+File: https://ajewise-rc6-test.bigxpt.workers.dev/ :: inline-script[#0] | Location: L15:C47000
+postMessage
+Details:
+- Occurrences: 4
+- Files: https://ajewise-rc6-test.bigxpt.workers.dev/ :: inline-script[#0]
+- Route key: ajewise-rc6-test.bigxpt.workers.dev|*|/
+
+
+Gadget message-listener
+File: https://ajewise-rc6-test.bigxpt.workers.dev/ :: inline-script[#0] | Location: L15:C95972
+addEventListener("message")
+Details:
+- Occurrences: 1
+- Files: https://ajewise-rc6-test.bigxpt.workers.dev/ :: inline-script[#0]
+- Route key: ajewise-rc6-test.bigxpt.workers.dev|*|/
+
+
+Gadget dom-html-sink
+File: https://ajewise-rc6-test.bigxpt.workers.dev/ :: inline-script[#1] | Location: L830:C1
+innerHTML
+Details:
+- Occurrences: 35
+- Files: https://ajewise-rc6-test.bigxpt.workers.dev/ :: inline-script[#1], https://ajewise-rc6-test.bigxpt.workers.dev/ :: inline-script[#2]
+- Route key: ajewise-rc6-test.bigxpt.workers.dev|*|/
+
+
+
+
+OWASP PTK - ajewise-rc6-test.bigxpt.workers.dev - 2026-12-08 18:20 - Page 40/47
+Gadget dom-html-sink
+File: https://ajewise-rc6-test.bigxpt.workers.dev/ :: inline-script[#1] | Location: L921:C1
+insertAdjacentHTML
+Details:
+- Occurrences: 1
+- Files: https://ajewise-rc6-test.bigxpt.workers.dev/ :: inline-script[#1]
+- Route key: ajewise-rc6-test.bigxpt.workers.dev|*|/
+
+
+Review uses of appendChild
+File: https://ajewise-rc6-test.bigxpt.workers.dev/ :: inline-script[#0] | Location: L15:C46864
+Appending nodes built from untrusted input can enable DOM XSS or DOM clobbering. While appendChild is not inherently unsafe,
+review the origin of the node being appended.
+
+
+Review uses of appendChild
+File: https://ajewise-rc6-test.bigxpt.workers.dev/ :: inline-script[#0] | Location: L15:C96395
+Appending nodes built from untrusted input can enable DOM XSS or DOM clobbering. While appendChild is not inherently unsafe,
+review the origin of the node being appended.
+
+
+Review uses of appendChild
+File: https://ajewise-rc6-test.bigxpt.workers.dev/ :: inline-script[#1] | Location: L538:C140
+Appending nodes built from untrusted input can enable DOM XSS or DOM clobbering. While appendChild is not inherently unsafe,
+review the origin of the node being appended.
+
+
+Review uses of appendChild
+File: https://ajewise-rc6-test.bigxpt.workers.dev/ :: inline-script[#1] | Location: L712:C241
+Appending nodes built from untrusted input can enable DOM XSS or DOM clobbering. While appendChild is not inherently unsafe,
+review the origin of the node being appended.
+
+
+Review uses of appendChild
+File: https://ajewise-rc6-test.bigxpt.workers.dev/ :: inline-script[#1] | Location: L785:C208
+Appending nodes built from untrusted input can enable DOM XSS or DOM clobbering. While appendChild is not inherently unsafe,
+review the origin of the node being appended.
+
+
+Disallow innerHTML/outerHTML assignments
+File: https://ajewise-rc6-test.bigxpt.workers.dev/ :: inline-script[#1] | Location: L830:C1
+Assignments to innerHTML/outerHTML are dangerous when they contain untrusted data and may lead to XSS.
+
+
+Disallow innerHTML/outerHTML assignments
+File: https://ajewise-rc6-test.bigxpt.workers.dev/ :: inline-script[#1] | Location: L838:C41
+Assignments to innerHTML/outerHTML are dangerous when they contain untrusted data and may lead to XSS.
+
+
+Disallow innerHTML/outerHTML assignments
+File: https://ajewise-rc6-test.bigxpt.workers.dev/ :: inline-script[#1] | Location: L888:C1
+Assignments to innerHTML/outerHTML are dangerous when they contain untrusted data and may lead to XSS.
+
+
+Disallow innerHTML/outerHTML assignments
+File: https://ajewise-rc6-test.bigxpt.workers.dev/ :: inline-script[#1] | Location: L891:C13
+Assignments to innerHTML/outerHTML are dangerous when they contain untrusted data and may lead to XSS.
+
+
+
+
+OWASP PTK - ajewise-rc6-test.bigxpt.workers.dev - 2026-12-08 18:20 - Page 41/47
+Disallow innerHTML/outerHTML assignments
+File: https://ajewise-rc6-test.bigxpt.workers.dev/ :: inline-script[#1] | Location: L912:C1
+Assignments to innerHTML/outerHTML are dangerous when they contain untrusted data and may lead to XSS.
+
+
+Disallow innerHTML/outerHTML assignments
+File: https://ajewise-rc6-test.bigxpt.workers.dev/ :: inline-script[#1] | Location: L920:C1
+Assignments to innerHTML/outerHTML are dangerous when they contain untrusted data and may lead to XSS.
+
+
+Disallow innerHTML/outerHTML assignments
+File: https://ajewise-rc6-test.bigxpt.workers.dev/ :: inline-script[#1] | Location: L964:C328
+Assignments to innerHTML/outerHTML are dangerous when they contain untrusted data and may lead to XSS.
+
+
+Disallow innerHTML/outerHTML assignments
+File: https://ajewise-rc6-test.bigxpt.workers.dev/ :: inline-script[#1] | Location: L1282:C272
+Assignments to innerHTML/outerHTML are dangerous when they contain untrusted data and may lead to XSS.
+
+
+Disallow innerHTML/outerHTML assignments
+File: https://ajewise-rc6-test.bigxpt.workers.dev/ :: inline-script[#1] | Location: L1294:C2
+Assignments to innerHTML/outerHTML are dangerous when they contain untrusted data and may lead to XSS.
+
+
+Disallow innerHTML/outerHTML assignments
+File: https://ajewise-rc6-test.bigxpt.workers.dev/ :: inline-script[#1] | Location: L1320:C1
+Assignments to innerHTML/outerHTML are dangerous when they contain untrusted data and may lead to XSS.
+
+
+Disallow innerHTML/outerHTML assignments
+File: https://ajewise-rc6-test.bigxpt.workers.dev/ :: inline-script[#1] | Location: L1321:C1
+Assignments to innerHTML/outerHTML are dangerous when they contain untrusted data and may lead to XSS.
+
+
+Disallow innerHTML/outerHTML assignments
+File: https://ajewise-rc6-test.bigxpt.workers.dev/ :: inline-script[#1] | Location: L1555:C1
+Assignments to innerHTML/outerHTML are dangerous when they contain untrusted data and may lead to XSS.
+
+
+Disallow innerHTML/outerHTML assignments
+File: https://ajewise-rc6-test.bigxpt.workers.dev/ :: inline-script[#1] | Location: L1559:C17
+Assignments to innerHTML/outerHTML are dangerous when they contain untrusted data and may lead to XSS.
+
+
+Disallow innerHTML/outerHTML assignments
+File: https://ajewise-rc6-test.bigxpt.workers.dev/ :: inline-script[#1] | Location: L1614:C256
+Assignments to innerHTML/outerHTML are dangerous when they contain untrusted data and may lead to XSS.
+
+
+Disallow innerHTML/outerHTML assignments
+File: https://ajewise-rc6-test.bigxpt.workers.dev/ :: inline-script[#1] | Location: L1614:C393
+Assignments to innerHTML/outerHTML are dangerous when they contain untrusted data and may lead to XSS.
+
+
+
+
+OWASP PTK - ajewise-rc6-test.bigxpt.workers.dev - 2026-12-08 18:20 - Page 42/47
+Disallow innerHTML/outerHTML assignments
+File: https://ajewise-rc6-test.bigxpt.workers.dev/ :: inline-script[#1] | Location: L1614:C630
+Assignments to innerHTML/outerHTML are dangerous when they contain untrusted data and may lead to XSS.
+
+
+Disallow innerHTML/outerHTML assignments
+File: https://ajewise-rc6-test.bigxpt.workers.dev/ :: inline-script[#1] | Location: L1697:C1
+Assignments to innerHTML/outerHTML are dangerous when they contain untrusted data and may lead to XSS.
+
+
+Disallow innerHTML/outerHTML assignments
+File: https://ajewise-rc6-test.bigxpt.workers.dev/ :: inline-script[#1] | Location: L1709:C1
+Assignments to innerHTML/outerHTML are dangerous when they contain untrusted data and may lead to XSS.
+
+
+Disallow innerHTML/outerHTML assignments
+File: https://ajewise-rc6-test.bigxpt.workers.dev/ :: inline-script[#1] | Location: L1710:C1
+Assignments to innerHTML/outerHTML are dangerous when they contain untrusted data and may lead to XSS.
+
+
+Disallow innerHTML/outerHTML assignments
+File: https://ajewise-rc6-test.bigxpt.workers.dev/ :: inline-script[#1] | Location: L1756:C2
+Assignments to innerHTML/outerHTML are dangerous when they contain untrusted data and may lead to XSS.
+
+
+Disallow innerHTML/outerHTML assignments
+File: https://ajewise-rc6-test.bigxpt.workers.dev/ :: inline-script[#1] | Location: L1759:C2
+Assignments to innerHTML/outerHTML are dangerous when they contain untrusted data and may lead to XSS.
+
+
+Disallow innerHTML/outerHTML assignments
+File: https://ajewise-rc6-test.bigxpt.workers.dev/ :: inline-script[#1] | Location: L1764:C983
+Assignments to innerHTML/outerHTML are dangerous when they contain untrusted data and may lead to XSS.
+
+
+Disallow innerHTML/outerHTML assignments
+File: https://ajewise-rc6-test.bigxpt.workers.dev/ :: inline-script[#1] | Location: L1770:C2
+Assignments to innerHTML/outerHTML are dangerous when they contain untrusted data and may lead to XSS.
+
+
+Disallow innerHTML/outerHTML assignments
+File: https://ajewise-rc6-test.bigxpt.workers.dev/ :: inline-script[#1] | Location: L1998
+Assignments to innerHTML/outerHTML are dangerous when they contain untrusted data and may lead to XSS.
+
+
+Disallow innerHTML/outerHTML assignments
+File: https://ajewise-rc6-test.bigxpt.workers.dev/ :: inline-script[#1] | Location: L2026:C828
+Assignments to innerHTML/outerHTML are dangerous when they contain untrusted data and may lead to XSS.
+
+
+Disallow innerHTML/outerHTML assignments
+File: https://ajewise-rc6-test.bigxpt.workers.dev/ :: inline-script[#1] | Location: L2095:C1486
+Assignments to innerHTML/outerHTML are dangerous when they contain untrusted data and may lead to XSS.
+
+
+
+
+OWASP PTK - ajewise-rc6-test.bigxpt.workers.dev - 2026-12-08 18:20 - Page 43/47
+Disallow innerHTML/outerHTML assignments
+File: https://ajewise-rc6-test.bigxpt.workers.dev/ :: inline-script[#1] | Location: L2097:C50
+Assignments to innerHTML/outerHTML are dangerous when they contain untrusted data and may lead to XSS.
+
+
+Disallow innerHTML/outerHTML assignments
+File: https://ajewise-rc6-test.bigxpt.workers.dev/ :: inline-script[#1] | Location: L2098:C307
+Assignments to innerHTML/outerHTML are dangerous when they contain untrusted data and may lead to XSS.
+
+
+Disallow innerHTML/outerHTML assignments
+File: https://ajewise-rc6-test.bigxpt.workers.dev/ :: inline-script[#1] | Location: L2099:C72
+Assignments to innerHTML/outerHTML are dangerous when they contain untrusted data and may lead to XSS.
+
+
+Disallow innerHTML/outerHTML assignments
+File: https://ajewise-rc6-test.bigxpt.workers.dev/ :: inline-script[#1] | Location: L2103:C887
+Assignments to innerHTML/outerHTML are dangerous when they contain untrusted data and may lead to XSS.
+
+
+Disallow innerHTML/outerHTML assignments
+File: https://ajewise-rc6-test.bigxpt.workers.dev/ :: inline-script[#1] | Location: L2112:C48
+Assignments to innerHTML/outerHTML are dangerous when they contain untrusted data and may lead to XSS.
+
+
+Disallow innerHTML/outerHTML assignments
+File: https://ajewise-rc6-test.bigxpt.workers.dev/ :: inline-script[#1] | Location: L2113:C2797
+Assignments to innerHTML/outerHTML are dangerous when they contain untrusted data and may lead to XSS.
+
+
+Review uses of appendChild
+File: https://ajewise-rc6-test.bigxpt.workers.dev/ :: inline-script[#2] | Location: L12:C155
+Appending nodes built from untrusted input can enable DOM XSS or DOM clobbering. While appendChild is not inherently unsafe,
+review the origin of the node being appended.
+
+
+Disallow innerHTML/outerHTML assignments
+File: https://ajewise-rc6-test.bigxpt.workers.dev/ :: inline-script[#2] | Location: L50:C2
+Assignments to innerHTML/outerHTML are dangerous when they contain untrusted data and may lead to XSS.
+
+
+Review uses of appendChild
+File: https://ajewise-rc6-test.bigxpt.workers.dev/ :: inline-script[#2] | Location: L51:C2
+Appending nodes built from untrusted input can enable DOM XSS or DOM clobbering. While appendChild is not inherently unsafe,
+review the origin of the node being appended.
+
+
+Disallow innerHTML/outerHTML assignments
+File: https://ajewise-rc6-test.bigxpt.workers.dev/ :: inline-script[#2] | Location: L57:C2
+Assignments to innerHTML/outerHTML are dangerous when they contain untrusted data and may lead to XSS.
+
+
+Review uses of appendChild
+File: https://ajewise-rc6-test.bigxpt.workers.dev/ :: inline-script[#2] | Location: L58:C2
+Appending nodes built from untrusted input can enable DOM XSS or DOM clobbering. While appendChild is not inherently unsafe,
+review the origin of the node being appended.
+
+
+
+
+OWASP PTK - ajewise-rc6-test.bigxpt.workers.dev - 2026-12-08 18:20 - Page 44/47
+Review uses of appendChild
+File: https://ajewise-rc6-test.bigxpt.workers.dev/ :: inline-script[#2] | Location: L73:C1028
+Appending nodes built from untrusted input can enable DOM XSS or DOM clobbering. While appendChild is not inherently unsafe,
+review the origin of the node being appended.
+
+
+Review uses of appendChild
+File: https://ajewise-rc6-test.bigxpt.workers.dev/ :: inline-script[#2] | Location: L73:C1362
+Appending nodes built from untrusted input can enable DOM XSS or DOM clobbering. While appendChild is not inherently unsafe,
+review the origin of the node being appended.
+
+
+Review uses of appendChild
+File: https://ajewise-rc6-test.bigxpt.workers.dev/ :: inline-script[#2] | Location: L74:C1049
+Appending nodes built from untrusted input can enable DOM XSS or DOM clobbering. While appendChild is not inherently unsafe,
+review the origin of the node being appended.
+
+
+Review uses of appendChild
+File: https://ajewise-rc6-test.bigxpt.workers.dev/ :: inline-script[#2] | Location: L75:C14
+Appending nodes built from untrusted input can enable DOM XSS or DOM clobbering. While appendChild is not inherently unsafe,
+review the origin of the node being appended.
+
+
+Disallow innerHTML/outerHTML assignments
+File: https://ajewise-rc6-test.bigxpt.workers.dev/ :: inline-script[#2] | Location: L200:C507
+Assignments to innerHTML/outerHTML are dangerous when they contain untrusted data and may lead to XSS.
+
+
+Disallow direct navigation primitives
+File: https://ajewise-rc6-test.bigxpt.workers.dev/ :: inline-script[#3] | Location: L1:C4411
+Direct calls/assignments that perform navigation may be abused to redirect users to attacker-controlled URLs.
+
+
+Avoid Function constructor with strings
+File: https://ajewise-rc6-test.bigxpt.workers.dev/ :: inline-script[#0] | Location: L15:C96497
+new Function / Function build code from strings at runtime and are equivalent to eval.
+
+
+Template output injected into DOM
+File: https://ajewise-rc6-test.bigxpt.workers.dev/ :: inline-script[#1] | Location: L830:C1
+Rendered template output written into innerHTML/$.html can enable DOM XSS when templates or data are attacker-controlled.
+
+
+Template output injected into DOM
+File: https://ajewise-rc6-test.bigxpt.workers.dev/ :: inline-script[#1] | Location: L838:C41
+Rendered template output written into innerHTML/$.html can enable DOM XSS when templates or data are attacker-controlled.
+
+
+Template output injected into DOM
+File: https://ajewise-rc6-test.bigxpt.workers.dev/ :: inline-script[#1] | Location: L891:C13
+Rendered template output written into innerHTML/$.html can enable DOM XSS when templates or data are attacker-controlled.
+
+
+Template output injected into DOM
+File: https://ajewise-rc6-test.bigxpt.workers.dev/ :: inline-script[#1] | Location: L1282:C272
+Rendered template output written into innerHTML/$.html can enable DOM XSS when templates or data are attacker-controlled.
+
+
+
+
+OWASP PTK - ajewise-rc6-test.bigxpt.workers.dev - 2026-12-08 18:20 - Page 45/47
+Template output injected into DOM
+File: https://ajewise-rc6-test.bigxpt.workers.dev/ :: inline-script[#1] | Location: L1294:C2
+Rendered template output written into innerHTML/$.html can enable DOM XSS when templates or data are attacker-controlled.
+
+
+Template output injected into DOM
+File: https://ajewise-rc6-test.bigxpt.workers.dev/ :: inline-script[#1] | Location: L1555:C1
+Rendered template output written into innerHTML/$.html can enable DOM XSS when templates or data are attacker-controlled.
+
+
+Template output injected into DOM
+File: https://ajewise-rc6-test.bigxpt.workers.dev/ :: inline-script[#1] | Location: L1697:C1
+Rendered template output written into innerHTML/$.html can enable DOM XSS when templates or data are attacker-controlled.
+
+
+Template output injected into DOM
+File: https://ajewise-rc6-test.bigxpt.workers.dev/ :: inline-script[#1] | Location: L1764:C983
+Rendered template output written into innerHTML/$.html can enable DOM XSS when templates or data are attacker-controlled.
+
+
+Template output injected into DOM
+File: https://ajewise-rc6-test.bigxpt.workers.dev/ :: inline-script[#1] | Location: L1770:C2
+Rendered template output written into innerHTML/$.html can enable DOM XSS when templates or data are attacker-controlled.
+
+
+Template output injected into DOM
+File: https://ajewise-rc6-test.bigxpt.workers.dev/ :: inline-script[#1] | Location: L2113:C2797
+Rendered template output written into innerHTML/$.html can enable DOM XSS when templates or data are attacker-controlled.
+
+
+Template output injected into DOM
+File: https://ajewise-rc6-test.bigxpt.workers.dev/ :: inline-script[#2] | Location: L200:C507
+Rendered template output written into innerHTML/$.html can enable DOM XSS when templates or data are attacker-controlled.
+
+
+Review message event listeners
+File: https://ajewise-rc6-test.bigxpt.workers.dev/ :: inline-script[#0] | Location: L15:C46967
+Message listeners should validate <code>event.origin</code> and sanitize <code>event.data</code> before use.
+
+
+Review message event listeners
+File: https://ajewise-rc6-test.bigxpt.workers.dev/ :: inline-script[#0] | Location: L15:C95845
+Message listeners should validate <code>event.origin</code> and sanitize <code>event.data</code> before use.
+
+
+Review message event listeners
+File: https://ajewise-rc6-test.bigxpt.workers.dev/ :: inline-script[#0] | Location: L15:C95896
+Message listeners should validate <code>event.origin</code> and sanitize <code>event.data</code> before use.
+
+
+Review message event listeners
+File: https://ajewise-rc6-test.bigxpt.workers.dev/ :: inline-script[#0] | Location: L15:C95972
+Message listeners should validate <code>event.origin</code> and sanitize <code>event.data</code> before use.
+
+
+
+
+OWASP PTK - ajewise-rc6-test.bigxpt.workers.dev - 2026-12-08 18:20 - Page 46/47
+Review message event listeners
+File: https://ajewise-rc6-test.bigxpt.workers.dev/ :: inline-script[#0] | Location: L15:C96091
+Message listeners should validate <code>event.origin</code> and sanitize <code>event.data</code> before use.
+
+
+Review assignments to href/src/action
+File: https://ajewise-rc6-test.bigxpt.workers.dev/ :: inline-script[#1] | Location: L992:C375
+Assignments that modify link-related attributes (href/src/action). When the value stems from untrusted input, attackers can surface
+misleading destinations in the UI.
+
+
+Review assignments to href/src/action
+File: https://ajewise-rc6-test.bigxpt.workers.dev/ :: inline-script[#1] | Location: L1798:C112
+Assignments that modify link-related attributes (href/src/action). When the value stems from untrusted input, attackers can surface
+misleading destinations in the UI.
+
+
+Review assignments to href/src/action
+File: https://ajewise-rc6-test.bigxpt.workers.dev/ :: inline-script[#1] | Location: L1813:C112
+Assignments that modify link-related attributes (href/src/action). When the value stems from untrusted input, attackers can surface
+misleading destinations in the UI.
+
+
+Review assignments to href/src/action
+File: https://ajewise-rc6-test.bigxpt.workers.dev/ :: inline-script[#1] | Location: L2108:C669
+Assignments that modify link-related attributes (href/src/action). When the value stems from untrusted input, attackers can surface
+misleading destinations in the UI.
+
+
+Review assignments to href/src/action
+File: https://ajewise-rc6-test.bigxpt.workers.dev/ :: inline-script[#3] | Location: L1:C4238
+Assignments that modify link-related attributes (href/src/action). When the value stems from untrusted input, attackers can surface
+misleading destinations in the UI.
+
+
+
+
+Report generated using OWASP PTK scanning engines. Results depend on scan coverage and target responsiveness.
+
+Scope: N/A
+Limitations: Results depend on available routes and auth context; some flows may not be covered.
+
+
+
+
+OWASP PTK - ajewise-rc6-test.bigxpt.workers.dev - 2026-12-08 18:20 - Page 47/47
+

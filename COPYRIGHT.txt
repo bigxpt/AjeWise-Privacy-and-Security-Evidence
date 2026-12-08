@@ -1,0 +1,11 @@
+AJEWISE — PUBLIC TRIAL EDITION
+Version 1.5.19
+Developer: SEUN ADEYEMO
+Company: bigxpt
+Copyright © 2026 SEUN ADEYEMO. All rights reserved.
+
+This notice applies to the original application code, design and documentation to the extent owned by SEUN ADEYEMO. No permission to reproduce, redistribute, sell, sublicense or create derivative works is granted by this notice, except as separately authorised by the rights holder or permitted by applicable law.
+
+Third-party fonts, software, bank names and trademarks remain subject to their respective rights and licenses. See THIRD_PARTY_NOTICES.txt and the notices retained in index.html. This independent application is not an official product of, or endorsed by, any of the banks whose statement layouts it supports. Imported financial records remain the responsibility of their respective owners.
+
+This notice is not a copyright registration, purchase-verification system or access-control mechanism.

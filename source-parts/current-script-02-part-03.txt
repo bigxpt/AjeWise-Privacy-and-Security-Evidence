@@ -1,0 +1,151 @@
+ the start and at every leg; unique adjacent inverse ordering.
+  // The funding credit must have a unique opposite Savings posting with the same bank reference.
+  if(!l.pocket&&anchored&&reported(a)&&reported(b)&&a.d>0&&!a.c&&b.c>0&&!b.d&&aw154Funding(b)&&!aw154Return(a)&&aw154Near(a,b)&&linked(b,'fund')&&a.b===prev+b.c-a.d&&b.b===prev+b.c&&a.b!==e){
+   groups.push({kind:'Funding / payment display order',rows:[a,b],opening:prev,closing:a.b,adjustment:0});prev=a.b;anchored=true;i++;continue;
+  }
+  // A pocket withdrawal has no OWealth debit effect. A linked equal OWealth receipt may
+  // display the new balance on both lines. Only recognise exact, adjacent pairs.
+  if(l.pocket&&anchored&&reported(a)&&reported(b)&&a.impact==='pocket'&&a.d>0&&!a.c&&b.c===a.d&&!b.d&&aw154Near(a,b)&&((/^Spend & Save Withdrawal/i.test(a.desc)&&/^OWealth Deposit\s*\(from Spend & Save\)/i.test(b.desc))||(/^SafeBox Withdrawal/i.test(a.desc)&&/^OWealth Deposit\s*\(from SafeBox\)/i.test(b.desc)))&&a.b===prev+b.c&&b.b===a.b){
+   groups.push({kind:'Savings pocket balance presentation',rows:[a,b],opening:prev,closing:b.b,adjustment:0});prev=b.b;anchored=true;i++;continue;
+  }
+  if(l.pocket&&anchored&&reported(a)&&aw154Return(a)&&a.d>0&&!a.c&&a.b===prev+a.d&&reported(last)&&aw154Funding(last)&&last.d===a.d&&!last.c&&aw154Near(last,a)&&linked(last,'fund')&&linked(a,'return')){
+   direction.push({kind:'Debit-coded return; balance increases',rows:[last,a],opening:prev,closing:a.b,adjustment:2*a.d});
+  }
+  if(!reported(a)){prev=e;anchored=false;continue;}
+  if(e!=null&&Math.abs(e-a.b)>1)run.push(entry(a,prev,e));prev=a.b;anchored=true;
+ }
+ const credits=sum(rows,'c'),debits=sum(rows,'d'),pocket=l.pocket?sum(rows.filter(r=>r.impact==='pocket'),'d'):0,bridge=Number.isSafeInteger(l.open)&&l.openingKnown&&Number.isSafeInteger(l.close)?l.open+credits-debits+pocket-l.close:null;
+ return {l,raw,run,groups,returns,direction,unreported,credits,debits,pocket,bridge,debitGap:Number.isSafeInteger(l.hd)?debits-l.hd:null,creditGap:Number.isSafeInteger(l.hc)?credits-l.hc:null,returnValue:returns.reduce((n,g)=>n+g.adjustment,0),directionValue:direction.reduce((n,g)=>n+g.adjustment,0)};
+}
+function aw154Reports(data=DATA){
+ if(aw154Cache.has(data))return aw154Cache.get(data);
+ const ledgers=multiLedgerIds(data).map(a=>multiLedger(a,data)).filter(l=>l.bank==='OPay'),result={reports:new Map(),sources:[],continuity:[]};
+ if(data.default||data.synthetic||!ledgers.length){aw154Cache.set(data,result);return result;}
+ const by=new Map();for(const r of data.records){if(!by.has(r.a))by.set(r.a,[]);by.get(r.a).push(r);}
+ function build(items){
+  const refs=new Map();for(const {l,rows} of items)for(const r of rows){if(!r.ref)continue;const k=JSON.stringify([l.sourceKey,!!l.pocket,r.ref]);if(!refs.has(k))refs.set(k,[]);refs.get(k).push(r);}
+  return items.map(({l,rows})=>{const linked=(r,type)=>{if(!/^\d{8,20}$/.test(String(l.account||'').replace(/[\s-]/g,''))||!r.ref||!(type==='fund'?aw154Funding(r):aw154Return(r)))return false;const same=refs.get(JSON.stringify([l.sourceKey,!!l.pocket,r.ref]))||[],op=refs.get(JSON.stringify([l.sourceKey,!l.pocket,r.ref]))||[];if(same.length!==1||op.length!==1)return false;const x=op[0];return aw154Near(r,x,120)&&(type==='fund'?aw154Funding(x):aw154Return(x))&&((r.d===x.c&&r.c===x.d)||(type==='return'&&r.d>0&&r.d===x.d&&!r.c&&!x.c));};return aw154Analyze(l,rows.slice().sort((a,b)=>a.id-b.id),linked);});
+ }
+ for(const r of build(ledgers.map(l=>({l,rows:by.get(l.a)||[]}))))result.reports.set(r.l.a,r);
+ // For integrated workspaces retain each original source's summary and diagnostics independently.
+ const docs=new Map();for(const l of ledgers)for(const s of l.awSources||[]){const k=JSON.stringify([s.ledger.sourceKey,s.ledger.sourceTitle,s.ledger.start,s.ledger.end]);if(!docs.has(k))docs.set(k,[]);docs.get(k).push(s);}
+ for(const items of docs.values())result.sources.push(...build(items.map(s=>({l:s.ledger,rows:s.rows}))));
+ const physical=new Map();for(const l of ledgers){const k=multiPhysicalKey(l);if(!physical.has(k))physical.set(k,[]);physical.get(k).push(l);}
+ for(const ls of physical.values()){ls.sort((a,b)=>a.start.localeCompare(b.start));for(let i=1;i<ls.length;i++){const a=ls[i-1],b=ls[i];if(!a.explicitPeriod||!b.explicitPeriod||!Number.isSafeInteger(a.close)||!b.openingKnown||!Number.isSafeInteger(b.open))continue;const date=new Date(a.end+'T00:00:00Z');date.setUTCDate(date.getUTCDate()+1);if(date.toISOString().slice(0,10)===b.start&&b.open!==a.close)result.continuity.push({a,b,difference:b.open-a.close});}}
+ aw154Cache.set(data,result);return result;
+}
+function aw154ReportMarkup(q,source=false){const {l}=q,groups=[...q.groups,...q.returns,...q.direction],fmt=n=>n==null?'Unavailable':moneyC(n),explained=q.raw.length-q.run.length;
+ const row=(label,value)=>`<div><span>${esc(label)}</span><b>${esc(String(value))}</b></div>`;
+ return `<details class="aw154-ledger" ><summary><b>${esc(l.label|| (l.pocket?'OPay Savings / OWealth':'OPay Wallet'))} · ${esc(l.start)} – ${esc(l.end)}</b>${source?' · original source: '+esc(l.sourceTitle||'statement'):''}</summary><div class="aw154-grid">${row('Debit summary difference (original)',fmt(l.awIntegrated?null:q.debitGap))}${row('Credit summary difference (original)',fmt(l.awIntegrated?null:q.creditGap))}${row('Balance difference (including savings-pocket adjustment)',fmt(q.bridge))}${row('Balance differences in statement order',q.raw.length.toLocaleString())}${row('Balance differences still to review',q.run.length.toLocaleString())}${row('Related transaction groups explained',q.groups.length.toLocaleString())}${row('Possible returned-payment groups',q.returns.length.toLocaleString())}${row('Returns with conflicting debit/credit direction',q.direction.length.toLocaleString())}${row('Transactions without a reported balance',q.unreported.length.toLocaleString())}${l.pocket?row('Of these: savings pocket withdrawals',q.unreported.filter(r=>r.impact==='pocket').length.toLocaleString()):''}</div><p class="micro">${explained>=0?explained.toLocaleString()+' fewer sequential exceptions after supported group checks.':(-explained).toLocaleString()+' additional sequential exceptions exposed by group checks.'} The bank’s summary differences are unchanged. A supported sequence is a mathematical explanation, not bank confirmation of settlement.</p>${q.returns.length?`<div class="op-import-warning"><b>Probable returned-payment presentation:</b> ${fmt(q.returnValue)} candidate amount. ${q.bridge==null?'Bridge unavailable.':`If independently confirmed, the candidate-only bridge would be ${fmt(q.bridge+q.returnValue)}.`} No adjustment applied; the original difference remains open.</div>`:''}${q.direction.length?`<div class="op-import-warning"><b>Source direction inconsistency:</b> hypothetical balance effect ${fmt(q.directionValue)} if these debit-coded returns were confirmed as credits. ${q.bridge==null?'Absolute bridge unavailable.':'Direction-only hypothetical bridge: '+fmt(q.bridge+q.directionValue)+'.'} No transaction direction has been changed.</div>`:''}${groups.length?`<details><summary>View ${groups.length.toLocaleString()} supporting transaction groups</summary><div class="aw154-evidence">${groups.map(g=>`<div class="checkpoint"><div><b>${esc(g.kind)}</b><p>Opening at group check ${fmt(g.opening)} · reported closing ${fmt(g.closing)}</p>${g.rows.map(r=>`<p>${esc(r.t)} · posting ${esc(String(r.id))} · ${esc(r.desc)} · Ref ${esc(r.ref||'not provided')} · Debit ${fmt(r.d)} · Credit ${fmt(r.c)} · Reported balance ${fmt(aw154Reported(r)?r.b:null)}</p>`).join('')}</div></div>`).join('')}</div></details>`:''}</details>`;
+}
+function aw154Markup(data=DATA){const a=aw154Reports(data);if(!a.reports.size)return '';return `<section class="aw154-panel"><h3>OPay transaction lifecycle and reconciliation</h3><p class="chart-note">OPay sometimes lists related payments and savings transfers in a different order from their balance movements. Expand an account below to see which differences can be explained and which still need checking. All original amounts are preserved. Possible corrections are not included in dashboard calculations.</p>${[...a.reports.values()].map(q=>aw154ReportMarkup(q)).join('')}${a.continuity.map(x=>`<div class="op-import-warning"><b>Balances differ between statements:</b> ${esc(x.a.label)} · ${esc(x.a.end)} closing ${moneyC(x.a.close)} vs ${esc(x.b.start)} opening ${moneyC(x.b.open)} · difference ${moneyC(x.difference)}. No balancing transaction created.</div>`).join('')}${a.sources.length?`<details><summary>Checks for original overlapping statements (${a.sources.length} ledgers)</summary>${a.sources.map(q=>aw154ReportMarkup(q,true)).join('')}</details>`:''}</section>`;}
+
+const awEvidenceCache=new WeakMap();
+function awIdentity(l){let a=String(l.account||'').trim().replace(/[\s-]/g,''),h=String(l.holder||'').trim().replace(/\s+/g,' ').toLowerCase();return /^\d{6,}$/.test(a)&&h&&!/^(imported statement|not provided|unknown)$/.test(h)?JSON.stringify([multiPhysicalKey(l),h]):null;}
+function awNextDate(s){let d=new Date(s+'T00:00:00Z');if(!Number.isFinite(+d))return '';d.setUTCDate(d.getUTCDate()+1);return d.toISOString().slice(0,10);}
+function awBalanceEvidence(data=DATA){
+ if(awEvidenceCache.has(data))return awEvidenceCache.get(data);
+ const result=new Map(),ledgers=multiLedgerIds(data).map(a=>multiLedger(a,data)),groups=new Map(),rowsBy=new Map();
+ if(!ledgers.some(l=>l.partialEvidence)){awEvidenceCache.set(data,result);return result;}
+ for(const r of data.records){if(!rowsBy.has(r.a))rowsBy.set(r.a,[]);rowsBy.get(r.a).push(r);}
+ for(const l of ledgers){if(l.bank!=='OPay'&&!l.awIntegrated)continue;const rows=(rowsBy.get(l.a)||[]).slice().sort((a,b)=>a.id-b.id),partial=!!l.partialEvidence;
+  if(partial)result.set(l.a,{status:'unavailable',why:'No reliable balance anchor or independently matching statement totals.',rows:new Map(),ledger:l});
+  const c=sum(rows,'c'),d=sum(rows,'d'),adjust=l.pocket?sum(rows.filter(r=>r.impact==='pocket'),'d'):0;
+  let eligible=rows.length>0&&(l.awIntegrated?l.awSourceOK&&!l.awAnchorConflict&&d===l.awDerivedDebit&&c===l.awDerivedCredit:Number.isSafeInteger(l.hd)&&Number.isSafeInteger(l.hc)&&d===l.hd&&c===l.hc)&&rows.every((r,i)=>Number.isSafeInteger(r.d)&&Number.isSafeInteger(r.c)&&r.d>=0&&r.c>=0&&!!r.d!==!!r.c&&(!i||r.t>=rows[i-1].t)&&r.t.slice(0,10)>=l.start&&r.t.slice(0,10)<=l.end);
+  let offset=0,points=new Map(),anchors=[];if(l.awIntegrated&&Number.isSafeInteger(l.awAnchor))anchors.push({v:l.awAnchor,source:'agreeing original statement balance evidence'});
+  if(l.openingKnown&&Number.isSafeInteger(l.open))anchors.push({v:l.open,source:'bank opening balance · '+l.start});
+  for(const r of rows){offset+=r.c-r.d+(l.pocket&&r.impact==='pocket'?r.d:0);if(!Number.isSafeInteger(offset))eligible=false;points.set(r.id,offset);if(r.balanceReported!==false&&Number.isSafeInteger(r.b))anchors.push({v:r.b-offset,source:'reported running balance · '+r.t+' · row '+r.id});}
+  if(Number.isSafeInteger(l.close))anchors.push({v:l.close-offset,source:'bank closing balance · '+l.end});
+  if(anchors.some(a=>!Number.isSafeInteger(a.v)||a.v!==anchors[0].v))eligible=false;
+  if(!eligible){if(partial)result.get(l.a).why='Missing or conflicting statement totals, transaction order, or bank balance evidence; reconstruction withheld.';continue;}
+  const item={l,rows,partial,points,delta:offset,anchors};
+  // Local reconstruction can use its own evidence even without a verified cross-period identity.
+  const key=awIdentity(l)&&l.explicitPeriod?awIdentity(l):'single:'+l.a;
+  if(!groups.has(key))groups.set(key,[]);groups.get(key).push(item);
+ }
+ function solve(chain){if(!chain.some(x=>x.partial))return;let offset=0,anchors=[];
+  for(const x of chain){x.base=offset;for(const a of x.anchors)anchors.push({v:a.v-offset,source:x.l.sourceTitle+' · '+a.source});offset+=x.delta;}
+  const conflict=anchors.some(a=>a.v!==anchors[0].v),safe=anchors.length&&!conflict&&Number.isSafeInteger(anchors[0].v)&&chain.every(x=>Number.isSafeInteger(anchors[0].v+x.base+x.delta)&&[...x.points.values()].every(p=>Number.isSafeInteger(anchors[0].v+x.base+p)));
+  for(const x of chain){if(!x.partial)continue;let e=result.get(x.l.a);
+   if(!safe){e.status=conflict?'conflict':'unavailable';e.why=conflict?'Balance evidence conflicts across consecutive statements; no reconstructed balance is used.':'No reliable bank-reported balance anchor in the available continuous records.';continue;}
+   const open=anchors[0].v+x.base,close=open+x.delta;e.status='supported';e.open=open;e.close=close;e.delta=x.delta;e.rows=new Map([...x.points].map(([id,p])=>[id,open+p]));e.anchorCount=anchors.length;e.firstAnchor=anchors[0].source;e.why='Calculated from '+e.firstAnchor+(e.anchorCount>1?' and '+(e.anchorCount-1)+' other agreeing balance anchor(s)':'')+'; adjusted net movement '+moneyC(x.delta)+'. Not independent bank evidence.';
+  }
+ }
+ for(const group of groups.values()){group.sort((a,b)=>a.l.start.localeCompare(b.l.start));let chain=[];for(const x of group){if(chain.length&&awNextDate(chain.at(-1).l.end)!==x.l.start){solve(chain);chain=[];}chain.push(x);}solve(chain);}
+ awEvidenceCache.set(data,result);return result;
+}
+function awBalanceAt(e,date,exclusive=false){let l=e.ledger;if(e.status!=='supported'||date<l.start||date>l.end)return null;if(!exclusive&&date===l.end)return e.close;let last=null;for(const r of DATA.records)if(r.a===l.a&&(r.t.slice(0,10)<date||!exclusive&&r.t.slice(0,10)===date)&&(!last||r.id>last.id))last=r;return last?e.rows.get(last.id)??null:e.open;}
+function awBalanceStatus(l,e){return e.status==='supported'?'Balance evidence supports reconstruction (not bank-reported)':e.status==='conflict'?'Conflicting balance evidence — review required':'Incomplete balance evidence — review required';}
+function aw155Metric(label,value,kind=''){return `<div class="aw155-metric ${esc(kind)}"><span>${esc(label)}</span><b>${esc(String(value))}</b></div>`;}
+function aw155Money(label,n,kind=''){return aw155Metric(label,moneyC(n),n==null?'aw155-na':kind);}
+function aw155Check(label,n){return aw155Money(label,n,n!=null&&Math.abs(n)>1?'aw155-warn':'');}
+function aw155Quality(data,a,e){const l=e.ledger,rows=data.records.filter(r=>r.a===a),unreported=rows.filter(r=>r.balanceReported===false||r.b==null),pocket=l.pocket?unreported.filter(r=>r.impact==='pocket').length:0,missing=[];if(!l.openingKnown)missing.push('Opening balance');if(l.close==null)missing.push('Closing balance');if(!l.awIntegrated&&l.hd==null)missing.push('Bank-reported total debits');if(!l.awIntegrated&&l.hc==null)missing.push('Bank-reported total credits');const supported=e.status==='supported',conflict=e.status==='conflict';return `<div class="aw155-quality"><h4>${supported?'Calculated balances available':conflict?'Balance information conflicts':'Some balance checks need attention'}</h4>${missing.length?`<p class="aw155-explain">Not available in the imported records: ${esc(missing.join(', '))}.</p>`:''}<p class="aw155-explain">${unreported.length?`${unreported.length.toLocaleString()} transaction(s) do not have a bank-reported balance after the transaction.${pocket?` This includes ${pocket.toLocaleString()} savings-pocket withdrawal(s).`:''}`:'The bank provided a balance after every recorded transaction.'} ${supported?'AjeWise can calculate missing balances from supporting records. These are calculated figures, not new bank confirmations.':unreported.length||missing.length?'AjeWise cannot reliably fill the missing balances with the available information.':'Some of the balance figures or statement totals do not agree, so AjeWise will not use them to reconstruct balances.'}</p>${supported?`<div class="aw155-grid">${aw155Money('Calculated opening balance',e.open)}${aw155Money('Calculated closing balance',e.close)}</div>`:''}<p class="aw155-note">You can still analyse recorded transactions. Missing figures are not zero. ${l.awIntegrated?'Check the original statements below for their bank-reported totals.':''}</p><details class="aw155-detail"><summary>Why is this balance check limited?</summary><p class="aw155-explain">${esc(e.why)}</p><p class="aw155-note">${esc(awBalanceStatus(l,e))}</p></details></div>`;}
+function awQualityMarkup(data=DATA){const evidence=awBalanceEvidence(data);return [...evidence].map(([a,e])=>`<section class="aw155-account needs-review"><div class="aw155-head"><h3>${esc(e.ledger.label)}</h3></div>${aw155Quality(data,a,e)}</section>`).join('');}
+
+function awPostingBalance(r){const e=awBalanceEvidence().get(r.a);if(!e)return r.b;if(r.balanceReported!==false&&Number.isSafeInteger(r.b))return r.b;return e.status==='supported'?e.rows.get(r.id)??null:null;}
+function awPostingLabel(r){const e=awBalanceEvidence().get(r.a),b=awPostingBalance(r);return r.balanceReported===false?(b==null?'Not reported':'Not reported; reconstructed '+moneyC(b)):moneyC(b);}
+
+function getLedgerBalance(a,date,exclusive=false){
+ const evidence=awBalanceEvidence().get(a);if(evidence)return awBalanceAt(evidence,date,exclusive);
+ if(DATA.multiLedgers){let l=multiLedger(a);if(!l||date<l.start||date>l.end)return null;if(!exclusive&&date===l.end)return l.close;let last=null;for(let r of TX){if(r.a!==a)continue;if(dateOnly(r)<date||!exclusive&&dateOnly(r)===date){if(!last||r.id>last.id)last=r}}return last?last.b:(l.openingKnown?l.open:null);}
+
+ let last=null;for(let r of TX){if(r.a!==a)continue;let k=dateOnly(r);if(k<date||!exclusive&&k===date){if(!last||r.t>last.t||(r.t===last.t&&r.id>last.id))last=r}}
+ if(DATA.balanceMeta&&!DATA.balanceMeta[a])return null;if(!exclusive&&date>=DATA.periodEnd)return a===0?DATA.walletClose:DATA.savingsClose;return last?last.b:(DATA.balanceMeta?.[a]?.openingKnown===false?null:(a===0?DATA.walletOpen:DATA.savingsOpen));
+}
+function closingDate(){let t=effectiveDateRange()[1];if(selectedMonths.size){const end=monthEnd([...selectedMonths].sort().at(-1));if(end<t)t=end;}return t;}
+function closingForWindow(){return multiBalanceTotal($('accountFilter').value,closingDate());}
+/* Display-only balance snapshot. Never feeds security, wealth or reconciliation calculations. */
+function closingBalanceSnapshot(which,date){
+ const groups=multiPeriodGroups(which),byLedger=new Map();
+ for(const r of TX){if(!byLedger.has(r.a))byLedger.set(r.a,[]);byLedger.get(r.a).push(r);}
+ const valid=Number.isFinite;
+ const items=groups.map(ls=>{
+   const label=ledgerCustomName(ls[0])||ls[0].label.split(' · Period ')[0];let best=null;
+   if(!date)return {label,b:null,date:null,exact:false};
+   for(const l of ls){
+     if(!l.start||!l.end||l.start>date||(!DATA.multiLedgers&&DATA.balanceMeta&&!DATA.balanceMeta[l.a]))continue;
+     const cutoff=date<l.end?date:l.end,covered=date<=l.end;
+     const rows=(byLedger.get(l.a)||[]).filter(r=>dateOnly(r)>=l.start&&dateOnly(r)<=cutoff);
+     // Follow the existing source-order convention for imported ledgers.
+     const later=(r,last)=>!last||(DATA.multiLedgers?r.id>last.id:r.t>last.t||(r.t===last.t&&r.id>last.id));
+     let last=null,reported=null;
+     for(const r of rows){if(later(r,last))last=r;if(valid(r.b)&&r.balanceReported!==false&&later(r,reported))reported=r;}
+     let v=null;
+     const e=awBalanceEvidence().get(l.a);
+     if(e){if(e.status==='supported'){const b=awBalanceAt(e,cutoff);if(valid(b)){const kind=cutoff===l.end?(valid(l.close)?'Statement closing balance':'Reconstructed closing balance · '+e.why):last&&last.balanceReported!==false&&valid(last.b)?'Statement running balance':(!last&&l.openingKnown&&valid(l.open))?'Statement opening balance':'Reconstructed balance · '+e.why;v={b,date:cutoff,exact:covered,kind};}}else{if(cutoff===l.end&&valid(l.close))v={b:l.close,date:cutoff,exact:false,kind:'Bank-reported closing balance · '+e.why};else if(reported)v={b:reported.b,date:dateOnly(reported),exact:false,kind:'Bank-reported running balance · '+e.why};else if(l.openingKnown&&valid(l.open))v={b:l.open,date:l.start,exact:false,kind:'Bank-reported opening balance · '+e.why};}if(v&&(!best||v.date>=best.date))best=v;continue;}
+     if(cutoff===l.end&&valid(l.close))v={b:l.close,date:cutoff,exact:covered,kind:'Statement closing balance'};
+     else if(last&&valid(last.b)&&last.balanceReported!==false)v={b:last.b,date:cutoff,exact:covered,kind:'Statement running balance'};
+     else if(!last&&l.openingKnown&&valid(l.open))v={b:l.open,date:cutoff,exact:covered,kind:'Opening balance; no subsequent postings'};
+     else if(reported)v={b:reported.b,date:dateOnly(reported),exact:false,kind:'Last reported posting balance'};
+     else if(l.openingKnown&&valid(l.open))v={b:l.open,date:l.start,exact:false,kind:'Statement opening balance'};
+     if(v&&(!best||v.date>=best.date))best=v;
+   }
+   return best?{label,...best}:{label,b:null,date:null,exact:false};
+ });
+ const known=items.filter(x=>valid(x.b)),missing=items.length-known.length,stale=known.filter(x=>!x.exact).length;
+ return {date,items,missing,stale,exact:items.length>0&&!missing&&!stale,total:known.length?known.reduce((n,x)=>n+x.b,0):null};
+}
+function balanceHelpText(x,end){
+ if(!Number.isFinite(x.b)||!x.date)return 'Not available. Your statements do not provide a reliable balance on or before '+end+'. This does not mean the account has no money.';
+ const date=displayDate(x.date),kind=x.kind||'',computed=kind.startsWith('Reconstructed'),opening=/opening/i.test(kind),closing=/closing/i.test(kind);
+ let explanation;
+ if(computed)explanation='This amount was calculated from your statement records for '+date+'. It is not a balance directly printed by your bank.';
+ else if(opening)explanation='This amount is based on the opening balance in your statement for this account, as at '+date+'.';
+ else if(closing)explanation='This is the amount of money in this account at the end of '+date+', as shown in your bank statement.';
+ else explanation='This amount is based on the balance recorded in your statement as at '+date+'.';
+ if(!x.exact)explanation+=' The records are earlier than the selected date or incomplete, so this is not a confirmed balance for '+end+'.';
+ return 'Value shown: '+moneyC(x.b)+'. '+explanation;
+}
+function renderClosingBalance(){
+ const snap=closingBalanceSnapshot($('accountFilter').value,closingDate());
+ const {items,date,total,missing,stale,exact}=snap,known=items.length-missing;
+ const reconstructed=items.some(x=>x.kind?.startsWith('Reconstructed'));
+ const label=exact?'Date-window closing balance':missing?'Known balance subtotal':'Latest known closing balance';
+ $('closingBalanceLabel').dataset.kpiKey=known?label:'Date-window closing balance';$('closingBalanceLabel').textContent=kpiTitle($('closingBalanceLabel').dataset.kpiKey);
+ $('kClosing').textContent=moneyC(total);
+ $('kClosing').style.color=exact?'':known?'#946018':'';
+ const end=date?displayDate(date):'selected date';
+ $('nClosing').textContent=exact?(reconstructed?'Includes reconstructed balance evidence as at ':'Recorded as at ')+end+' · one balance per selected physical ledger':!known?'No reliable balance on or before '+end:missing?`Incomplete · ${known} of ${items.length} selected ledgers have known balances${stale?' · some earlier than requested date':''}. Missing balances are not zero.`:`Latest available statement balances on or before ${end} · not a verified combined balance at the selected date.`;
+ $('ledgerBalanceHeading').textContent=exact?'ACCOUNT BALANCES AT SELECTED DATE':'LATEST KNOWN ACCOUNT BALANCES';
+ $('ledgerBalanceDate').textContent='Requested end date: '+end;
+ const help=$('ledgerBalanceHelp');help.dataset.tipTitle=exact?'Account Balances at Selected Date':'Latest Known Account Balances';help.dataset.tipBody=(exact?'Shows how much money was in each selected account on the date you chose, based on your bank statements.':'Shows the latest balances your statements can support on or before the date you chose. Some balances may be missing or not confirmed for that date.')+' Money held for others is included. Savings not s

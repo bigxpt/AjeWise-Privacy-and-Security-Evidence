@@ -1,0 +1,17 @@
+HTTP/1.1 200 OK
+Date: Tue, 08 Dec 2026 16:19:40 GMT
+Content-Type: text/html
+Content-Length: 5403343
+Connection: keep-alive
+CF-Cache-Status: HIT
+Cache-Control: no-store
+ETag: "839ba661c3e53a1543c42470147c40dd"
+content-security-policy: default-src 'none'; script-src 'sha256-ZrodwJIoLtJH20ZyOXB4Q0gW7XfrCaP8JRZvPa1i7mw=' 'sha256-4MkArEanKAhQXRUq786mYwZyTgSlQjXhk4tgCVkPOQw=' 'sha256-mFWC6gjHPYsKJMk163HBO8VI/CrQ0v2TG3j91+Jpuso=' 'sha256-4QRAuSA9ag0wmyEfzK5owOuHi7FwFPeSZQ7Nq88o1II='; style-src 'unsafe-inline'; font-src data:; img-src data: blob:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'
+permissions-policy: camera=(), microphone=(), geolocation=()
+referrer-policy: no-referrer
+x-content-type-options: nosniff
+x-frame-options: DENY
+Nel: {"report_to":"cf-nel","success_fraction":0.0,"max_age":604800}
+Server: cloudflare
+alt-svc: h3=":443"; ma=86400
+

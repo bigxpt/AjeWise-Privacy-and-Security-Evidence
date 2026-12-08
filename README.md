@@ -1,0 +1,45 @@
+# AjeWise Privacy & Security Evidence
+
+**Public Trial v1.5.19 | Staging evidence | 8 December 2026**
+
+This repository is a developer-published evidence mirror for transparent, reproducible review. It is not an independent audit, certification, or claim of absolute security. The Full Edition and Standalone are out of scope. No production release approval is implied.
+
+## Start here
+
+- [Verification guide](VERIFY.md)
+- [Current findings summary](reports/current-findings-summary.json)
+- [Current IAST report](reports/current-iast.pdf) ([text](reports/current-iast.txt)) and [current SAST report](reports/current-sast.pdf) ([text](reports/current-sast.txt))
+- [Deployment evidence](deployment/review-summary.json), [runtime network summary](runtime/runtime-network-summary.json), [browser storage observations](runtime/storage-observations.json)
+- [Mozilla Observatory](hosting/mozilla-observatory.json), [SSL Labs](hosting/ssl-labs.json), [selected ASVS review](assessment/selected-asvs-summary.md)
+- [Executable source index](source-parts/index.json), [fictional statement](test-data/fictional-GTBank.csv), [private security reporting](SECURITY.md)
+
+## Verified build identity
+
+Staging: https://ajewise-rc6-test.bigxpt.workers.dev/
+
+Current Public Trial SHA-256: `5413f1b49e1f9a200309fc392ebc97a772c05747eb582e26ff3c0a6b5092f004` (5,403,343 bytes).
+
+Production address: https://ajewise.bigxpt.workers.dev/ (not yet verified against this build).
+
+## Results and limitations
+
+| Evidence | Result | Limit |
+| --- | --- | --- |
+| Developer-operated PTK IAST | 0 critical, 0 high, 0 medium, 2 low | Tested workflows only |
+| Developer-operated PTK SAST | 0 critical, 10 high, 30 medium, 1 low | Automated flags, not independently confirmed vulnerabilities |
+| Preliminary findings triage | 36 likely false positives, 2 inapplicable, 2 low contextual risk, 3 further validation | Follow-up local tests passed; complete data-flow review remains open |
+| Staging deployment capture | 15/15 resources matched at capture time | Historical evidence filenames/hashes refer to the earlier portal snapshot |
+| Staging HAR | One initial GET; no recorded request body or third-party destination | No end time or complete browser-wide coverage |
+| Chrome storage inspection | Six observed empty/absent facilities | Point-in-time, no secure-erasure claim |
+| Mozilla external scan | A+, 115/100, 12/12 reported; inline style subcheck failed | Hosting headers only; not a privacy audit |
+| Qualys external scan | B for all four endpoints | Exact grade rationale not available |
+
+The current scan reports supersede the earlier RC6 scan counts for this build. No independent professional review has been obtained. Do not rely on this evidence alone for high-risk confidential use; outstanding source, dependency and production checks remain.
+
+## Scope and rights
+
+Only already-distributed Public Trial executable source excerpts are mirrored here; the full HTML is obtainable from staging. The raw HAR (which contains that full HTML), financial-looking screenshots, private application editions, and internal technical records are not included. Existing [copyright](COPYRIGHT.txt) and [third-party notices](THIRD_PARTY_NOTICES.txt) apply. Source availability is not an open-source licence. No certification or bank endorsement is claimed.
+
+## Review with your own AI or expert
+
+Ask for an evidence-based assessment of whether imported statements are processed locally, what may persist or transmit, remaining risks, and what the reviewer could actually inspect. Never supply real bank records. AI assessments are not independent professional certification.

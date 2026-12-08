@@ -1,0 +1,159 @@
+],is=xmlNodes(cell,'is')[0],value=type==='inlineStr'?is?.textContent||'':v?.textContent||'';if(type==='s')value=shared[Number(value)]??'';arr[col-1]=value}out.push({row:Number(row.getAttribute('r')||out.length+1),cells:arr})}return out}
+function parseExcelDate(v){if(!v)return null;let s=String(v).trim();if(/^\d+(\.\d+)?$/.test(s)){let num=Number(s),ms=Math.round((num-25569)*86400000),d=new Date(ms);if(!Number.isNaN(d.getTime()))return d.toISOString().slice(0,19)}let m=s.match(/^(\d{1,2})\s+([A-Za-z]{3})\s+(\d{4})(?:\s+(\d{2}):(\d{2}):(\d{2}))?/);if(m){let mn=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'].indexOf(m[2].slice(0,1).toUpperCase()+m[2].slice(1).toLowerCase())+1;if(mn)return `${m[3]}-${String(mn).padStart(2,'0')}-${m[1].padStart(2,'0')}T${m[4]||'00'}:${m[5]||'00'}:${m[6]||'00'}`}let d=new Date(s);return Number.isNaN(d.getTime())?null:d.toISOString().slice(0,19)}
+function parseCents(v,missing=null){let s=String(v??'').replace(/[₦,\s]/g,'');if(!s||s==='--'||s==='-')return missing;if(!/^[+-]?\d+(?:\.\d+)?$/.test(s)||!Number.isFinite(Number(s)))throw Error('Invalid monetary value: '+String(v));return Math.round(Number(s)*100)}
+function deriveClass(a,desc){let s=String(desc).trim();if(!a){if(/^transfer from\s+/i.test(s))return ['Incoming transfer','external'];if(/^transfer to\s+/i.test(s))return ['Outgoing transfer','external'];if(s.startsWith('OWealth Withdrawal'))return ['OWealth → Wallet','internal'];if(s.startsWith('Auto-save')||s==='OWealth Deposit')return ['Wallet → OWealth','internal'];if(s.startsWith('OWealth Deposit(Transaction Refund)'))return ['Refund → OWealth','internal'];if(s.startsWith('Spend & Save Deposit'))return ['Spend & Save deposit','internal'];if(s.startsWith('SafeBox Deposit'))return ['SafeBox deposit','internal'];if(s.startsWith('Stamp Duty'))return ['Stamp duty','external'];if(/^(VAT on Transfer Fee|Electronic Money Transfer Levy|USSD Charge)/.test(s))return ['VAT / bank fee','external'];if(s.startsWith('Airtime')||s.startsWith('Mobile Data'))return ['Airtime & data','external'];if(s.startsWith('Reversal'))return ['Card refund / reversal','external'];if(s.startsWith('OPay Card Payment'))return ['Card payment','external'];return ['Other bill / merchant payment','external']}if(s.startsWith('OWealth Withdrawal'))return ['OWealth → Wallet','internal'];if(s.startsWith('Auto-save')||s==='OWealth Deposit')return ['Wallet → OWealth','internal'];if(s.startsWith('OWealth Deposit(Transaction Refund)'))return ['Refund → OWealth','internal'];if(s.startsWith('OWealth Interest'))return ['OWealth interest','external'];if(s.startsWith('Spend & Save Withdrawal'))return ['Spend & Save withdrawal','pocket'];if(s.startsWith('SafeBox Withdrawal'))return ['SafeBox withdrawal','pocket'];if(s.startsWith('OWealth Deposit(from'))return ['Pocket → OWealth','internal'];return ['Other savings posting','other']}
+function classifyParty(desc,cat){let s=String(desc).trim();if(cat==='Incoming transfer'||cat==='Outgoing transfer')return s.split('|')[0].replace(/^Transfer (to|from)\s+/i,'').trim().toUpperCase();if(cat==='Airtime & data')return s.split('|')[1]?.trim()||'Mobile service';if(cat==='OWealth interest')return 'OWealth interest credit';if(cat.includes('Stamp')||cat.includes('VAT'))return 'Bank / statutory charge';if(cat.includes('OWealth')||cat.includes('pocket')||cat.includes('SafeBox')||cat.includes('Spend & Save'))return 'Own-account / savings movement';return s.split('|')[0].trim()||cat}
+async function readOPayXlsx(file){if(!/\.xls(x|m)$/i.test(file.name))throw Error('Choose an .xlsx / .xlsm workbook.');if(file.size>25*1024*1024)throw Error('Workbook exceeds 25 MB.');let zip=await awOpenWorkbook(file),readXml=awXmlReader(zip);let shared=[];if(zip.file('xl/sharedStrings.xml')){let doc=await readXml('xl/sharedStrings.xml');shared=xmlNodes(doc,'si').map(si=>si.textContent||'')}let sheets=Object.keys(zip.files).filter(k=>/^xl\/worksheets\/[^/]+\.xml$/i.test(k)).sort(),all=[],accounts={},names=[];for(let path of sheets){let doc=await readXml(path),rows=xlsxRows(doc,shared),hi=rows.findIndex(r=>r.cells.includes('Trans. Date')&&r.cells.includes('Description')&&r.cells.some(c=>String(c||'').startsWith('Debit')));if(hi<0)continue;let first=rows[0]?.cells[0]||'',acct=String(first).includes('Savings')?1:0;if(accounts[acct])throw Error('Duplicate Wallet or Savings sheet detected; cannot identify two distinct ledgers.');let h=rows[hi].cells,valueIx=h.indexOf('Value Date'),ix={date:h.indexOf('Trans. Date'),desc:h.indexOf('Description'),debit:h.findIndex(c=>String(c).startsWith('Debit')),credit:h.findIndex(c=>String(c).startsWith('Credit')),balance:h.findIndex(c=>String(c).startsWith('Balance After')),channel:h.indexOf('Channel'),ref:h.indexOf('Transaction Reference')};if(Object.values(ix).some(i=>i<0))throw Error('Missing expected OPay statement columns in '+path);let meta=rows.slice(0,hi),opening=null,closing=null,headerDebit=null,headerCredit=null,accountName='',accountNumber='',statementStart=null,statementEnd=null;for(let r of meta){let cells=r.cells;for(let i=0;i<cells.length;i++){let text=String(cells[i]||'').trim();if(text==='Opening Balance')opening=parseCents(cells[i+1]);if(text==='Closing Balance')closing=parseCents(cells[i+1]);if(text==='Total Debit')headerDebit=parseCents(cells[i+1]);if(text==='Total Credit')headerCredit=parseCents(cells[i+1]);if(text==='Account Name')accountName=String(cells[i+1]||'');if(text==='Account Number')accountNumber=String(cells[i+1]||'');if(text==='Period'){let m=String(cells[i+1]||'').match(/(\d{1,2}\s+[A-Za-z]{3,9}\s+\d{4})\s*[-–—]\s*(\d{1,2}\s+[A-Za-z]{3,9}\s+\d{4})/);if(m){statementStart=parseExcelDate(m[1])?.slice(0,10)||null;statementEnd=parseExcelDate(m[2])?.slice(0,10)||null}}}}let kept=0;for(let row of rows.slice(hi+1)){let c=row.cells,dt=parseExcelDate(c[ix.date]);if(!dt){if(c.some(x=>String(x||'').trim()))throw Error(`Unrecognised date in ${path}, Excel row ${row.row}`);continue}let desc=String(c[ix.desc]||'').trim(),d=parseCents(c[ix.debit],0),cr=parseCents(c[ix.credit],0),b=parseCents(c[ix.balance]);if(d<0||cr<0)throw Error('Negative debit/credit in '+path+' row '+row.row);let balanceReported=b!==null;let [cat,impact]=deriveClass(acct,desc),p=classifyParty(desc,cat),risk='',flag='';all.push({a:acct,id:row.row,t:dt,v:valueIx>=0?parseExcelDate(c[valueIx])?.slice(0,10)||null:null,d,c:cr,b,balanceReported,desc,ref:String(c[ix.ref]||''),ch:String(c[ix.channel]||''),cat,p,impact,risk,flag});kept++}if(kept){accounts[acct]={opening,closing,headerDebit,headerCredit,name:accountName,accountNumber,statementStart,statementEnd};names.push(`${acct?'Savings':'Wallet'}: ${kept.toLocaleString()} rows`)}}if(!all.length)throw Error('No recognised OPay transaction rows.');if(accounts[0]&&accounts[1]&&accounts[0].accountNumber&&accounts[1].accountNumber&&accounts[0].accountNumber!==accounts[1].accountNumber)throw Error('Wallet and Savings account numbers differ. Import matching owner ledgers only.');if(accounts[0]&&accounts[1]&&accounts[0].name&&accounts[1].name&&accounts[0].name.trim().toLowerCase()!==accounts[1].name.trim().toLowerCase())throw Error('Wallet and Savings account names differ.');let balanceMeta={};for(let a of [0,1]){let ac=accounts[a];if(!ac)continue;balanceMeta[a]={openingKnown:ac.opening!==null,present:true,statementStart:ac.statementStart,statementEnd:ac.statementEnd,partialEvidence:[ac.opening,ac.closing,ac.headerDebit,ac.headerCredit].some(v=>v===null)};let rows=all.filter(r=>r.a===a).sort((x,y)=>x.id-y.id),prev=ac.opening;for(let r of rows){if(r.balanceReported){prev=r.b;continue}if(balanceMeta[a].partialEvidence){r.b=null;continue;}if(prev!==null)prev+=r.c-r.d+(a===1&&r.impact==='pocket'?r.d:0);r.b=prev;}}all.sort((x,y)=>x.t.localeCompare(y.t)||x.a-y.a||x.id-y.id);let from=all[0].t.slice(0,10),to=all.at(-1).t.slice(0,10);return {title:file.name,name:accounts[0]?.name||accounts[1]?.name||'Imported statement',account:accounts[0]?.accountNumber||accounts[1]?.accountNumber||'not provided',periodStart:from,periodEnd:to,statementStart:[accounts[0]?.statementStart,accounts[1]?.statementStart].filter(Boolean).sort()[0]||null,statementEnd:[accounts[0]?.statementEnd,accounts[1]?.statementEnd].filter(Boolean).sort().at(-1)||null,walletOpen:accounts[0]?accounts[0].opening:0,walletClose:accounts[0]?accounts[0].closing:0,savingsOpen:accounts[1]?accounts[1].opening:0,savingsClose:accounts[1]?accounts[1].closing:0,walletHeaderDebit:accounts[0]?accounts[0].headerDebit:0,walletHeaderCredit:accounts[0]?accounts[0].headerCredit:0,savingsHeaderDebit:accounts[1]?accounts[1].headerDebit:0,savingsHeaderCredit:accounts[1]?accounts[1].headerCredit:0,default:false,records:all,balanceMeta,summary:names.join(' • ')}}
+const bankLabel=()=>DATA.bank||'OPay';
+const otherBank=()=>!!DATA.bank&&DATA.bank!=='OPay';
+function displayLedgerName(l){let base=ledgerCustomName(l)||l.label.split(' · Period ')[0];return l.label.includes(' · Period ')?base+' · '+displayDate(l.start)+' – '+displayDate(l.end):base;}
+const ledgerLabel=a=>{let l=multiLedger(a);return l&&(ledgerCustomName(l)||DATA.multiLedgers)?displayLedgerName(l):(otherBank()?(a===0?DATA.bank+' account':'Not supplied'):(a===0?'Wallet':'OWealth'));};
+// Transaction ledger names are physical-account display aliases, not statement-period labels.
+function transactionLedgerName(a){return ledgerCustomName(multiLedger(a))||ledgerLabel(a);}
+function originalLedgerDetails(a){const l=multiLedger(a);if(!l)return ledgerDefaultName(a);const base=l.label.split(' · Period ')[0];return l.start&&l.end?base+' · '+displayDate(l.start)+' – '+displayDate(l.end):base;}
+function bankDate(v){let s=String(v??'').trim(),m=s.match(/^(\d{2})\/(\d{2})\/(\d{4})$/);if(m)s=`${m[3]}-${m[2]}-${m[1]}`;else if(/^\d{2}-[A-Za-z]{3}-\d{4}$/.test(s))s=s.replace(/-/g,' ');let iso=/^\d{4}-\d{2}-\d{2}(?:[ T]\d{2}:\d{2}:\d{2})?$/.test(s)?s.replace(' ','T')+(s.length===10?'T00:00:00':''):parseExcelDate(s);if(!iso||!/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}$/.test(iso)||!Number.isFinite(Date.parse(iso+'Z')))throw Error('Unrecognised transaction date');return iso;}
+function bankMoney(v,missing=null){let s=String(v??'').trim().replace(/,/g,'');if(/^[-+]?\.\d+$/.test(s))s=s.replace('.','0.');if(/^\(.*\)$/.test(s))s='-'+s.slice(1,-1);return parseCents(s,missing);}
+function bankClass(r){let s=r.desc,fee=/^(?:value added tax|vat\s*charges|commission on|charge\s*\+\s*vat|sms alert|bank charge|transfer fee)|\bsms (?:alert )?charge/i.test(s);if(/refund|revers(?:al|ed)/i.test(s))return ['Refund / reversal','Unverified refund'];if(/^(?:fgn )?stamp dut|electronic money transfer levy/i.test(s))return ['Stamp duty','Bank / statutory charge'];if(fee)return ['VAT / bank fee','Bank / statutory charge'];if(r.c&&/interest earned|interest credit|interest paid|interest received/i.test(s))return ['Interest credit','Interest'];if(/^(?:MC (?:Loc POS|POS Loc)|POS (?:purchase|payment))|card purchase/i.test(s))return ['Card payment',s.replace(/^.*?--/,'').trim()];if(/airtime|mobile data/i.test(s))return ['Airtime & data','Mobile service'];if(/transfer|\bTRF\b|\bNIP\b|^CIP[ /]|^ISW|^ABR\//i.test(s)){let p=s.match(/(?:TRANSFER|TRF)\s+(?:TO|FROM)\s+(.+)/i)?.[1]||s.match(/^CIP\/CR\/MOB\/([^/]+)/i)?.[1]||s.match(/^(?:CIP CR\/|NIP\/[^/]+\/)\s*([^/]+)/i)?.[1]||'';p=p.split(/\/|\||\*{2,}|\b(?:Zenith Bank|GTBank|OPay|Moniepoint)\b/i)[0].trim();if(!p||/^\d+$/.test(p))p='Unidentified counterparty';return [r.c?'Incoming transfer':'Outgoing transfer',p.toUpperCase()];}return [r.c?'Other receipt':'Other payment','Unidentified counterparty'];}
+function zenithCleanParty(v){
+ let n=String(v||'').replace(/&amp;/gi,'&').replace(/&apos;/gi,"'").replace(/^\s*(?:POS\s+TRANSFER\s*[-:]\s*|WT\|)/i,'').replace(/\s+/g,' ').replace(/^[\s:;\-]+|[\s:;\-]+$/g,'').trim();
+ return /\p{L}/u.test(n)&&!/^(?:OPAY|ROLEZ|NIP|CIP|ISW|MOB|TRF|TRANSFER|ATS POS|UNKNOWN|UNIDENTIFIED|[A-Z]*\d[A-Z0-9]*)$/i.test(n)?n.toUpperCase():'';
+}
+function zenithPOSParty(s){
+ let m=s.match(/^MC\s+(?:Loc POS|POS Loc)\s+(?:Prch|Pyt)-[^\s]+?--\s*(.+)$/i)||s.match(/^MC\s+Agency\s+CashOut-[A-Z0-9]+-\s*(.+)$/i);
+ if(!m)return '';
+ let n=m[1].trim();
+ // Terminal-only records provide no merchant name.
+ if(/^(?:T\d+\s+\S+\s+ATS POS\b|[A-Z0-9]*\d[A-Z0-9]*\s+ISLAND\b)/i.test(n))return '';
+ // Terminal merchant records carry a separate trace and terminal code.
+ let terminal=n.match(/^T\s+(.+?)\s+[A-Z0-9]{6}\s+[A-Z0-9]{8}\s+(?:LANG-?|[A-Z]{2,6}NG-?)$/i);
+ if(terminal)n=terminal[1];
+ else {
+  // Remove known location fields and region codes without expanding truncated names.
+  n=n.replace(/\s+(?:LANG|DENG|SONG|NANG|BYNG|ALBYNG|UDENG|DENNG|NG)-?$/i,'');
+  n=n.replace(/(?:\s+|(?<=[a-zA-Z]))LAGOS(?:LANG-?)?$/i,'');
+  n=n.replace(/\s+(?:LA|OTHER|UTAGBA OGBE|ANGUWAN JAB|OKAKI JUNC(?: AL)?|3ALONG JEDDO)$/i,'');
+  if(!/LAGOS/i.test(m[1]))n=n.replace(/\s+OZORO$/i,'');
+  n=n.replace(/(?:Abraka|Ogwashi Uku|KWALE)$/i,'');
+  n=n.replace(/\s+LAGOS$/i,'');
+ }
+ n=n.replace(/^OPAY\s+(?=\p{L})/iu,'');
+ return zenithCleanParty(n);
+}
+function zenithBankClass(r){
+ let raw=String(r.desc||'').trim(),s=raw.replace(/\s+/g,' '),unknown='Unidentified counterparty',cat=r.c?'Incoming transfer':'Outgoing transfer',base=bankClass(r),m;
+ // Fees must not be attributed to the beneficiary merely because the charge repeats the transfer narration.
+ if(/^(?:NIP\s+)?CHARGE\s*\+\s*VAT\b|^ACCOUNT MAINTENANCE FEE\b|^VAT ON ACCOUNT (?:MAINTENANCE|MAINTENNACE) FEE\b/i.test(s))return ['VAT / bank fee','Bank / statutory charge'];
+ if(['Stamp duty','VAT / bank fee','Refund / reversal'].includes(base[0]))return base;
+ if(/^ABR\/CLW\d+\/?$/i.test(s))return [cat,unknown];
+ if(/^MC\s+(?:(?:Loc POS|POS Loc)\s+(?:Prch|Pyt)|Agency\s+CashOut)-/i.test(s))return [base[0]==='Card payment'?'Card payment':base[0],zenithPOSParty(raw)||unknown];
+ // NIP/CIP mobile payments: the name follows MOB, not the bank code or purpose.
+ m=s.match(/^(?:CIP\s*\/\s*CR|NIP\s+CR|NIP\s*\/\s*CR)\s*\/\s*MOB\s*\/\s*([^/]+)/i);
+ if(m)return [cat,zenithCleanParty(m[1])||unknown];
+ // ISW's FRM field often contains the complete sender even when the leading name is truncated.
+ if(/^ISW\b/i.test(s)){
+  m=s.match(/\bFRM\s+(.+?)(?=\s+CR\s*(?:\||\s+)[A-Z]{2,5}(?:\||\s)|$)/i);
+  if(r.c&&m)return [cat,zenithCleanParty(m[1])||unknown];
+  m=s.match(/\b(?:TRANSFER|TRF)\s+(?:FROM|TO)\s+([^/|]+)/i);
+  if(m)return [cat,zenithCleanParty(m[1])||unknown];
+ }
+ // CIP credits and NIP incoming transfers begin with the complete sender.
+ m=s.match(/^CIP\s+CR\s*\/\s*([^/]+)/i)||s.match(/^NIP\s*\/\s*[^/]+\/\s*([^/]+)/i);
+ if(m)return [cat,zenithCleanParty(m[1])||unknown];
+ // Direct transfers: choose the sender or recipient according to actual posting direction.
+ m=s.match(new RegExp('\\b(?:TRF|TRANSFER)\\s+'+(r.c?'FROM':'TO')+'\\s+([^/|]+)','i'));
+ if(m)return [cat,zenithCleanParty(m[1])||unknown];
+ return [base[0],base[1].toLowerCase()===unknown.toLowerCase()?unknown:base[1]];
+}
+function gtPartyName(value){let v=String(value||'').replace(/\s+/g,' ').replace(/^[\s:;\-]+|[\s.;:\-]+$/g,'').trim();return /\p{L}/u.test(v)&&! /^(?:GTW|API|BR|NIP|OPAY|ZBN|GTBANK|GAPSLITE|GTWORLD|TRANSFER|UNKNOWN)$/i.test(v)?v.toUpperCase():'';}
+// A directional GTBank customer-to-customer transfer through its own channel.
+// Generic incoming NIP wording is NOT sufficient to infer a same-bank counterparty.
+// Normalise only the interpretation; never alter the original remark.
+function gtRemarkText(v){return String(v||'').replace(/[\u00ad\u2010-\u2015]/g,'-').replace(/\s+/g,' ').trim();}
+function gtSameBankParties(r){
+ let raw=gtRemarkText(r.desc);
+ if(!(r.d>0&&!r.c||r.c>0&&!r.d)||/\b(?:NIP|INSTANT PAYMENT OUTWARD|INTERBANK)\b/i.test(raw))return null;
+ let body=raw.match(/^TRANSFER BETWEEN CUSTOMERS VIA\s+(?:GAPSLITE|GTWORLD)\b\s*(.*)$/i)?.[1];
+ if(body==null){body=raw.match(/^TRANSFER BETWEEN CUSTOMERS\s+(?=(?:TFR|TRF)\s+(?:FRM|FROM)\b)(.*)$/i)?.[1];if(body==null)return null;}
+ // Repeated bank narration may be appended directly to the recipient name.
+ let parts=body.split(/(?:TFR|TRF)\s+(?:FRM|FROM)\s+/i);
+ let m=body.match(/\bFROM\s+(.+?)\s+TO\s+(.+)$/i),from,to;
+ if(parts.length>1){let pairs=parts.slice(1).map(v=>v.match(/^(.+?)\s+TO\s+(.+)$/i));if(pairs.some(x=>!x))return null;from=gtPartyName(pairs[0][1]);to=gtPartyName(pairs[0][2]);for(let x of pairs.slice(1)){let f=gtPartyName(x[1]),t=gtPartyName(x[2]);if(!f||!t||transferNameKey(f)!==transferNameKey(from)||!(to===t||to.startsWith(t+' ')||t.startsWith(to+' ')))return null;if(t.length>to.length)to=t;}}
+ else if(m){from=gtPartyName(m[1]);to=gtPartyName(m[2]);}else return null;
+ if(!from||!to||/\b(?:FROM|TO|FRM)\b/i.test(from)||/\b(?:FROM|TO|FRM)\b/i.test(to)||/\b(?:OPAY|FCMB|ZBN|MONIEPOINT|MONIEMFB|ACCESS BANK|ZENITH BANK)\s*-/i.test(to))return null;
+ return {bank:'GTBank',name:r.c?from:to,account:'',from,to,sameBank:true};
+}
+// Incoming NIP: session, payment purpose, bank marker and the actual sender.
+function gtIncomingEndpoint(r){
+ if(!r.c||r.d)return null;
+ let m=gtRemarkText(r.desc).match(/^TRANSFER BETWEEN CUSTOMERS\s+(\d{30})\s*-\s*(.+)$/i);if(!m)return null;
+ let session=m[1],tail=m[2];
+ let markers=[...tail.matchAll(/(?:^|[-\s])(?:[-\s]*)\b(ZBN|ECO|GLOB|KMB|FBN|OPAY|FIDELITY|ACCESS|FCMB|MONIEMFB|ONIEMFB|MONIEPOINT|GTB|GTBANK|UBA|PALMPAY|WEMA|9PSB|\d{3}|\d{6})\s*-\s*/gi)];
+ // Some exports concatenate the bank marker to a purpose/reference token.
+ if(!markers.length)markers=[...tail.matchAll(/(MONIEMFB|ONIEMFB)\s*-\s*/gi)];
+ if(!markers.length)return null;
+ let marker=markers.at(-1),bank=marker[1].toUpperCase(),rawName=tail.slice(marker.index+marker[0].length);
+ // Strip appended long numeric/account or processor payload, not digits within a legitimate short name.
+ let name=gtPartyName(rawName.replace(/\d{8,}[\s\S]*$/,'').replace(/[\s:;,-]+$/,''));
+ if(!name||/^(?:NIP|TRF|TRANSFER|PAYMENT|UNKNOWN|UNIDENTIFIED)$/i.test(name))return null;
+ let prefix=tail.slice(0,marker.index).trim().replace(/[\s:-]+$/,'');
+ let explicit=prefix.match(/\b(?:TRANSFER|TRF|TFR)\s+(?:FROM|FRM)\s+(.+)$/i)?.[1]||prefix;
+ explicit=gtPartyName(explicit.replace(/[:\s]*\d{8,}\s*$/,''));
+ // Prefer the better-spaced duplicate only if all characters match, not a name in the payment purpose.
+ let compact=v=>String(v||'').toUpperCase().replace(/[^A-Z0-9]/g,'');
+ if(explicit&&compact(explicit)===compact(name)&&(/\b(?:TRANSFER|TRF|TFR)\s+(?:FROM|FRM)\b/i.test(prefix)||explicit.split(' ').length<=name.split(' ').length||name.split(' ').some(x=>x.length===1)))name=explicit;
+ // The six-digit session institution code corroborates legacy numeric bank markers.
+ let code=session.slice(0,6),codes={'100004':'OPay','100033':'PalmPay','000004':'UBA','090405':'Moniepoint','000015':'Zenith Bank','000013':'GTBank','120001':'Flutterwave'};
+ if(bank===code||(bank==='305'&&code==='100004')||(bank==='033'&&code==='000004'))bank=codes[code]||bank;
+ if(/^(?:ONIEMFB|MONIEMFB)$/.test(bank))bank='Moniepoint';
+ return {bank,name,account:'',sameBank:false};
+}
+// Infer a missing table-export holder only from consistent directional same-bank postings.
+// This is matching evidence, never proof of legal ownership or a change to source metadata.
+function gtInferredHolder(rows){
+ let names=new Map(),count=0;
+ for(let r of rows){let ep=gtSameBankParties(r);if(!ep)continue;let own=r.d?ep.from:ep.to,key=transferNameKey(own);if(!key||transferName(own).length<2)continue;count++;names.set(key,own);}
+ return count>=2&&names.size===1?[...names.values()][0]:'';
+}
+function gtLocalRefs(r){let raw=String(r.desc||'');return [...new Set([...raw.matchAll(/\bREF\s*:\s*(\d{16,40})(?!\d)/gi)].map(m=>m[1]))];}
+function gtLocalPurpose(r){return transferNorm(String(r.desc||'').replace(/^TRANSFER BETWEEN CUSTOMERS VIA\s+(?:GAPSLITE|GTWORLD)\b/i,'').split(/\bFROM\s+/i)[0].replace(/\bREF\s*:\s*\d{16,40}/gi,''));}
+function gtBankClass(r){
+ let s=String(r.desc||'').replace(/\s+/g,' ').trim(), base=bankClass(r), unknown='Unidentified counterparty';
+ if(/^(?:REVERSED\s*:|RVSL\b)/i.test(s)){if(/(?:commission on|vat\s*charges?|stamp dut|sms (?:alert |vat )?charge|charge\s*\+\s*vat)/i.test(s))return ['Refund / reversal','Bank / statutory charge'];return ['Refund / reversal','Unverified refund'];}
+ if(/^WITHHOLDING TAX\b/i.test(s))return ['VAT / bank fee','Bank / statutory charge'];
+ if(/^INTEREST CAPITALI[ZS]ED\b/i.test(s))return ['Interest credit','GTBank interest credit'];
+ if(r.c&&/^NEFT TRANSFER\b.*\/([A-Z][A-Z0-9]{1,15}) DIV\b/i.test(s)){let issuer=s.match(/\/([A-Z][A-Z0-9]{1,15}) DIV\b/i)[1];return ['Dividend credit',issuer.toUpperCase()];}
+ if(['Stamp duty','VAT / bank fee','Refund / reversal'].includes(base[0]))return base;
+ let cat=r.c?'Incoming transfer':'Outgoing transfer',name='';
+ let local=gtSameBankParties(r);if(local)return [cat,local.name];
+ let incoming=gtIncomingEndpoint(r);if(incoming)return [cat,incoming.name];
+ // GTWORLD/GAPSLITE structured transfers: FROM sender TO recipient, purpose precedes FROM.
+ if(/^TRANSFER BETWEEN CUSTOMERS VIA\b/i.test(s)){let ep=gtSameBankParties(r);let m=s.match(/\bFROM\s+(.+?)\s+TO\s+(.+)$/i);if(ep)name=ep.name;else if(m)name=gtPartyName(r.c?m[1]:m[2]);return [cat,name||unknown];}
+ // Instant Payment Outward: purpose may replace the words NIP TRANSFER; bank follows TO.
+ if(r.d&&/^Instant Payment Outward\b/i.test(s)){let m=s.match(/\bTO\s+([A-Z0-9][A-Z0-9 .&()]{0,50}?)\s+-\s+(.+)$/i);if(m)name=gtPartyName(m[2]);return [cat,name||unknown];}
+ // Incoming interbank payments: a 30-digit session ID and bank code delimit the sender.
+ if(r.c&&/^TRANSFER BETWEEN CUSTOMERS\b/i.test(s)){
+  let tail=s.replace(/^TRANSFER BETWEEN CUSTOMERS\s+\d{30}\s*-?\s*/i,'');
+  let m=tail.match(/(?:^|[-\s])(?:ZBN|ECO|GLOB|KMB|FBN|OPAY|FIDELITY|999999)\s*-\s*(.+)$/i);
+  let explicit=tail.match(/\b(?:TRANSFER|TRF)\s+FROM\s+(.+?)(?=\s*[-]\s*(?:ZBN|ECO|GLOB|KMB|FBN|OPAY|FIDELITY|999999)\s*-|\s+\*{2,}|$)/i);
+  // Prefer the full unbroken explicit sender for duplicated names; a masked name is less informative.
+  if(explicit&&m&&!/\*{2,}/.test(tail)&&auditName(explicit[1]).replace(/ /g,'')===auditName(m[1]).replace(/ /g,''))name=gtPartyName(explicit[1]);
+  else if(m)name=gtPartyName(m[1]);
+  else if(explicit)name=gtPartyName(explicit[1]);
+  return [cat,name||unknown];
+ }
+ return base[1].toLowerCase()===unknown.toLowerCase()?[base[0],unknown]:base;
+}
+function applyGTParties(rows){
+ let originals=new Map();for(let r of rows){[r.cat,r.p]=gtBankClass(r);if(r.d&&r.cat==='Outgoing transfer'&&r.ref){let list=originals.get(r.ref)||[];list.push(r);originals.set(r.ref,list);}}
+ // Reversed principal carries the original beneficiary; keep charge reversals separate.
+ for(let r of rows){if(r.c&&r.cat==='Refund / reversal'&&r.p==='Unverified refund'&&r.ref){let hits=(originals.get(r.ref)||[]).filter(x=>x.d===r.c&&x.p!=='Unidentified counterparty');if(hits.length===1)r.p=hits[0].p;}}
+}
+function monieCleanParty(value){
+ let n=String(value||'').replace(/&amp;/gi,'&').replace(/&apos;/gi,"'").replace(/\s+/g,' ').replace(/^\s*(?:MMF\s+)?(?:POS\s+TRANSFER\s*[-:]?\s*)/i,'').replace(/^[\s:;,.\-]+|[\s:;,.\-]+$/g,'').trim();
+ if(!/\p{L}/u.test(n)||/^(?:ANONYMOUS|CUSTOMER|DIGITAL|INSTANT|DEBIT|VERVE|CONTACTLESS MASTERCARD|MASTERCARD|OPAY|MONIEPOINT(?: MFB)?|TRANSFER|TRF|USSD|POS|N\/?A|UNKNOWN|UNIDENTIFIED COUNTERPARTY|NONE|NULL)(?:\s*[/ ]\s*(?:CUSTOMER|ZENITH|DIGITAL|OPAY|INSTANT|DEBIT|VERVE))*$/i.test(n)||/^[A-Z0-9]*\d[A-Z0-9]*$/i.test(n))return '';
+ return n.toUpperCase();
+}
+const monieBankSuffix='(?:Zenith Eazy Wallet|Moniepoint Microfinance Bank|Moniepoint MFB|Moniepoint|First Bank of Nigeria|United Bank For Africa|First City Monument Bank|Guaranty Trust Bank|Stanbic IBTC Bank|Ecobank Nigeria|Access Bank|Zenith Bank|Keystone Bank|Fidelity Bank|Providus Bank|Sterling Bank|Kuda Bank|FirstMonie|PalmPay|OPay|SMARTCASH|Fairmoney|GTBank|UBA|Wema Bank|Union Bank|Polaris Bank|FCMB|VFD Microfinance Bank)';
+function monieTransferParty(v){
+ let n=String(v||'').trim().split(/\/(?:TRF|AP_TRSF|CDS|PUR|WTH|DTP|ATP)\|/i)[0];
+ n=n.replac

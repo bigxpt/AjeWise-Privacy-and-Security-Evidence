@@ -1,0 +1,28 @@
+{
+  "scope": "Public Trial staging hostname only",
+  "hostname": "ajewise-rc6-test.bigxpt.workers.dev",
+  "assessed_at_utc": "2026-12-08T17:50:06Z",
+  "source": "User-supplied one-page PDF of Qualys SSL Labs external automated result; not independently rerun.",
+  "reference_url": "https://www.ssllabs.com/ssltest/analyze.html?d=ajewise-rc6-test.bigxpt.workers.dev",
+  "endpoint_results": [
+    {
+      "address": "172.67.176.227",
+      "grade": "B"
+    },
+    {
+      "address": "2606:4700:3030:0:0:0:6815:5869",
+      "grade": "B"
+    },
+    {
+      "address": "2606:4700:3033:0:0:0:ac43:b0e3",
+      "grade": "B"
+    },
+    {
+      "address": "104.21.88.105",
+      "grade": "B"
+    }
+  ],
+  "grade_reason": "Unknown: detailed endpoint report unavailable to reviewer. Do not infer specific TLS weaknesses from grade alone.",
+  "original_pdf_sha256": "bb533520921b9256a300f9f161d2d2ed5dbf34ca4a97903e1ed6ce03c5ee8ca2",
+  "limitations": "Staging hosting/TLS summary only. Not a privacy or application code audit. Original PDF contains personal author metadata; not mirrored."
+}
