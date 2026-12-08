@@ -92,10 +92,14 @@ SIL OPEN FONT LICENSE Version 1.1
  OTHERWISE, ARISING FROM, OUT OF THE USE OR INABILITY TO USE THE FONT
  SOFTWARE OR FROM OTHER DEALINGS IN THE FONT SOFTWARE.
 
-AjeWise RC3 — additional third-party component identification
-JSZip v3.10.1, copyright 2009–2016 Stuart Knightley, David Duponchel, Franz Buchinger and António Afonso. Dual MIT or GPLv3 licence; original embedded header retained. Upstream licence: https://raw.githubusercontent.com/Stuk/jszip/v3.10.1/LICENSE.markdown
-JSZip includes pako (MIT); original embedded header references https://github.com/nodeca/pako/blob/main/LICENSE. Upstream JSZip package declares lie, pako, readable-stream and setimmediate; lie depends on immediate. The exact versions and full licence notices of every bundled transitive module remain to be verified before production distribution. This identification is not a complete licence audit.
+AjeWise v1.5.19 — browser bundle attribution
+JSZip v3.10.1 is dual-licensed MIT or GPLv3; this distribution selects the MIT option for JSZip. The original embedded header is retained. Original application rights remain separate from all third-party licence rights.
+Upstream: https://raw.githubusercontent.com/Stuk/jszip/v3.10.1/LICENSE.markdown
+The embedded minified JSZip distribution matches a local v3.10.1 distribution byte-for-byte after trimming outer whitespace. The tagged upstream lockfile identifies Pako 1.0.5, Lie 3.3.0, Immediate 3.0.6 and SetImmediate 1.0.5; exact individual bundle build provenance is not independently reconstructed. The matching unminified companion contains modules for all four. The Node readable-stream implementation is not included in that browser companion; its dependency is mapped to JSZip's own browser adapter (module 16, external stream reference). This assessment does not cover separate Node installations or future builds.
+Lockfile: https://raw.githubusercontent.com/Stuk/jszip/v3.10.1/package-lock.json
+Adapter: https://raw.githubusercontent.com/Stuk/jszip/v3.10.1/lib/readable-stream-browser.js
 
+Inter embedded font metadata: family Inter, version 4.001;git-9221beed3; copyright 2016 The Inter Project Authors; SIL OFL 1.1. The existing OFL notice above is retained. No font files are included in the evidence repository's executable excerpts.
 
 JSZip 3.10.1 MIT licence text (local matching distribution):
 JSZip is dual licensed. At your choice you may use it under the MIT license *or* the GPLv3
@@ -123,3 +127,112 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
 THE SOFTWARE.
+
+
+Pako — 1.0.5 (MIT; version from tagged lockfile)
+Upstream: https://raw.githubusercontent.com/nodeca/pako/1.0.5/LICENSE
+
+(The MIT License)
+
+Copyright (C) 2014-2017 by Vitaly Puzrin and Andrei Tuputcyn
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in
+all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
+THE SOFTWARE.
+
+
+Lie — 3.3.0 (MIT; version from tagged lockfile)
+Upstream: https://raw.githubusercontent.com/calvinmetcalf/lie/v3.3.0/license.md
+
+#Copyright (c) 2014-2018 Calvin Metcalf, Jordan Harband
+
+Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the "Software"), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.
+
+**THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.**
+
+
+Immediate — 3.0.6 (MIT; version from tagged lockfile)
+Upstream: https://raw.githubusercontent.com/calvinmetcalf/immediate/v3.0.6/LICENSE.txt
+
+Copyright (c) 2012 Barnesandnoble.com, llc, Donavon West, Domenic Denicola, Brian Cavalier
+
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of this software and associated documentation files (the
+"Software"), to deal in the Software without restriction, including
+without limitation the rights to use, copy, modify, merge, publish,
+distribute, sublicense, and/or sell copies of the Software, and to
+permit persons to whom the Software is furnished to do so, subject to
+the following conditions:
+
+The above copyright notice and this permission notice shall be
+included in all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND
+NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE
+LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION
+OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION
+WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+
+
+SetImmediate — 1.0.5 (MIT; version from tagged lockfile)
+Upstream: https://raw.githubusercontent.com/YuzuJS/setImmediate/1.0.5/LICENSE.txt
+
+Copyright (c) 2012 Barnesandnoble.com, llc, Donavon West, and Domenic Denicola
+
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of this software and associated documentation files (the
+"Software"), to deal in the Software without restriction, including
+without limitation the rights to use, copy, modify, merge, publish,
+distribute, sublicense, and/or sell copies of the Software, and to
+permit persons to whom the Software is furnished to do so, subject to
+the following conditions:
+
+The above copyright notice and this permission notice shall be
+included in all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND
+NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE
+LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION
+OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION
+WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+
+Pako/Zlib source notice, retained from the matching local distribution companion:
+
+// (C) 1995-2013 Jean-loup Gailly and Mark Adler
+// (C) 2014-2017 Vitaly Puzrin and Andrey Tupitsin
+//
+// This software is provided 'as-is', without any express or implied
+// warranty. In no event will the authors be held liable for any damages
+// arising from the use of this software.
+//
+// Permission is granted to anyone to use this software for any purpose,
+// including commercial applications, and to alter it and redistribute it
+// freely, subject to the following restrictions:
+//
+// 1. The origin of this software must not be misrepresented; you must not
+//   claim that you wrote the original software. If you use this software
+//   in a product, an acknowledgment in the product documentation would be
+//   appreciated but is not required.
+// 2. Altered source versions must be plainly marked as such, and must not be
+//   misrepresented as being the original software.
+// 3. This notice may not be removed or altered from any source distribution.

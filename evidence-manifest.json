@@ -20,8 +20,8 @@
     },
     {
       "path": "THIRD_PARTY_NOTICES.txt",
-      "bytes": 6461,
-      "sha256": "bad7379b2403e4737f6df98d77ad93a306b11a881c7400b565ffdc5bc1b34e9a"
+      "bytes": 13128,
+      "sha256": "70b9a0cac3223a68d382f848ca7840dd35849f3a93eef8a22cc50f25aabd744d"
     },
     {
       "path": "VERIFY.md",
@@ -85,8 +85,8 @@
     },
     {
       "path": "runtime/README.txt",
-      "bytes": 1122,
-      "sha256": "12bdb09966e6241bebc5e2d9c1c599ee457f41ae07ba1cedd63734b071570ac9"
+      "bytes": 1065,
+      "sha256": "e1772c08c64ec048153657662e8dd6104d612ba23a39242fdadd6778a8991614"
     },
     {
       "path": "runtime/runtime-network-summary.json",
