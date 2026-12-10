@@ -1,0 +1,3 @@
+Independently assess AjeWise Public Trial SEC2 only. Production: https://ajewise.bigxpt.workers.dev/
+Proposed evidence location (publication not yet verified): https://github.com/bigxpt/AjeWise-Privacy-and-Security-Evidence/tree/main/releases/sec2
+If unavailable request the evidence ZIP or extracted files. Identify actual files accessed, calculated versus quoted hashes, source and runtime coverage. Assess local processing, network controls, telemetry, scanner dispositions, dependencies, CSV/export protections, financial regression and resource limits. Distinguish user-confirmed tests from independent observations. No certification or unrestricted readiness inference. No unauthorised active testing or real financial records.

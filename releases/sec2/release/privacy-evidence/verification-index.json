@@ -1,0 +1,429 @@
+{
+  "schema_version": 1,
+  "evidence_revision": "CP15-016D",
+  "edition": "Public Trial",
+  "production": {
+    "url": "https://ajewise.bigxpt.workers.dev/",
+    "status": "CP15-014 predecessor HTTP verified by user report; SEC2 pending",
+    "observed_html_sha256": null
+  },
+  "current_application": {
+    "version": "1.5.20-dev.22-public-ui1-sec2",
+    "html_sha256": "db85ee066405b0860ad52e71876857c166b805a99faa6a1904eeb61554ee6a41",
+    "html_bytes": 5439905,
+    "status": "SEC2 local candidate; hosted verification and scans pending"
+  },
+  "cp14_assessed_application": {
+    "version": "v1.5.20-dev.21-print-fix-csv1",
+    "package_sha256": "c2d89268a5e024644b8825518baf41a7083a722d2693b1960cce474a7de2640b",
+    "html_sha256": "26b270bfaadb71b67249452666c3716dc08cb929191e719aa0fb7b95a8d261ff",
+    "html_bytes": 5437613,
+    "prior_manifest_checks": 122,
+    "prior_manifest_passed": 122,
+    "scope": "Existing staging candidate only; not future updated build.",
+    "environment": "https://ajewise-cp14-test.bigxpt.workers.dev/",
+    "identity_provenance": "developer-supplied; assessed package not supplied for independent recalculation"
+  },
+  "resources": [
+    {
+      "path": "privacy-evidence/candidate-integrity.json",
+      "url": "https://ajewise.bigxpt.workers.dev/privacy-evidence/candidate-integrity.json",
+      "description": "Current and assessed application identity",
+      "media_type": "application/json",
+      "availability": "included_in_package",
+      "live_access": "not_tested",
+      "scope": "CP15 discovery or supporting material",
+      "integrity_manifest": "https://ajewise.bigxpt.workers.dev/release-manifest.json"
+    },
+    {
+      "path": "privacy-evidence/release-lineage.json",
+      "url": "https://ajewise.bigxpt.workers.dev/privacy-evidence/release-lineage.json",
+      "description": "Historical release lineage",
+      "media_type": "application/json",
+      "availability": "included_in_package",
+      "live_access": "not_tested",
+      "scope": "CP15 discovery or supporting material",
+      "integrity_manifest": "https://ajewise.bigxpt.workers.dev/release-manifest.json"
+    },
+    {
+      "path": "privacy-evidence/security-assessment.json",
+      "url": "https://ajewise.bigxpt.workers.dev/privacy-evidence/security-assessment.json",
+      "description": "CP14 scanner summary and dispositions",
+      "media_type": "application/json",
+      "availability": "included_in_package",
+      "live_access": "not_tested",
+      "scope": "CP14 historical developer summary",
+      "integrity_manifest": "https://ajewise.bigxpt.workers.dev/release-manifest.json"
+    },
+    {
+      "path": "privacy-evidence/privacy-verification.json",
+      "url": "https://ajewise.bigxpt.workers.dev/privacy-evidence/privacy-verification.json",
+      "description": "CP14 privacy summary",
+      "media_type": "application/json",
+      "availability": "included_in_package",
+      "live_access": "not_tested",
+      "scope": "CP14 historical developer summary",
+      "integrity_manifest": "https://ajewise.bigxpt.workers.dev/release-manifest.json"
+    },
+    {
+      "path": "privacy-evidence/technical-verification.json",
+      "url": "https://ajewise.bigxpt.workers.dev/privacy-evidence/technical-verification.json",
+      "description": "CP14 functional and resource summary",
+      "media_type": "application/json",
+      "availability": "included_in_package",
+      "live_access": "not_tested",
+      "scope": "CP14 historical developer summary",
+      "integrity_manifest": "https://ajewise.bigxpt.workers.dev/release-manifest.json"
+    },
+    {
+      "path": "privacy-evidence/dependency-transparency.json",
+      "url": "https://ajewise.bigxpt.workers.dev/privacy-evidence/dependency-transparency.json",
+      "description": "CP14 dependency summary",
+      "media_type": "application/json",
+      "availability": "included_in_package",
+      "live_access": "not_tested",
+      "scope": "CP14 historical developer summary",
+      "integrity_manifest": "https://ajewise.bigxpt.workers.dev/release-manifest.json"
+    },
+    {
+      "path": "privacy-evidence/fictional-statement.csv",
+      "url": "https://ajewise.bigxpt.workers.dev/privacy-evidence/fictional-statement.csv",
+      "description": "Fictional test fixture",
+      "media_type": "text/csv",
+      "availability": "included_in_package",
+      "live_access": "not_tested",
+      "scope": "CP15 discovery or supporting material",
+      "integrity_manifest": "https://ajewise.bigxpt.workers.dev/release-manifest.json"
+    },
+    {
+      "path": "privacy-evidence/known-limitations.txt",
+      "url": "https://ajewise.bigxpt.workers.dev/privacy-evidence/known-limitations.txt",
+      "description": "Trial limitations",
+      "media_type": "text/plain",
+      "availability": "included_in_package",
+      "live_access": "not_tested",
+      "scope": "CP15 discovery or supporting material",
+      "integrity_manifest": "https://ajewise.bigxpt.workers.dev/release-manifest.json"
+    },
+    {
+      "path": "privacy-evidence/ai-verification-question.txt",
+      "url": "https://ajewise.bigxpt.workers.dev/privacy-evidence/ai-verification-question.txt",
+      "description": "Current neutral AI verification question",
+      "media_type": "text/plain",
+      "availability": "included_in_package",
+      "live_access": "not_tested",
+      "scope": "CP15 discovery or supporting material",
+      "integrity_manifest": "https://ajewise.bigxpt.workers.dev/release-manifest.json"
+    },
+    {
+      "path": "privacy-evidence/technical-review.txt",
+      "url": "https://ajewise.bigxpt.workers.dev/privacy-evidence/technical-review.txt",
+      "description": "Consolidated technical review",
+      "media_type": "text/plain",
+      "availability": "included_in_package",
+      "live_access": "not_tested",
+      "scope": "CP15 discovery or supporting material",
+      "integrity_manifest": "https://ajewise.bigxpt.workers.dev/release-manifest.json"
+    },
+    {
+      "path": "privacy-evidence/index.html",
+      "url": "https://ajewise.bigxpt.workers.dev/privacy-evidence/",
+      "description": "Human-readable gateway",
+      "media_type": "text/html",
+      "availability": "included_in_package",
+      "live_access": "not_tested",
+      "scope": "CP15 discovery or supporting material",
+      "integrity_manifest": "https://ajewise.bigxpt.workers.dev/release-manifest.json"
+    },
+    {
+      "path": "privacy-evidence/manifest.json",
+      "url": "https://ajewise.bigxpt.workers.dev/privacy-evidence/manifest.json",
+      "description": "Evidence integrity manifest",
+      "media_type": "application/json",
+      "availability": "included_in_package",
+      "live_access": "not_tested",
+      "scope": "CP15 discovery or supporting material",
+      "integrity_manifest": "https://ajewise.bigxpt.workers.dev/release-manifest.json"
+    },
+    {
+      "path": "privacy-evidence/verification-index.json",
+      "url": "https://ajewise.bigxpt.workers.dev/privacy-evidence/verification-index.json",
+      "description": "This discovery index",
+      "media_type": "application/json",
+      "availability": "included_in_package",
+      "live_access": "not_tested",
+      "scope": "CP15 discovery or supporting material",
+      "integrity_manifest": "https://ajewise.bigxpt.workers.dev/release-manifest.json"
+    },
+    {
+      "path": "index.html",
+      "url": "https://ajewise.bigxpt.workers.dev/",
+      "description": "index.html",
+      "media_type": "text/html",
+      "availability": "included_in_package",
+      "live_access": "not_tested",
+      "scope": "current candidate",
+      "integrity_manifest": "https://ajewise.bigxpt.workers.dev/release-manifest.json"
+    },
+    {
+      "path": "release-manifest.json",
+      "url": "https://ajewise.bigxpt.workers.dev/release-manifest.json",
+      "description": "release-manifest.json",
+      "media_type": "application/json",
+      "availability": "included_in_package",
+      "live_access": "not_tested",
+      "scope": "current candidate",
+      "integrity_manifest": null
+    },
+    {
+      "path": "verify.txt",
+      "url": "https://ajewise.bigxpt.workers.dev/verify.txt",
+      "description": "verify.txt",
+      "media_type": "text/plain",
+      "availability": "included_in_package",
+      "live_access": "not_tested",
+      "scope": "current candidate",
+      "integrity_manifest": "https://ajewise.bigxpt.workers.dev/release-manifest.json"
+    },
+    {
+      "path": "RELEASE_README.txt",
+      "url": "https://ajewise.bigxpt.workers.dev/RELEASE_README.txt",
+      "description": "RELEASE_README.txt",
+      "media_type": "text/plain",
+      "availability": "included_in_package",
+      "live_access": "not_tested",
+      "scope": "current candidate",
+      "integrity_manifest": "https://ajewise.bigxpt.workers.dev/release-manifest.json"
+    },
+    {
+      "path": "THIRD_PARTY_NOTICES.txt",
+      "url": "https://ajewise.bigxpt.workers.dev/THIRD_PARTY_NOTICES.txt",
+      "description": "THIRD_PARTY_NOTICES.txt",
+      "media_type": "text/plain",
+      "availability": "included_in_package",
+      "live_access": "not_tested",
+      "scope": "current candidate",
+      "integrity_manifest": "https://ajewise.bigxpt.workers.dev/release-manifest.json"
+    },
+    {
+      "path": "COPYRIGHT.txt",
+      "url": "https://ajewise.bigxpt.workers.dev/COPYRIGHT.txt",
+      "description": "COPYRIGHT.txt",
+      "media_type": "text/plain",
+      "availability": "included_in_package",
+      "live_access": "not_tested",
+      "scope": "current candidate",
+      "integrity_manifest": "https://ajewise.bigxpt.workers.dev/release-manifest.json"
+    },
+    {
+      "path": "robots.txt",
+      "url": "https://ajewise.bigxpt.workers.dev/robots.txt",
+      "description": "Crawler discovery policy",
+      "media_type": "text/plain",
+      "availability": "included_in_package",
+      "live_access": "not_tested",
+      "scope": "CP15 discovery",
+      "integrity_manifest": "https://ajewise.bigxpt.workers.dev/release-manifest.json"
+    },
+    {
+      "path": "sitemap.xml",
+      "url": "https://ajewise.bigxpt.workers.dev/sitemap.xml",
+      "description": "Public evidence sitemap",
+      "media_type": "application/xml",
+      "availability": "included_in_package",
+      "live_access": "not_tested",
+      "scope": "CP15 discovery",
+      "integrity_manifest": "https://ajewise.bigxpt.workers.dev/release-manifest.json"
+    },
+    {
+      "path": "llms.txt",
+      "url": "https://ajewise.bigxpt.workers.dev/llms.txt",
+      "description": "Optional AI discovery guide",
+      "media_type": "text/plain",
+      "availability": "included_in_package",
+      "live_access": "not_tested",
+      "scope": "CP15 discovery",
+      "integrity_manifest": "https://ajewise.bigxpt.workers.dev/release-manifest.json"
+    },
+    {
+      "path": "privacy-evidence/accessibility-guide.txt",
+      "url": "https://ajewise.bigxpt.workers.dev/privacy-evidence/accessibility-guide.txt",
+      "description": "Hosted verification instructions",
+      "media_type": "text/plain",
+      "availability": "included_in_package",
+      "live_access": "not_tested",
+      "scope": "CP15 discovery",
+      "integrity_manifest": "https://ajewise.bigxpt.workers.dev/release-manifest.json"
+    },
+    {
+      "path": "privacy-evidence/staging-accessibility.json",
+      "url": "https://ajewise.bigxpt.workers.dev/privacy-evidence/staging-accessibility.json",
+      "description": "Historical CP15-004 staging HTTP findings",
+      "media_type": "application/json",
+      "availability": "included_in_package",
+      "live_access": "not_tested",
+      "scope": "Historical developer HTTP report summary",
+      "integrity_manifest": "https://ajewise.bigxpt.workers.dev/release-manifest.json"
+    },
+    {
+      "path": "privacy-evidence/security-findings-register.json",
+      "url": "https://ajewise.bigxpt.workers.dev/privacy-evidence/security-findings-register.json",
+      "description": "Historical finding register",
+      "media_type": "application/json",
+      "availability": "included_in_package",
+      "live_access": "not_tested",
+      "scope": "Historical finding register",
+      "integrity_manifest": "https://ajewise.bigxpt.workers.dev/release-manifest.json"
+    },
+    {
+      "path": "privacy-evidence/security-controls.json",
+      "url": "https://ajewise.bigxpt.workers.dev/privacy-evidence/security-controls.json",
+      "description": "Selected current source controls",
+      "media_type": "application/json",
+      "availability": "included_in_package",
+      "live_access": "not_tested",
+      "scope": "Trust1 historical evidence; financial scripts preserved; not rerun on Trust3",
+      "integrity_manifest": "https://ajewise.bigxpt.workers.dev/release-manifest.json"
+    },
+    {
+      "path": "privacy-evidence/csv-helper-tests.json",
+      "url": "https://ajewise.bigxpt.workers.dev/privacy-evidence/csv-helper-tests.json",
+      "description": "Current CSV helper unit test results",
+      "media_type": "application/json",
+      "availability": "included_in_package",
+      "live_access": "not_tested",
+      "scope": "Trust1 historical evidence; financial scripts preserved; not rerun on Trust3",
+      "integrity_manifest": "https://ajewise.bigxpt.workers.dev/release-manifest.json"
+    },
+    {
+      "path": "privacy-evidence/staging-accessibility-004a.json",
+      "url": "https://ajewise.bigxpt.workers.dev/privacy-evidence/staging-accessibility-004a.json",
+      "description": "Historical CP15-004A staging results",
+      "media_type": "application/json",
+      "availability": "included_in_package",
+      "live_access": "not_tested",
+      "scope": "Historical CP15-004A staging results",
+      "integrity_manifest": "https://ajewise.bigxpt.workers.dev/release-manifest.json"
+    },
+    {
+      "path": "privacy-evidence/resource-verification.json",
+      "url": "https://ajewise.bigxpt.workers.dev/privacy-evidence/resource-verification.json",
+      "description": "Current parser resource measurements",
+      "media_type": "application/json",
+      "availability": "included_in_package",
+      "live_access": "not_tested",
+      "scope": "Trust1 historical evidence; financial scripts preserved; not rerun on Trust3",
+      "integrity_manifest": "https://ajewise.bigxpt.workers.dev/release-manifest.json"
+    },
+    {
+      "path": "privacy-evidence/offline-verification-guide.txt",
+      "url": "https://ajewise.bigxpt.workers.dev/privacy-evidence/offline-verification-guide.txt",
+      "description": "Offline verification instructions",
+      "media_type": "text/plain",
+      "availability": "included_in_package",
+      "live_access": "not_tested",
+      "scope": "CP15-008 candidate; not hosted verified",
+      "integrity_manifest": "https://ajewise.bigxpt.workers.dev/release-manifest.json"
+    },
+    {
+      "path": "privacy-evidence/privacy-test-guide.txt",
+      "url": "https://ajewise.bigxpt.workers.dev/privacy-evidence/privacy-test-guide.txt",
+      "description": "Manual fictional-data privacy test guide",
+      "media_type": "text/plain",
+      "availability": "included_in_package",
+      "live_access": "not_tested",
+      "scope": "CP15-008 candidate; not hosted verified",
+      "integrity_manifest": "https://ajewise.bigxpt.workers.dev/release-manifest.json"
+    },
+    {
+      "path": "privacy-evidence/public-verification-pack.zip",
+      "url": "https://ajewise.bigxpt.workers.dev/privacy-evidence/public-verification-pack.zip",
+      "description": "Offline public evidence snapshot",
+      "media_type": "application/zip",
+      "availability": "included_in_package",
+      "live_access": "not_tested",
+      "scope": "SEC2 local candidate; hosted verification pending",
+      "integrity_manifest": "https://ajewise.bigxpt.workers.dev/release-manifest.json"
+    },
+    {
+      "path": "privacy-evidence/final-validation.json",
+      "url": "https://ajewise.bigxpt.workers.dev/privacy-evidence/final-validation.json",
+      "description": "Local browser regression and limitations",
+      "media_type": "application/json",
+      "availability": "included_in_package",
+      "live_access": "not_tested",
+      "scope": "CP15-009 local tests",
+      "integrity_manifest": "https://ajewise.bigxpt.workers.dev/release-manifest.json"
+    },
+    {
+      "path": "privacy-evidence/sec1-regression-summary.json",
+      "url": "https://ajewise.bigxpt.workers.dev/privacy-evidence/sec1-regression-summary.json",
+      "description": "SEC1 local regression evidence and limitations",
+      "media_type": "application/json",
+      "availability": "included_in_package",
+      "live_access": "not_tested",
+      "scope": "SEC1 source candidate",
+      "integrity_manifest": "https://ajewise.bigxpt.workers.dev/release-manifest.json"
+    },
+    {
+      "path": "privacy-evidence/sec1-consolidated-evidence.zip",
+      "url": "https://ajewise.bigxpt.workers.dev/privacy-evidence/sec1-consolidated-evidence.zip",
+      "description": "SEC1 predecessor evidence or current status",
+      "media_type": "application/zip",
+      "availability": "included_in_package",
+      "live_access": "not_tested",
+      "integrity_manifest": "https://ajewise.bigxpt.workers.dev/release-manifest.json"
+    },
+    {
+      "path": "privacy-evidence/current-status.txt",
+      "url": "https://ajewise.bigxpt.workers.dev/privacy-evidence/current-status.txt",
+      "description": "SEC1 predecessor evidence or current status",
+      "media_type": "text/plain",
+      "availability": "included_in_package",
+      "live_access": "not_tested",
+      "integrity_manifest": "https://ajewise.bigxpt.workers.dev/release-manifest.json"
+    },
+    {
+      "path": "privacy-evidence/sec2-validation.json",
+      "url": "https://ajewise.bigxpt.workers.dev/privacy-evidence/sec2-validation.json",
+      "description": "SEC2 local regression and predecessor report identity",
+      "media_type": "application/json",
+      "availability": "included_in_package",
+      "live_access": "not_tested",
+      "scope": "SEC2 local tests only"
+    }
+  ],
+  "integrity_note": "Use release-manifest.json for file hashes and byte sizes; it excludes itself. Evidence manifest excludes itself. Index does not embed manifest hashes to avoid cycles. External ZIP checksum is distributed separately.",
+  "not_supplied_or_pending": [
+    {
+      "resource": "Original scanner reports",
+      "status": "withheld"
+    },
+    {
+      "resource": "Raw HAR and storage captures",
+      "status": "not supplied"
+    },
+    {
+      "resource": "Individual resource test records and scripts",
+      "status": "not supplied"
+    },
+    {
+      "resource": "CSV1 assessed application bytes",
+      "status": "not supplied"
+    },
+    {
+      "resource": "Production verification record",
+      "status": "pending deployment"
+    }
+  ],
+  "resource_evidence_path": "privacy-evidence/resource-verification.json",
+  "accessibility": {
+    "status": "production_candidate_not_hosted_verified",
+    "canonical_origin": "https://ajewise.bigxpt.workers.dev/",
+    "test_origin": "https://ajewise-cp14-test.bigxpt.workers.dev/",
+    "test_method": "GET canonical URLs; verify exact bytes, media type and headers; separately test explicit HTML aliases with only expected same-origin canonical redirects; reject unexpected redirects and fallback HTML",
+    "discovery_is_not_access_guarantee": true,
+    "historical_findings": "https://ajewise.bigxpt.workers.dev/privacy-evidence/staging-accessibility.json",
+    "historical_findings_004a": "https://ajewise.bigxpt.workers.dev/privacy-evidence/staging-accessibility-004a.json"
+  }
+}

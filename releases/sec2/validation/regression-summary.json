@@ -1,0 +1,7 @@
+{
+  "parser_matches": 6,
+  "party_equal": true,
+  "scope": "In-memory browser with embedded CSP; all external requests blocked. Direct parser calls, default dashboard only; not full UI import or hosted HTTP CSP.",
+  "render_equal": true,
+  "note": "Prior local test outputs; not rerun during packaging. Full render outputs excluded from public package pending data provenance review."
+}

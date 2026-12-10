@@ -1,0 +1,24 @@
+{
+  "version": "1.5.20-dev.22-public-ui1-sec2",
+  "edition": "Public Trial",
+  "origin": "https://ajewise.bigxpt.workers.dev/",
+  "package_sha256": "beb6e8ada0488e7c2f47a5091dc5015287f09364f8c9a10b2aca762fb8831877",
+  "html_sha256": "db85ee066405b0860ad52e71876857c166b805a99faa6a1904eeb61554ee6a41",
+  "html_bytes": 5439905,
+  "http_timestamp_utc": "2026-12-10T16:50:00.388550+00:00",
+  "reports": [
+    {
+      "type": "SAST",
+      "original_filename": "PTK_Report_ajewise.bigxpt.workers.dev_2026-12-10T17-12-55.503Z.pdf",
+      "sha256": "88cac05ee99b7b5a5f08057287698860dd2999b446e88030d73e4bfa271d9f1e",
+      "bytes": 134879
+    },
+    {
+      "type": "IAST",
+      "original_filename": "PTK_Report_ajewise.bigxpt.workers.dev_2026-12-10T17-15-44.010Z.pdf",
+      "sha256": "5128217ff985aa3a5bd364593be0ecb4680698f89b8126e14c1a6dd1f41be977",
+      "bytes": 86120
+    }
+  ],
+  "dependency_sha256": "acc7e41455a80765b5fd9c7ee1b8078a6d160bbbca455aeae854de65c947d59e"
+}

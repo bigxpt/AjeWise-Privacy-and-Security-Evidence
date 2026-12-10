@@ -1,0 +1,13 @@
+{
+  "filter_cases": 12,
+  "filters_equal": true,
+  "empty_equal": true,
+  "empty": [
+    "No monthly positions in this date window.",
+    "No months match the current filters."
+  ],
+  "errors": [
+    [],
+    []
+  ]
+}

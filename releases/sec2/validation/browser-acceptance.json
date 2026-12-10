@@ -1,0 +1,18 @@
+{
+  "initial": {
+    "passed": 20,
+    "failed": 0,
+    "unverified": 8
+  },
+  "followup": {
+    "Application version": "Pass",
+    "Application fingerprint utility": "Pass",
+    "Network privacy test": "Pass",
+    "Unencrypted export warning": "Pass"
+  },
+  "final": {
+    "passed": 28,
+    "failed": 0
+  },
+  "provenance": "User confirmations; no HAR, screenshots or independent runtime capture supplied. Six privacy checks mapped from grouped follow-up."
+}

@@ -1,0 +1,37 @@
+{
+  "identity": {
+    "version": "1.5.20-dev.22-public-ui1-sec2",
+    "html_sha256": "db85ee066405b0860ad52e71876857c166b805a99faa6a1904eeb61554ee6a41",
+    "html_bytes": 5439905,
+    "status": "SEC2 local candidate; hosted verification and scans pending"
+  },
+  "predecessor_package_sha256": "978db06f091c62084e152582e9911fdf2a6cddf7a0b4756c97043ec8d1833d31",
+  "parser_matches": 6,
+  "party_equal": true,
+  "interactions": [
+    {
+      "selected": true,
+      "cleared": true,
+      "keyboard": true
+    },
+    {
+      "selected": true,
+      "cleared": true,
+      "keyboard": true
+    }
+  ],
+  "edge_tests": {
+    "filter_cases": 12,
+    "filters_equal": true,
+    "empty_equal": true,
+    "empty": [
+      "No monthly positions in this date window.",
+      "No months match the current filters."
+    ],
+    "errors": [
+      [],
+      []
+    ]
+  },
+  "limitations": "In-memory Chromium; direct parser calls; malformed month runtime test pending; no hosted scan or formal closure."
+}

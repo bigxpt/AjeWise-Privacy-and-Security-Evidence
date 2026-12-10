@@ -1,0 +1,688 @@
+{
+  "timestamp": "2026-12-10T16:50:00.388550+00:00",
+  "origin": "https://ajewise.bigxpt.workers.dev/",
+  "passed": 40,
+  "total": 40,
+  "unique_files": 37,
+  "results": [
+    {
+      "url": "https://ajewise.bigxpt.workers.dev/privacy-evidence/candidate-integrity.json",
+      "expected_file": "privacy-evidence/candidate-integrity.json",
+      "status": 200,
+      "checks": {
+        "status": true,
+        "exact_bytes": true,
+        "media_type": true,
+        "X-Content-Type-Options": true,
+        "X-Frame-Options": true,
+        "Referrer-Policy": true,
+        "Cache-Control": true
+      },
+      "passed": true,
+      "observed_sha256": "168e536526ef1d277661ddacdeb94c6a21be33b9d051a25a691698da70834dfc",
+      "expected_sha256": "168e536526ef1d277661ddacdeb94c6a21be33b9d051a25a691698da70834dfc"
+    },
+    {
+      "url": "https://ajewise.bigxpt.workers.dev/privacy-evidence/release-lineage.json",
+      "expected_file": "privacy-evidence/release-lineage.json",
+      "status": 200,
+      "checks": {
+        "status": true,
+        "exact_bytes": true,
+        "media_type": true,
+        "X-Content-Type-Options": true,
+        "X-Frame-Options": true,
+        "Referrer-Policy": true,
+        "Cache-Control": true
+      },
+      "passed": true,
+      "observed_sha256": "96797e8db4bb34e29447d10c8ff5aa59eafca88e6c887dc5e4c58dfcb6b810e8",
+      "expected_sha256": "96797e8db4bb34e29447d10c8ff5aa59eafca88e6c887dc5e4c58dfcb6b810e8"
+    },
+    {
+      "url": "https://ajewise.bigxpt.workers.dev/privacy-evidence/security-assessment.json",
+      "expected_file": "privacy-evidence/security-assessment.json",
+      "status": 200,
+      "checks": {
+        "status": true,
+        "exact_bytes": true,
+        "media_type": true,
+        "X-Content-Type-Options": true,
+        "X-Frame-Options": true,
+        "Referrer-Policy": true,
+        "Cache-Control": true
+      },
+      "passed": true,
+      "observed_sha256": "799efa6367b8d83acddd438cd65277de5f08723815f946662d4088884a054b3d",
+      "expected_sha256": "799efa6367b8d83acddd438cd65277de5f08723815f946662d4088884a054b3d"
+    },
+    {
+      "url": "https://ajewise.bigxpt.workers.dev/privacy-evidence/privacy-verification.json",
+      "expected_file": "privacy-evidence/privacy-verification.json",
+      "status": 200,
+      "checks": {
+        "status": true,
+        "exact_bytes": true,
+        "media_type": true,
+        "X-Content-Type-Options": true,
+        "X-Frame-Options": true,
+        "Referrer-Policy": true,
+        "Cache-Control": true
+      },
+      "passed": true,
+      "observed_sha256": "e1cc5683eb7778abfd09d3786d4169a7c1a2e9b3ccfe96e5cd1757cec75c35c6",
+      "expected_sha256": "e1cc5683eb7778abfd09d3786d4169a7c1a2e9b3ccfe96e5cd1757cec75c35c6"
+    },
+    {
+      "url": "https://ajewise.bigxpt.workers.dev/privacy-evidence/technical-verification.json",
+      "expected_file": "privacy-evidence/technical-verification.json",
+      "status": 200,
+      "checks": {
+        "status": true,
+        "exact_bytes": true,
+        "media_type": true,
+        "X-Content-Type-Options": true,
+        "X-Frame-Options": true,
+        "Referrer-Policy": true,
+        "Cache-Control": true
+      },
+      "passed": true,
+      "observed_sha256": "a42cbee672530096ac47a11e205df3ff8e3dc9079271c45a2cde7a6eb1d767b3",
+      "expected_sha256": "a42cbee672530096ac47a11e205df3ff8e3dc9079271c45a2cde7a6eb1d767b3"
+    },
+    {
+      "url": "https://ajewise.bigxpt.workers.dev/privacy-evidence/dependency-transparency.json",
+      "expected_file": "privacy-evidence/dependency-transparency.json",
+      "status": 200,
+      "checks": {
+        "status": true,
+        "exact_bytes": true,
+        "media_type": true,
+        "X-Content-Type-Options": true,
+        "X-Frame-Options": true,
+        "Referrer-Policy": true,
+        "Cache-Control": true
+      },
+      "passed": true,
+      "observed_sha256": "637643744ebce1b4ba3d99137931105d6f4411afd7c9e4234462b8cfc51c8aa5",
+      "expected_sha256": "637643744ebce1b4ba3d99137931105d6f4411afd7c9e4234462b8cfc51c8aa5"
+    },
+    {
+      "url": "https://ajewise.bigxpt.workers.dev/privacy-evidence/fictional-statement.csv",
+      "expected_file": "privacy-evidence/fictional-statement.csv",
+      "status": 200,
+      "checks": {
+        "status": true,
+        "exact_bytes": true,
+        "media_type": true,
+        "X-Content-Type-Options": true,
+        "X-Frame-Options": true,
+        "Referrer-Policy": true,
+        "Cache-Control": true
+      },
+      "passed": true,
+      "observed_sha256": "2f45d6b09de7ac42c747ac6ccb0fa95654966539b67504183c98eac9f4e14aa0",
+      "expected_sha256": "2f45d6b09de7ac42c747ac6ccb0fa95654966539b67504183c98eac9f4e14aa0"
+    },
+    {
+      "url": "https://ajewise.bigxpt.workers.dev/privacy-evidence/known-limitations.txt",
+      "expected_file": "privacy-evidence/known-limitations.txt",
+      "status": 200,
+      "checks": {
+        "status": true,
+        "exact_bytes": true,
+        "media_type": true,
+        "X-Content-Type-Options": true,
+        "X-Frame-Options": true,
+        "Referrer-Policy": true,
+        "Cache-Control": true
+      },
+      "passed": true,
+      "observed_sha256": "bfa318e27d1ccfb54145d3527b6cf1018e6e0f3d53d17e7f1b4a0fb838c12418",
+      "expected_sha256": "bfa318e27d1ccfb54145d3527b6cf1018e6e0f3d53d17e7f1b4a0fb838c12418"
+    },
+    {
+      "url": "https://ajewise.bigxpt.workers.dev/privacy-evidence/ai-verification-question.txt",
+      "expected_file": "privacy-evidence/ai-verification-question.txt",
+      "status": 200,
+      "checks": {
+        "status": true,
+        "exact_bytes": true,
+        "media_type": true,
+        "X-Content-Type-Options": true,
+        "X-Frame-Options": true,
+        "Referrer-Policy": true,
+        "Cache-Control": true
+      },
+      "passed": true,
+      "observed_sha256": "0654ae16ffead484f7399bdd10b7e48fe253b5da8aa93e8428e7a9313c65b3ef",
+      "expected_sha256": "0654ae16ffead484f7399bdd10b7e48fe253b5da8aa93e8428e7a9313c65b3ef"
+    },
+    {
+      "url": "https://ajewise.bigxpt.workers.dev/privacy-evidence/technical-review.txt",
+      "expected_file": "privacy-evidence/technical-review.txt",
+      "status": 200,
+      "checks": {
+        "status": true,
+        "exact_bytes": true,
+        "media_type": true,
+        "X-Content-Type-Options": true,
+        "X-Frame-Options": true,
+        "Referrer-Policy": true,
+        "Cache-Control": true
+      },
+      "passed": true,
+      "observed_sha256": "1941b996e0d572853c6fd0f71ca48193a1a5f1bb34dee52c4b6c3a21fd309e7f",
+      "expected_sha256": "1941b996e0d572853c6fd0f71ca48193a1a5f1bb34dee52c4b6c3a21fd309e7f"
+    },
+    {
+      "url": "https://ajewise.bigxpt.workers.dev/privacy-evidence/",
+      "expected_file": "privacy-evidence/index.html",
+      "status": 200,
+      "checks": {
+        "status": true,
+        "exact_bytes": true,
+        "media_type": true,
+        "X-Content-Type-Options": true,
+        "X-Frame-Options": true,
+        "Referrer-Policy": true,
+        "Cache-Control": true,
+        "CSP": true
+      },
+      "passed": true,
+      "observed_sha256": "a2542263bbecbc71fc2c73fa0a26b835625d9e715d9fa147a990a424930c00e3",
+      "expected_sha256": "a2542263bbecbc71fc2c73fa0a26b835625d9e715d9fa147a990a424930c00e3"
+    },
+    {
+      "url": "https://ajewise.bigxpt.workers.dev/privacy-evidence/manifest.json",
+      "expected_file": "privacy-evidence/manifest.json",
+      "status": 200,
+      "checks": {
+        "status": true,
+        "exact_bytes": true,
+        "media_type": true,
+        "X-Content-Type-Options": true,
+        "X-Frame-Options": true,
+        "Referrer-Policy": true,
+        "Cache-Control": true
+      },
+      "passed": true,
+      "observed_sha256": "ada192f31897cb698401225aba932af88c9ffcf74c28b385575a0bbaeaba2c66",
+      "expected_sha256": "ada192f31897cb698401225aba932af88c9ffcf74c28b385575a0bbaeaba2c66"
+    },
+    {
+      "url": "https://ajewise.bigxpt.workers.dev/privacy-evidence/verification-index.json",
+      "expected_file": "privacy-evidence/verification-index.json",
+      "status": 200,
+      "checks": {
+        "status": true,
+        "exact_bytes": true,
+        "media_type": true,
+        "X-Content-Type-Options": true,
+        "X-Frame-Options": true,
+        "Referrer-Policy": true,
+        "Cache-Control": true
+      },
+      "passed": true,
+      "observed_sha256": "be296f7b846c93a3fb15a15738ceec917ece17ecb699a54f7ea1365743022dab",
+      "expected_sha256": "be296f7b846c93a3fb15a15738ceec917ece17ecb699a54f7ea1365743022dab"
+    },
+    {
+      "url": "https://ajewise.bigxpt.workers.dev/",
+      "expected_file": "index.html",
+      "status": 200,
+      "checks": {
+        "status": true,
+        "exact_bytes": true,
+        "media_type": true,
+        "X-Content-Type-Options": true,
+        "X-Frame-Options": true,
+        "Referrer-Policy": true,
+        "Cache-Control": true,
+        "CSP": true
+      },
+      "passed": true,
+      "observed_sha256": "db85ee066405b0860ad52e71876857c166b805a99faa6a1904eeb61554ee6a41",
+      "expected_sha256": "db85ee066405b0860ad52e71876857c166b805a99faa6a1904eeb61554ee6a41"
+    },
+    {
+      "url": "https://ajewise.bigxpt.workers.dev/release-manifest.json",
+      "expected_file": "release-manifest.json",
+      "status": 200,
+      "checks": {
+        "status": true,
+        "exact_bytes": true,
+        "media_type": true,
+        "X-Content-Type-Options": true,
+        "X-Frame-Options": true,
+        "Referrer-Policy": true,
+        "Cache-Control": true
+      },
+      "passed": true,
+      "observed_sha256": "9a9e5a36d1c5d4b76f5dfcac59ec0b3d8f0b30db0820e6120c01ff3397f62897",
+      "expected_sha256": "9a9e5a36d1c5d4b76f5dfcac59ec0b3d8f0b30db0820e6120c01ff3397f62897"
+    },
+    {
+      "url": "https://ajewise.bigxpt.workers.dev/verify.txt",
+      "expected_file": "verify.txt",
+      "status": 200,
+      "checks": {
+        "status": true,
+        "exact_bytes": true,
+        "media_type": true,
+        "X-Content-Type-Options": true,
+        "X-Frame-Options": true,
+        "Referrer-Policy": true,
+        "Cache-Control": true
+      },
+      "passed": true,
+      "observed_sha256": "7e900b759e0db2b2eceefca36800c1398709cc1f8f59fdebc2b45e873b8f88bf",
+      "expected_sha256": "7e900b759e0db2b2eceefca36800c1398709cc1f8f59fdebc2b45e873b8f88bf"
+    },
+    {
+      "url": "https://ajewise.bigxpt.workers.dev/RELEASE_README.txt",
+      "expected_file": "RELEASE_README.txt",
+      "status": 200,
+      "checks": {
+        "status": true,
+        "exact_bytes": true,
+        "media_type": true,
+        "X-Content-Type-Options": true,
+        "X-Frame-Options": true,
+        "Referrer-Policy": true,
+        "Cache-Control": true
+      },
+      "passed": true,
+      "observed_sha256": "99d1ef7c6fd2d6f28bf3c6f2212574ff42506de80f9dc4bd93d0935454335e54",
+      "expected_sha256": "99d1ef7c6fd2d6f28bf3c6f2212574ff42506de80f9dc4bd93d0935454335e54"
+    },
+    {
+      "url": "https://ajewise.bigxpt.workers.dev/THIRD_PARTY_NOTICES.txt",
+      "expected_file": "THIRD_PARTY_NOTICES.txt",
+      "status": 200,
+      "checks": {
+        "status": true,
+        "exact_bytes": true,
+        "media_type": true,
+        "X-Content-Type-Options": true,
+        "X-Frame-Options": true,
+        "Referrer-Policy": true,
+        "Cache-Control": true
+      },
+      "passed": true,
+      "observed_sha256": "70b9a0cac3223a68d382f848ca7840dd35849f3a93eef8a22cc50f25aabd744d",
+      "expected_sha256": "70b9a0cac3223a68d382f848ca7840dd35849f3a93eef8a22cc50f25aabd744d"
+    },
+    {
+      "url": "https://ajewise.bigxpt.workers.dev/COPYRIGHT.txt",
+      "expected_file": "COPYRIGHT.txt",
+      "status": 200,
+      "checks": {
+        "status": true,
+        "exact_bytes": true,
+        "media_type": true,
+        "X-Content-Type-Options": true,
+        "X-Frame-Options": true,
+        "Referrer-Policy": true,
+        "Cache-Control": true
+      },
+      "passed": true,
+      "observed_sha256": "01db02a640fd845a27d91ad79e653c438db5f4a381390861c7a27bcfe25a4cae",
+      "expected_sha256": "01db02a640fd845a27d91ad79e653c438db5f4a381390861c7a27bcfe25a4cae"
+    },
+    {
+      "url": "https://ajewise.bigxpt.workers.dev/robots.txt",
+      "expected_file": "robots.txt",
+      "status": 200,
+      "checks": {
+        "status": true,
+        "exact_bytes": true,
+        "media_type": true,
+        "X-Content-Type-Options": true,
+        "X-Frame-Options": true,
+        "Referrer-Policy": true,
+        "Cache-Control": true
+      },
+      "passed": true,
+      "observed_sha256": "d4e3c30af32ca28680b40d2abfa994a66825112689156c568b7b0b67c976ecba",
+      "expected_sha256": "d4e3c30af32ca28680b40d2abfa994a66825112689156c568b7b0b67c976ecba"
+    },
+    {
+      "url": "https://ajewise.bigxpt.workers.dev/sitemap.xml",
+      "expected_file": "sitemap.xml",
+      "status": 200,
+      "checks": {
+        "status": true,
+        "exact_bytes": true,
+        "media_type": true,
+        "X-Content-Type-Options": true,
+        "X-Frame-Options": true,
+        "Referrer-Policy": true,
+        "Cache-Control": true
+      },
+      "passed": true,
+      "observed_sha256": "5e1c64b4831919140f497706fb2d17c169836499efaec9bb405437f8542579a2",
+      "expected_sha256": "5e1c64b4831919140f497706fb2d17c169836499efaec9bb405437f8542579a2"
+    },
+    {
+      "url": "https://ajewise.bigxpt.workers.dev/llms.txt",
+      "expected_file": "llms.txt",
+      "status": 200,
+      "checks": {
+        "status": true,
+        "exact_bytes": true,
+        "media_type": true,
+        "X-Content-Type-Options": true,
+        "X-Frame-Options": true,
+        "Referrer-Policy": true,
+        "Cache-Control": true
+      },
+      "passed": true,
+      "observed_sha256": "3aa1d4eba4b7b1eefc3007bde744295842e7f4a9866edf286d7068d367a4e8d5",
+      "expected_sha256": "3aa1d4eba4b7b1eefc3007bde744295842e7f4a9866edf286d7068d367a4e8d5"
+    },
+    {
+      "url": "https://ajewise.bigxpt.workers.dev/privacy-evidence/accessibility-guide.txt",
+      "expected_file": "privacy-evidence/accessibility-guide.txt",
+      "status": 200,
+      "checks": {
+        "status": true,
+        "exact_bytes": true,
+        "media_type": true,
+        "X-Content-Type-Options": true,
+        "X-Frame-Options": true,
+        "Referrer-Policy": true,
+        "Cache-Control": true
+      },
+      "passed": true,
+      "observed_sha256": "59792240c1a10c2288cc20a7f3cef99ceb73af646b186ec06ae3483ca68efab6",
+      "expected_sha256": "59792240c1a10c2288cc20a7f3cef99ceb73af646b186ec06ae3483ca68efab6"
+    },
+    {
+      "url": "https://ajewise.bigxpt.workers.dev/privacy-evidence/staging-accessibility.json",
+      "expected_file": "privacy-evidence/staging-accessibility.json",
+      "status": 200,
+      "checks": {
+        "status": true,
+        "exact_bytes": true,
+        "media_type": true,
+        "X-Content-Type-Options": true,
+        "X-Frame-Options": true,
+        "Referrer-Policy": true,
+        "Cache-Control": true
+      },
+      "passed": true,
+      "observed_sha256": "033264da32a998cde07e64a42cd7a064a3446bcbc69c621a92b9101314e4098f",
+      "expected_sha256": "033264da32a998cde07e64a42cd7a064a3446bcbc69c621a92b9101314e4098f"
+    },
+    {
+      "url": "https://ajewise.bigxpt.workers.dev/privacy-evidence/security-findings-register.json",
+      "expected_file": "privacy-evidence/security-findings-register.json",
+      "status": 200,
+      "checks": {
+        "status": true,
+        "exact_bytes": true,
+        "media_type": true,
+        "X-Content-Type-Options": true,
+        "X-Frame-Options": true,
+        "Referrer-Policy": true,
+        "Cache-Control": true
+      },
+      "passed": true,
+      "observed_sha256": "c8d4de4bf911be18fd6fbe810412b52301f99b1fa591cb2d954f2a5ceda9d2f6",
+      "expected_sha256": "c8d4de4bf911be18fd6fbe810412b52301f99b1fa591cb2d954f2a5ceda9d2f6"
+    },
+    {
+      "url": "https://ajewise.bigxpt.workers.dev/privacy-evidence/security-controls.json",
+      "expected_file": "privacy-evidence/security-controls.json",
+      "status": 200,
+      "checks": {
+        "status": true,
+        "exact_bytes": true,
+        "media_type": true,
+        "X-Content-Type-Options": true,
+        "X-Frame-Options": true,
+        "Referrer-Policy": true,
+        "Cache-Control": true
+      },
+      "passed": true,
+      "observed_sha256": "19678dba2fd7c55b83cd0fcaae91fc3251f4608622890da5ae1deb0aadda673a",
+      "expected_sha256": "19678dba2fd7c55b83cd0fcaae91fc3251f4608622890da5ae1deb0aadda673a"
+    },
+    {
+      "url": "https://ajewise.bigxpt.workers.dev/privacy-evidence/csv-helper-tests.json",
+      "expected_file": "privacy-evidence/csv-helper-tests.json",
+      "status": 200,
+      "checks": {
+        "status": true,
+        "exact_bytes": true,
+        "media_type": true,
+        "X-Content-Type-Options": true,
+        "X-Frame-Options": true,
+        "Referrer-Policy": true,
+        "Cache-Control": true
+      },
+      "passed": true,
+      "observed_sha256": "6e3ecd7a33a08f35f17064385714b3c0eccb2e3142f0e1e9cb686bee7d3d6684",
+      "expected_sha256": "6e3ecd7a33a08f35f17064385714b3c0eccb2e3142f0e1e9cb686bee7d3d6684"
+    },
+    {
+      "url": "https://ajewise.bigxpt.workers.dev/privacy-evidence/staging-accessibility-004a.json",
+      "expected_file": "privacy-evidence/staging-accessibility-004a.json",
+      "status": 200,
+      "checks": {
+        "status": true,
+        "exact_bytes": true,
+        "media_type": true,
+        "X-Content-Type-Options": true,
+        "X-Frame-Options": true,
+        "Referrer-Policy": true,
+        "Cache-Control": true
+      },
+      "passed": true,
+      "observed_sha256": "e918cc5ee59c1ce926566bf2c40edaad551b3232f7ba12404074bbaa44d7370f",
+      "expected_sha256": "e918cc5ee59c1ce926566bf2c40edaad551b3232f7ba12404074bbaa44d7370f"
+    },
+    {
+      "url": "https://ajewise.bigxpt.workers.dev/privacy-evidence/resource-verification.json",
+      "expected_file": "privacy-evidence/resource-verification.json",
+      "status": 200,
+      "checks": {
+        "status": true,
+        "exact_bytes": true,
+        "media_type": true,
+        "X-Content-Type-Options": true,
+        "X-Frame-Options": true,
+        "Referrer-Policy": true,
+        "Cache-Control": true
+      },
+      "passed": true,
+      "observed_sha256": "0800dc8568af1081278d9b2cbd0d1b5da08b9dd99c3030f33198a6f761309ac6",
+      "expected_sha256": "0800dc8568af1081278d9b2cbd0d1b5da08b9dd99c3030f33198a6f761309ac6"
+    },
+    {
+      "url": "https://ajewise.bigxpt.workers.dev/privacy-evidence/offline-verification-guide.txt",
+      "expected_file": "privacy-evidence/offline-verification-guide.txt",
+      "status": 200,
+      "checks": {
+        "status": true,
+        "exact_bytes": true,
+        "media_type": true,
+        "X-Content-Type-Options": true,
+        "X-Frame-Options": true,
+        "Referrer-Policy": true,
+        "Cache-Control": true
+      },
+      "passed": true,
+      "observed_sha256": "485219d6e286fab7cda189d672a5b60df25a193124d3511d3c781cbf797e9c04",
+      "expected_sha256": "485219d6e286fab7cda189d672a5b60df25a193124d3511d3c781cbf797e9c04"
+    },
+    {
+      "url": "https://ajewise.bigxpt.workers.dev/privacy-evidence/privacy-test-guide.txt",
+      "expected_file": "privacy-evidence/privacy-test-guide.txt",
+      "status": 200,
+      "checks": {
+        "status": true,
+        "exact_bytes": true,
+        "media_type": true,
+        "X-Content-Type-Options": true,
+        "X-Frame-Options": true,
+        "Referrer-Policy": true,
+        "Cache-Control": true
+      },
+      "passed": true,
+      "observed_sha256": "ac9cac3a474d9285141e56f3f2cc362e62c1d7b8f9948e76865760d7c593af6e",
+      "expected_sha256": "ac9cac3a474d9285141e56f3f2cc362e62c1d7b8f9948e76865760d7c593af6e"
+    },
+    {
+      "url": "https://ajewise.bigxpt.workers.dev/privacy-evidence/public-verification-pack.zip",
+      "expected_file": "privacy-evidence/public-verification-pack.zip",
+      "status": 200,
+      "checks": {
+        "status": true,
+        "exact_bytes": true,
+        "media_type": true,
+        "X-Content-Type-Options": true,
+        "X-Frame-Options": true,
+        "Referrer-Policy": true,
+        "Cache-Control": true
+      },
+      "passed": true,
+      "observed_sha256": "0a8aa2d1031d8562f0c09d51110a22533da20bb402b4d9d0e67024595c2deb65",
+      "expected_sha256": "0a8aa2d1031d8562f0c09d51110a22533da20bb402b4d9d0e67024595c2deb65"
+    },
+    {
+      "url": "https://ajewise.bigxpt.workers.dev/privacy-evidence/final-validation.json",
+      "expected_file": "privacy-evidence/final-validation.json",
+      "status": 200,
+      "checks": {
+        "status": true,
+        "exact_bytes": true,
+        "media_type": true,
+        "X-Content-Type-Options": true,
+        "X-Frame-Options": true,
+        "Referrer-Policy": true,
+        "Cache-Control": true
+      },
+      "passed": true,
+      "observed_sha256": "dca817b072bc477a9e44ef8918fd8ec911907a3695ef80a33d65425512b8dbc7",
+      "expected_sha256": "dca817b072bc477a9e44ef8918fd8ec911907a3695ef80a33d65425512b8dbc7"
+    },
+    {
+      "url": "https://ajewise.bigxpt.workers.dev/privacy-evidence/sec1-regression-summary.json",
+      "expected_file": "privacy-evidence/sec1-regression-summary.json",
+      "status": 200,
+      "checks": {
+        "status": true,
+        "exact_bytes": true,
+        "media_type": true,
+        "X-Content-Type-Options": true,
+        "X-Frame-Options": true,
+        "Referrer-Policy": true,
+        "Cache-Control": true
+      },
+      "passed": true,
+      "observed_sha256": "10a157d2055f6431bf3f8eec908a41a6d2f3156cebb4078dbdfaafe1f09d2d90",
+      "expected_sha256": "10a157d2055f6431bf3f8eec908a41a6d2f3156cebb4078dbdfaafe1f09d2d90"
+    },
+    {
+      "url": "https://ajewise.bigxpt.workers.dev/privacy-evidence/sec1-consolidated-evidence.zip",
+      "expected_file": "privacy-evidence/sec1-consolidated-evidence.zip",
+      "status": 200,
+      "checks": {
+        "status": true,
+        "exact_bytes": true,
+        "media_type": true,
+        "X-Content-Type-Options": true,
+        "X-Frame-Options": true,
+        "Referrer-Policy": true,
+        "Cache-Control": true
+      },
+      "passed": true,
+      "observed_sha256": "57edc08aeb33d0256be66f36013c90f0bd9494668c61b7e6b2c04f7e00b95b1e",
+      "expected_sha256": "57edc08aeb33d0256be66f36013c90f0bd9494668c61b7e6b2c04f7e00b95b1e"
+    },
+    {
+      "url": "https://ajewise.bigxpt.workers.dev/privacy-evidence/current-status.txt",
+      "expected_file": "privacy-evidence/current-status.txt",
+      "status": 200,
+      "checks": {
+        "status": true,
+        "exact_bytes": true,
+        "media_type": true,
+        "X-Content-Type-Options": true,
+        "X-Frame-Options": true,
+        "Referrer-Policy": true,
+        "Cache-Control": true
+      },
+      "passed": true,
+      "observed_sha256": "6d9b3a27d147df22150945592c826b9ebef03a5fa8a95f3acf87787ee839af1b",
+      "expected_sha256": "6d9b3a27d147df22150945592c826b9ebef03a5fa8a95f3acf87787ee839af1b"
+    },
+    {
+      "url": "https://ajewise.bigxpt.workers.dev/privacy-evidence/sec2-validation.json",
+      "expected_file": "privacy-evidence/sec2-validation.json",
+      "status": 200,
+      "checks": {
+        "status": true,
+        "exact_bytes": true,
+        "media_type": true,
+        "X-Content-Type-Options": true,
+        "X-Frame-Options": true,
+        "Referrer-Policy": true,
+        "Cache-Control": true
+      },
+      "passed": true,
+      "observed_sha256": "c51a8fa29560deb01591fc473b2f69a2b94d6a5b8ffffe56431c2aaeb870986a",
+      "expected_sha256": "c51a8fa29560deb01591fc473b2f69a2b94d6a5b8ffffe56431c2aaeb870986a"
+    },
+    {
+      "url": "https://ajewise.bigxpt.workers.dev/index.html",
+      "expected_file": "index.html",
+      "status": 200,
+      "checks": {
+        "expected_redirect": true,
+        "status": true,
+        "exact_bytes": true,
+        "media_type": true,
+        "X-Content-Type-Options": true,
+        "X-Frame-Options": true,
+        "Referrer-Policy": true,
+        "Cache-Control": true,
+        "CSP": true
+      },
+      "passed": true,
+      "observed_sha256": "db85ee066405b0860ad52e71876857c166b805a99faa6a1904eeb61554ee6a41",
+      "expected_sha256": "db85ee066405b0860ad52e71876857c166b805a99faa6a1904eeb61554ee6a41"
+    },
+    {
+      "url": "https://ajewise.bigxpt.workers.dev/privacy-evidence/index.html",
+      "expected_file": "privacy-evidence/index.html",
+      "status": 200,
+      "checks": {
+        "expected_redirect": true,
+        "status": true,
+        "exact_bytes": true,
+        "media_type": true,
+        "X-Content-Type-Options": true,
+        "X-Frame-Options": true,
+        "Referrer-Policy": true,
+        "Cache-Control": true,
+        "CSP": true
+      },
+      "passed": true,
+      "observed_sha256": "a2542263bbecbc71fc2c73fa0a26b835625d9e715d9fa147a990a424930c00e3",
+      "expected_sha256": "a2542263bbecbc71fc2c73fa0a26b835625d9e715d9fa147a990a424930c00e3"
+    },
+    {
+      "url": "https://ajewise.bigxpt.workers.dev/__cp15_missing_probe__.json",
+      "expected_file": null,
+      "status": 404,
+      "checks": {
+        "status": true
+      },
+      "passed": true
+    }
+  ],
+  "provenance": "User-run HTTP validator; hashes independently reconciled to local ZIP."
+}

@@ -1,0 +1,192 @@
+{
+  "release": "1.5.20-dev.22-public-ui1-sec2",
+  "edition": "Public_Trial",
+  "status": "local candidate; hosted verification pending",
+  "files": [
+    {
+      "file": "COPYRIGHT.txt",
+      "size_bytes": 1290,
+      "sha256": "01db02a640fd845a27d91ad79e653c438db5f4a381390861c7a27bcfe25a4cae"
+    },
+    {
+      "file": "RELEASE_README.txt",
+      "size_bytes": 392,
+      "sha256": "99d1ef7c6fd2d6f28bf3c6f2212574ff42506de80f9dc4bd93d0935454335e54"
+    },
+    {
+      "file": "THIRD_PARTY_NOTICES.txt",
+      "size_bytes": 13128,
+      "sha256": "70b9a0cac3223a68d382f848ca7840dd35849f3a93eef8a22cc50f25aabd744d"
+    },
+    {
+      "file": "_headers",
+      "size_bytes": 1712,
+      "sha256": "05601067f2bdd5e300d1eb448c89ffd8f29e06e276a3fb264831e1163b71a08d"
+    },
+    {
+      "file": "index.html",
+      "size_bytes": 5439905,
+      "sha256": "db85ee066405b0860ad52e71876857c166b805a99faa6a1904eeb61554ee6a41"
+    },
+    {
+      "file": "llms.txt",
+      "size_bytes": 1853,
+      "sha256": "3aa1d4eba4b7b1eefc3007bde744295842e7f4a9866edf286d7068d367a4e8d5"
+    },
+    {
+      "file": "privacy-evidence/accessibility-guide.txt",
+      "size_bytes": 2536,
+      "sha256": "59792240c1a10c2288cc20a7f3cef99ceb73af646b186ec06ae3483ca68efab6"
+    },
+    {
+      "file": "privacy-evidence/ai-verification-question.txt",
+      "size_bytes": 1469,
+      "sha256": "0654ae16ffead484f7399bdd10b7e48fe253b5da8aa93e8428e7a9313c65b3ef"
+    },
+    {
+      "file": "privacy-evidence/candidate-integrity.json",
+      "size_bytes": 1672,
+      "sha256": "168e536526ef1d277661ddacdeb94c6a21be33b9d051a25a691698da70834dfc"
+    },
+    {
+      "file": "privacy-evidence/csv-helper-tests.json",
+      "size_bytes": 2554,
+      "sha256": "6e3ecd7a33a08f35f17064385714b3c0eccb2e3142f0e1e9cb686bee7d3d6684"
+    },
+    {
+      "file": "privacy-evidence/current-status.txt",
+      "size_bytes": 381,
+      "sha256": "6d9b3a27d147df22150945592c826b9ebef03a5fa8a95f3acf87787ee839af1b"
+    },
+    {
+      "file": "privacy-evidence/dependency-transparency.json",
+      "size_bytes": 1055,
+      "sha256": "637643744ebce1b4ba3d99137931105d6f4411afd7c9e4234462b8cfc51c8aa5"
+    },
+    {
+      "file": "privacy-evidence/fictional-statement.csv",
+      "size_bytes": 127,
+      "sha256": "2f45d6b09de7ac42c747ac6ccb0fa95654966539b67504183c98eac9f4e14aa0"
+    },
+    {
+      "file": "privacy-evidence/final-validation.json",
+      "size_bytes": 5944,
+      "sha256": "dca817b072bc477a9e44ef8918fd8ec911907a3695ef80a33d65425512b8dbc7"
+    },
+    {
+      "file": "privacy-evidence/index.html",
+      "size_bytes": 3441,
+      "sha256": "a2542263bbecbc71fc2c73fa0a26b835625d9e715d9fa147a990a424930c00e3"
+    },
+    {
+      "file": "privacy-evidence/known-limitations.txt",
+      "size_bytes": 1414,
+      "sha256": "bfa318e27d1ccfb54145d3527b6cf1018e6e0f3d53d17e7f1b4a0fb838c12418"
+    },
+    {
+      "file": "privacy-evidence/manifest.json",
+      "size_bytes": 2651,
+      "sha256": "ada192f31897cb698401225aba932af88c9ffcf74c28b385575a0bbaeaba2c66"
+    },
+    {
+      "file": "privacy-evidence/offline-verification-guide.txt",
+      "size_bytes": 431,
+      "sha256": "485219d6e286fab7cda189d672a5b60df25a193124d3511d3c781cbf797e9c04"
+    },
+    {
+      "file": "privacy-evidence/privacy-test-guide.txt",
+      "size_bytes": 977,
+      "sha256": "ac9cac3a474d9285141e56f3f2cc362e62c1d7b8f9948e76865760d7c593af6e"
+    },
+    {
+      "file": "privacy-evidence/privacy-verification.json",
+      "size_bytes": 1407,
+      "sha256": "e1cc5683eb7778abfd09d3786d4169a7c1a2e9b3ccfe96e5cd1757cec75c35c6"
+    },
+    {
+      "file": "privacy-evidence/public-verification-pack.zip",
+      "size_bytes": 109930,
+      "sha256": "0a8aa2d1031d8562f0c09d51110a22533da20bb402b4d9d0e67024595c2deb65"
+    },
+    {
+      "file": "privacy-evidence/release-lineage.json",
+      "size_bytes": 4016,
+      "sha256": "96797e8db4bb34e29447d10c8ff5aa59eafca88e6c887dc5e4c58dfcb6b810e8"
+    },
+    {
+      "file": "privacy-evidence/resource-verification.json",
+      "size_bytes": 5126,
+      "sha256": "0800dc8568af1081278d9b2cbd0d1b5da08b9dd99c3030f33198a6f761309ac6"
+    },
+    {
+      "file": "privacy-evidence/sec1-consolidated-evidence.zip",
+      "size_bytes": 58397,
+      "sha256": "57edc08aeb33d0256be66f36013c90f0bd9494668c61b7e6b2c04f7e00b95b1e"
+    },
+    {
+      "file": "privacy-evidence/sec1-regression-summary.json",
+      "size_bytes": 169235,
+      "sha256": "10a157d2055f6431bf3f8eec908a41a6d2f3156cebb4078dbdfaafe1f09d2d90"
+    },
+    {
+      "file": "privacy-evidence/sec2-validation.json",
+      "size_bytes": 989,
+      "sha256": "c51a8fa29560deb01591fc473b2f69a2b94d6a5b8ffffe56431c2aaeb870986a"
+    },
+    {
+      "file": "privacy-evidence/security-assessment.json",
+      "size_bytes": 2226,
+      "sha256": "799efa6367b8d83acddd438cd65277de5f08723815f946662d4088884a054b3d"
+    },
+    {
+      "file": "privacy-evidence/security-controls.json",
+      "size_bytes": 1261,
+      "sha256": "19678dba2fd7c55b83cd0fcaae91fc3251f4608622890da5ae1deb0aadda673a"
+    },
+    {
+      "file": "privacy-evidence/security-findings-register.json",
+      "size_bytes": 4554,
+      "sha256": "c8d4de4bf911be18fd6fbe810412b52301f99b1fa591cb2d954f2a5ceda9d2f6"
+    },
+    {
+      "file": "privacy-evidence/staging-accessibility-004a.json",
+      "size_bytes": 21049,
+      "sha256": "e918cc5ee59c1ce926566bf2c40edaad551b3232f7ba12404074bbaa44d7370f"
+    },
+    {
+      "file": "privacy-evidence/staging-accessibility.json",
+      "size_bytes": 17701,
+      "sha256": "033264da32a998cde07e64a42cd7a064a3446bcbc69c621a92b9101314e4098f"
+    },
+    {
+      "file": "privacy-evidence/technical-review.txt",
+      "size_bytes": 4712,
+      "sha256": "1941b996e0d572853c6fd0f71ca48193a1a5f1bb34dee52c4b6c3a21fd309e7f"
+    },
+    {
+      "file": "privacy-evidence/technical-verification.json",
+      "size_bytes": 2067,
+      "sha256": "a42cbee672530096ac47a11e205df3ff8e3dc9079271c45a2cde7a6eb1d767b3"
+    },
+    {
+      "file": "privacy-evidence/verification-index.json",
+      "size_bytes": 19551,
+      "sha256": "be296f7b846c93a3fb15a15738ceec917ece17ecb699a54f7ea1365743022dab"
+    },
+    {
+      "file": "robots.txt",
+      "size_bytes": 79,
+      "sha256": "d4e3c30af32ca28680b40d2abfa994a66825112689156c568b7b0b67c976ecba"
+    },
+    {
+      "file": "sitemap.xml",
+      "size_bytes": 3231,
+      "sha256": "5e1c64b4831919140f497706fb2d17c169836499efaec9bb405437f8542579a2"
+    },
+    {
+      "file": "verify.txt",
+      "size_bytes": 593,
+      "sha256": "7e900b759e0db2b2eceefca36800c1398709cc1f8f59fdebc2b45e873b8f88bf"
+    }
+  ]
+}

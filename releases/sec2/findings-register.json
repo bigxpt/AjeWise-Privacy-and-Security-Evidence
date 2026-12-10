@@ -1,0 +1,58 @@
+[
+  {
+    "id": "SAST-0001",
+    "severity": "Medium",
+    "disposition": "False positive recommended",
+    "rationale": "Existing callback assignment",
+    "formal_closure": false
+  },
+  {
+    "id": "SAST-0002",
+    "severity": "Medium",
+    "disposition": "False positive recommended",
+    "rationale": "Fixed capability-test callback",
+    "formal_closure": false
+  },
+  {
+    "id": "SAST-0003",
+    "severity": "Medium",
+    "disposition": "Inapplicable recommended",
+    "rationale": "MessagePort API",
+    "formal_closure": false
+  },
+  {
+    "id": "SAST-0004",
+    "severity": "Medium",
+    "disposition": "Contextual false positive recommended",
+    "rationale": "Empty capability-test message",
+    "formal_closure": false
+  },
+  {
+    "id": "SAST-0005",
+    "severity": "Medium",
+    "disposition": "Residual risk pending acceptance",
+    "rationale": "Self-window scheduler; source/type/prefix checks, no explicit origin check",
+    "formal_closure": false
+  },
+  {
+    "id": "SAST-0006",
+    "severity": "Medium",
+    "disposition": "Inapplicable recommended",
+    "rationale": "MessagePort API",
+    "formal_closure": false
+  },
+  {
+    "id": "IAST-0001",
+    "severity": "Low",
+    "disposition": "False positive recommended",
+    "rationale": "Locally generated Blob URL with protocol/origin checks",
+    "formal_closure": false
+  },
+  {
+    "id": "Prior monthly DOM XSS",
+    "severity": "High",
+    "disposition": "Remediated; not reproduced",
+    "rationale": "Safe DOM rendering and month validation; coverage limited",
+    "formal_closure": false
+  }
+]
