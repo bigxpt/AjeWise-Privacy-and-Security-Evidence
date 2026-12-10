@@ -1,4 +1,65 @@
 # AjeWise Privacy & Security Evidence
+## Current Production Assessment — SEC2 (10 December 2026)
+
+**Public Trial version:** `1.5.20-dev.22-public-ui1-sec2`
+
+**Production:** https://ajewise.bigxpt.workers.dev/
+
+### Current Evidence — Start Here
+
+- [SEC2 Evidence Directory](releases/sec2/)
+- [Security Assessment](releases/sec2/SECURITY-ASSESSMENT.md)
+- [Release Identity](releases/sec2/identity.json)
+- [Security Findings Register](releases/sec2/findings-register.json)
+- [Verification Guide](releases/sec2/VERIFY.md)
+- [Independent AI Review Question](releases/sec2/AI-REVIEW-QUESTION.txt)
+- [Evidence Fingerprints](releases/sec2/SHA256SUMS.txt)
+
+### Verification Results
+
+| Assessment | Result |
+|---|---|
+| Production HTTP verification | 40/40 passed |
+| Browser and privacy acceptance | 28/28 user-confirmed |
+| GitHub evidence fingerprint verification | 25/25 matched |
+| Critical scanner findings | 0 |
+| High scanner findings | 0 |
+| Medium scanner findings | 6 |
+| Low scanner findings | 1 |
+
+### Application Identity
+
+**SHA-256:**
+
+`db85ee066405b0860ad52e71876857c166b805a99faa6a1904eeb61554ee6a41`
+
+**Application size:** 5,439,905 bytes.
+
+### Security and Privacy Assurance
+
+The previous high-rated monthly rendering finding was not reproduced following SEC2 hardening.
+
+The seven remaining scanner findings have recommended technical dispositions. Formal closure, residual risk acceptance and comprehensive software composition analysis remain outstanding.
+
+No financial data transmission was reported during the tested browser workflows. Independent runtime network capture was not supplied.
+
+This repository contains developer-published evidence, not independent security certification. Use fictional or properly anonymised financial records only.
+
+The Full Edition and Standalone Edition are outside the scope of this assessment.
+
+### Previous Releases
+
+- [SEC1 Evidence](releases/sec1/)
+- [Trust3-CSP1 Evidence](releases/trust3-csp1/)
+
+---
+
+## Historical Assessment — 8 December 2026
+
+All material below this heading is historical and does not describe the current SEC2 release. Original evidence and fingerprints are preserved for audit traceability.
+
+
+
 
 **Public Trial v1.5.19 | Production and historical staging evidence | 8 December 2026**
 
