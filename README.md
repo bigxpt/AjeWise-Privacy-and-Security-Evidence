@@ -60,7 +60,6 @@ All material below this heading is historical and does not describe the current 
 
 
 
-
 **Public Trial v1.5.19 | Production and historical staging evidence | 8 December 2026**
 
 This repository is a developer-published evidence mirror for transparent, reproducible review. It is not an independent audit, certification, or claim of absolute security. The Full Edition and Standalone are out of scope. Controlled trial only; no unrestricted confidential-use approval is implied.
