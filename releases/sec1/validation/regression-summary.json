@@ -1,0 +1,21 @@
+{
+  "scope": "In-memory browser with embedded CSP; all external requests blocked. Direct parser calls, default dashboard only; not full UI import or hosted HTTP CSP.",
+  "parser_matches": 6,
+  "party_equal": true,
+  "static": [
+    {
+      "file": "AjeWise_CP15-009_Working_Candidate.zip",
+      "sha256": "3d9ae4898276b766eab39c730f3301adb2fcd6cf717aadd63c9eab2c321d7035",
+      "crc": true,
+      "scripts": 8,
+      "csp_hashes_in_both": true
+    },
+    {
+      "file": "AjeWise_CP15-011D_Source_Candidate.zip",
+      "sha256": "6c03b53a053e16d05af5a3aeea215df31ade50d0649f94656b46873aa7c5c9a1",
+      "crc": true,
+      "scripts": 8,
+      "csp_hashes_in_both": true
+    }
+  ]
+}

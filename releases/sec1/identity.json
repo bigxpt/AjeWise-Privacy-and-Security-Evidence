@@ -1,0 +1,14 @@
+{
+  "version": "1.5.20-dev.21-print-fix-csv1-trust3-csp1-sec1",
+  "local_html_sha256": "8d2af4c4d3120bfbd6ef419849a981865e112f5999728488a32bafbb4e42af21",
+  "local_html_bytes": 5437865,
+  "local_zip_sha256": "357700b2ee923556fee9efe43e4a3a8837fd60ae79d509f709352eecb6b3bdb1",
+  "production": "https://ajewise.bigxpt.workers.dev/",
+  "production_identity": "user-confirmed; not independently retrieved",
+  "all_eight_scripts_match_tested_source": true,
+  "bundled_first_script_sha256": "b395c2057f7ced8e62413429f176f573205c7eaae9691dfca81d436530e8a704",
+  "reports": {
+    "PTK_Report_ajewise.bigxpt.workers.dev_2026-12-10T14-28-49.096Z.pdf": "2bfe77f2ce2bb2c1d93104c5372058a26cc8c93b963aa64eaa113a9a801ae942",
+    "PTK_Report_ajewise.bigxpt.workers.dev_2026-12-10T14-51-27.119Z.pdf": "bd96d36b0e8ad538740c7a5754ba815cefca4d65de1e645924b04e4e1efc70e1"
+  }
+}

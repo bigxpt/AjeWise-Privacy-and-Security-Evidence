@@ -1,0 +1,25 @@
+{
+  "status": "source-only candidate; NOT deployable",
+  "baseline_sha256": "3d9ae4898276b766eab39c730f3301adb2fcd6cf717aadd63c9eab2c321d7035",
+  "candidate_sha256": "6c03b53a053e16d05af5a3aeea215df31ade50d0649f94656b46873aa7c5c9a1",
+  "changed_script_indices": [
+    3
+  ],
+  "checks": [
+    "baseline hash matched",
+    "changed script syntax passed Node --check",
+    "embedded and HTTP CSP hashes replaced",
+    "eight script blocks retained"
+  ],
+  "pending": [
+    "browser and financial regression",
+    "evidence manifests and release documentation rebuild",
+    "dependency assessment",
+    "fresh staging assessment"
+  ],
+  "decisions": [
+    "replace counterparty summary and row HTML insertion with DOM APIs",
+    "validate HTML export Blob URL and revoke in finally",
+    "leave dependency code unchanged"
+  ]
+}

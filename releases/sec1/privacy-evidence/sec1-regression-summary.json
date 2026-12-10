@@ -1,0 +1,3812 @@
+{
+  "source_candidate_sha256": "6c03b53a053e16d05af5a3aeea215df31ade50d0649f94656b46873aa7c5c9a1",
+  "staging_html_sha256": "8d2af4c4d3120bfbd6ef419849a981865e112f5999728488a32bafbb4e42af21",
+  "scope": "Local reports concern source candidate; staging changes disclosure markup only. No new runtime test.",
+  "reports": {
+    "CP15-011E_regression.json": {
+      "static": [
+        {
+          "file": "AjeWise_CP15-009_Working_Candidate.zip",
+          "sha256": "3d9ae4898276b766eab39c730f3301adb2fcd6cf717aadd63c9eab2c321d7035",
+          "crc": true,
+          "scripts": 8,
+          "csp_hashes_in_both": true
+        },
+        {
+          "file": "AjeWise_CP15-011D_Source_Candidate.zip",
+          "sha256": "6c03b53a053e16d05af5a3aeea215df31ade50d0649f94656b46873aa7c5c9a1",
+          "crc": true,
+          "scripts": 8,
+          "csp_hashes_in_both": true
+        }
+      ],
+      "runs": [
+        {
+          "csv100": {
+            "actual": [
+              100,
+              115000,
+              10000,
+              25000
+            ],
+            "expected": [
+              100,
+              115000,
+              10000,
+              25000
+            ],
+            "pass": true
+          },
+          "csv1000": {
+            "actual": [
+              1000,
+              250000,
+              100000,
+              250000
+            ],
+            "expected": [
+              1000,
+              250000,
+              100000,
+              250000
+            ],
+            "pass": true
+          },
+          "csv5000": {
+            "actual": [
+              5000,
+              850000,
+              500000,
+              1250000
+            ],
+            "expected": [
+              5000,
+              850000,
+              500000,
+              1250000
+            ],
+            "pass": true
+          },
+          "xlsx100": {
+            "actual": [
+              100,
+              115000,
+              10000,
+              25000
+            ],
+            "expected": [
+              100,
+              115000,
+              10000,
+              25000
+            ],
+            "pass": true
+          },
+          "xlsx1000": {
+            "actual": [
+              1000,
+              250000,
+              100000,
+              250000
+            ],
+            "expected": [
+              1000,
+              250000,
+              100000,
+              250000
+            ],
+            "pass": true
+          },
+          "xlsx5000": {
+            "actual": [
+              5000,
+              850000,
+              500000,
+              1250000
+            ],
+            "expected": [
+              5000,
+              850000,
+              500000,
+              1250000
+            ],
+            "pass": true
+          },
+          "party": {
+            "all": {
+              "totals": "Incoming payers / credits\u20a680,079,160.441,643 posted creditsOutgoing payees / debits\u20a664,127,260.001,686 posted debitsNet\u20a615,951,900.44Credits less debits",
+              "rows": [
+                [
+                  "CITYLINE DEMO MOBILITY SERVICES",
+                  "1098500000",
+                  "0",
+                  "1098500000",
+                  "CITYLINE MOBILITY SERVICES (DEMO)\u20a610,985,000.0018 postings \u2022 7.62% of chart movementCredit\u20a610,985,000.00Debit\u20a60.00Net (credits less debits): +\u20a610,985,000.00#1"
+                ],
+                [
+                  "DEMO FLEET NOVA SERVICES",
+                  "832000000",
+                  "0",
+                  "832000000",
+                  "NOVA FLEET SERVICES (DEMO)\u20a68,320,000.0019 postings \u2022 5.77% of chart movementCredit\u20a68,320,000.00Debit\u20a60.00Net (credits less debits): +\u20a68,320,000.00#2"
+                ],
+                [
+                  "DELIVERY DELTA DEMO LTD VANS",
+                  "674500000",
+                  "0",
+                  "674500000",
+                  "DELTA DELIVERY VANS LTD (DEMO)\u20a66,745,000.0015 postings \u2022 4.68% of chart movementCredit\u20a66,745,000.00Debit\u20a60.00Net (credits less debits): +\u20a66,745,000.00#3"
+                ],
+                [
+                  "EBUBE ENGINE OIL WHOLESALE",
+                  "0",
+                  "525000000",
+                  "-525000000",
+                  "EBUBE ENGINE OIL WHOLESALE\u20a65,250,000.00111 postings \u2022 3.64% of chart movementCredit\u20a60.00Debit\u20a65,250,000.00Net (credits less debits): \u2212\u20a65,250,000.00#4"
+                ],
+                [
+                  "COMPONENTS GEARBOX LADIPO",
+                  "0",
+                  "488800000",
+                  "-488800000",
+                  "LADIPO GEARBOX COMPONENTS\u20a64,888,000.0088 postings \u2022 3.39% of chart movementCredit\u20a60.00Debit\u20a64,888,000.00Net (credits less debits): \u2212\u20a64,888,000.00#5"
+                ],
+                [
+                  "AUTO MARKET NEW SPARES",
+                  "0",
+                  "428450000",
+                  "-428450000",
+                  "NEW MARKET AUTO SPARES\u20a64,284,500.0071 postings \u2022 2.97% of chart movementCredit\u20a60.00Debit\u20a64,284,500.00Net (credits less debits): \u2212\u20a64,284,500.00#6"
+                ],
+                [
+                  "AKPEKPE SUSPENSION TYRE",
+                  "0",
+                  "404450000",
+                  "-404450000",
+                  "AKPEKPE TYRE & SUSPENSION\u20a64,044,500.00102 postings \u2022 2.80% of chart movementCredit\u20a60.00Debit\u20a64,044,500.00Net (credits less debits): \u2212\u20a64,044,500.00#7"
+                ],
+                [
+                  "AND FILTERS LUBRICANTS OLAMIDE",
+                  "0",
+                  "401700000",
+                  "-401700000",
+                  "OLAMIDE LUBRICANTS AND FILTERS\u20a64,017,000.0095 postings \u2022 2.79% of chart movementCredit\u20a60.00Debit\u20a64,017,000.00Net (credits less debits): \u2212\u20a64,017,000.00#8"
+                ],
+                [
+                  "ENGINE ENTERPRISE MARTINS SPARES",
+                  "0",
+                  "388850000",
+                  "-388850000",
+                  "MARTINS ENGINE SPARES ENTERPRISE\u20a63,888,500.0082 postings \u2022 2.70% of chart movementCredit\u20a60.00Debit\u20a63,888,500.00Net (credits less debits): \u2212\u20a63,888,500.00#9"
+                ],
+                [
+                  "AUTO DEPOT PARTS PRECIOUS",
+                  "0",
+                  "386800000",
+                  "-386800000",
+                  "PRECIOUS AUTO PARTS DEPOT\u20a63,868,000.0074 postings \u2022 2.68% of chart movementCredit\u20a60.00Debit\u20a63,868,000.00Net (credits less debits): \u2212\u20a63,868,000.00#10"
+                ],
+                [
+                  "AUTO DEPOT GOODWILL PARTS",
+                  "0",
+                  "380350000",
+                  "-380350000",
+                  "GOODWILL AUTO PARTS DEPOT\u20a63,803,500.0087 postings \u2022 2.64% of chart movementCredit\u20a60.00Debit\u20a63,803,500.00Net (credits less debits): \u2212\u20a63,803,500.00#11"
+                ],
+                [
+                  "DEMO HIRE LTD VEHICLE WARRI",
+                  "362500000",
+                  "0",
+                  "362500000",
+                  "WARRI VEHICLE HIRE LTD (DEMO)\u20a63,625,000.007 postings \u2022 2.51% of chart movementCredit\u20a63,625,000.00Debit\u20a60.00Net (credits less debits): +\u20a63,625,000.00#12"
+                ],
+                [
+                  "BATTERY HOUSE UKWUANI",
+                  "0",
+                  "348750000",
+                  "-348750000",
+                  "UKWUANI BATTERY HOUSE\u20a63,487,500.0085 postings \u2022 2.42% of chart movementCredit\u20a60.00Debit\u20a63,487,500.00Net (credits less debits): \u2212\u20a63,487,500.00#13"
+                ],
+                [
+                  "AUTO ELECTRICALS MERCY",
+                  "0",
+                  "340500000",
+                  "-340500000",
+                  "MERCY AUTO ELECTRICALS\u20a63,405,000.0085 postings \u2022 2.36% of chart movementCredit\u20a60.00Debit\u20a63,405,000.00Net (credits less debits): \u2212\u20a63,405,000.00#14"
+                ],
+                [
+                  "EMEKA JAPAN PARTS STORE",
+                  "0",
+                  "326800000",
+                  "-326800000",
+                  "EMEKA JAPAN PARTS STORE\u20a63,268,000.0090 postings \u2022 2.27% of chart movementCredit\u20a60.00Debit\u20a63,268,000.00Net (credits less debits): \u2212\u20a63,268,000.00#15"
+                ],
+                [
+                  "AC CAR PARTS UMUOGHENE",
+                  "0",
+                  "305650000",
+                  "-305650000",
+                  "UMUOGHENE CAR AC PARTS\u20a63,056,500.0075 postings \u2022 2.12% of chart movementCredit\u20a60.00Debit\u20a63,056,500.00Net (credits less debits): \u2212\u20a63,056,500.00#16"
+                ],
+                [
+                  "EKENE PARTS RADIATOR",
+                  "0",
+                  "283900000",
+                  "-283900000",
+                  "EKENE RADIATOR PARTS\u20a62,839,000.0081 postings \u2022 1.97% of chart movementCredit\u20a60.00Debit\u20a62,839,000.00Net (credits less debits): \u2212\u20a62,839,000.00#17"
+                ],
+                [
+                  "BEARINGS EMMANUEL MOTOR",
+                  "0",
+                  "266750000",
+                  "-266750000",
+                  "EMMANUEL MOTOR BEARINGS\u20a62,667,500.0084 postings \u2022 1.85% of chart movementCredit\u20a60.00Debit\u20a62,667,500.00Net (credits less debits): \u2212\u20a62,667,500.00#18"
+                ],
+                [
+                  "BRAKE CENTRE NWAFOR PARTS",
+                  "0",
+                  "239000000",
+                  "-239000000",
+                  "NWAFOR BRAKE PARTS CENTRE\u20a62,390,000.0070 postings \u2022 1.66% of chart movementCredit\u20a60.00Debit\u20a62,390,000.00Net (credits less debits): \u2212\u20a62,390,000.00#19"
+                ],
+                [
+                  "IMASUEN VIVIAN",
+                  "194050000",
+                  "0",
+                  "194050000",
+                  "VIVIAN IMASUEN\u20a61,940,500.0041 postings \u2022 1.35% of chart movementCredit\u20a61,940,500.00Debit\u20a60.00Net (credits less debits): +\u20a61,940,500.00#20"
+                ],
+                [
+                  "CASH DEPOSIT",
+                  "193000000",
+                  "0",
+                  "193000000",
+                  "Cash Deposit\u20a61,930,000.0026 postings \u2022 1.34% of chart movementCredit\u20a61,930,000.00Debit\u20a60.00Net (credits less debits): +\u20a61,930,000.00#21"
+                ],
+                [
+                  "KINGSLEY UDO",
+                  "188950000",
+                  "0",
+                  "188950000",
+                  "KINGSLEY UDO\u20a61,889,500.0032 postings \u2022 1.31% of chart movementCredit\u20a61,889,500.00Debit\u20a60.00Net (credits less debits): +\u20a61,889,500.00#22"
+                ],
+                [
+                  "BOLA OYEWOLE",
+                  "188400000",
+                  "0",
+                  "188400000",
+                  "BOLA OYEWOLE\u20a61,884,000.0036 postings \u2022 1.31% of chart movementCredit\u20a61,884,000.00Debit\u20a60.00Net (credits less debits): +\u20a61,884,000.00#23"
+                ],
+                [
+                  "ESTHER OMOROGIE",
+                  "169000000",
+                  "0",
+                  "169000000",
+                  "ESTHER OMOROGIE\u20a61,690,000.0038 postings \u2022 1.17% of chart movementCredit\u20a61,690,000.00Debit\u20a60.00Net (credits less debits): +\u20a61,690,000.00#24"
+                ],
+                [
+                  "BROWN EDE",
+                  "165150000",
+                  "0",
+                  "165150000",
+                  "BROWN EDE\u20a61,651,500.0041 postings \u2022 1.15% of chart movementCredit\u20a61,651,500.00Debit\u20a60.00Net (credits less debits): +\u20a61,651,500.00#25"
+                ],
+                [
+                  "CHRIS OKORO",
+                  "164850000",
+                  "0",
+                  "164850000",
+                  "CHRIS OKORO\u20a61,648,500.0034 postings \u2022 1.14% of chart movementCredit\u20a61,648,500.00Debit\u20a60.00Net (credits less debits): +\u20a61,648,500.00#26"
+                ],
+                [
+                  "MOSES OCHUKO",
+                  "163550000",
+                  "0",
+                  "163550000",
+                  "MOSES OCHUKO\u20a61,635,500.0033 postings \u2022 1.13% of chart movementCredit\u20a61,635,500.00Debit\u20a60.00Net (credits less debits): +\u20a61,635,500.00#27"
+                ],
+                [
+                  "NWOSU OBINNA",
+                  "161250000",
+                  "0",
+                  "161250000",
+                  "OBINNA NWOSU\u20a61,612,500.0041 postings \u2022 1.12% of chart movementCredit\u20a61,612,500.00Debit\u20a60.00Net (credits less debits): +\u20a61,612,500.00#28"
+                ],
+                [
+                  "EZE IFEOMA",
+                  "160300000",
+                  "0",
+                  "160300000",
+                  "IFEOMA EZE\u20a61,603,000.0026 postings \u2022 1.11% of chart movementCredit\u20a61,603,000.00Debit\u20a60.00Net (credits less debits): +\u20a61,603,000.00#29"
+                ],
+                [
+                  "MARTINS UCHE",
+                  "143650000",
+                  "7200000",
+                  "136450000",
+                  "UCHE MARTINS\u20a61,508,500.0037 postings \u2022 1.05% of chart movementCredit\u20a61,436,500.00Debit\u20a672,000.00Net (credits less debits): +\u20a61,364,500.00#30"
+                ],
+                [
+                  "CHINEDU OKAFOR",
+                  "150150000",
+                  "0",
+                  "150150000",
+                  "CHINEDU OKAFOR\u20a61,501,500.0035 postings \u2022 1.04% of chart movementCredit\u20a61,501,500.00Debit\u20a60.00Net (credits less debits): +\u20a61,501,500.00#31"
+                ],
+                [
+                  "SALAMI YEMI",
+                  "147150000",
+                  "0",
+                  "147150000",
+                  "YEMI SALAMI\u20a61,471,500.0036 postings \u2022 1.02% of chart movementCredit\u20a61,471,500.00Debit\u20a60.00Net (credits less debits): +\u20a61,471,500.00#32"
+                ],
+                [
+                  "ENOCH OBI",
+                  "142300000",
+                  "0",
+                  "142300000",
+                  "ENOCH OBI\u20a61,423,000.0035 postings \u2022 0.99% of chart movementCredit\u20a61,423,000.00Debit\u20a60.00Net (credits less debits): +\u20a61,423,000.00#33"
+                ],
+                [
+                  "CHIKA OKERE",
+                  "123200000",
+                  "18400000",
+                  "104800000",
+                  "CHIKA OKERE\u20a61,416,000.0036 postings \u2022 0.98% of chart movementCredit\u20a61,232,000.00Debit\u20a6184,000.00Net (credits less debits): +\u20a61,048,000.00#34"
+                ],
+                [
+                  "EFE OGHENEKARO",
+                  "136900000",
+                  "0",
+                  "136900000",
+                  "EFE OGHENEKARO\u20a61,369,000.0031 postings \u2022 0.95% of chart movementCredit\u20a61,369,000.00Debit\u20a60.00Net (credits less debits): +\u20a61,369,000.00#35"
+                ],
+                [
+                  "AKINDELE FEMI",
+                  "135600000",
+                  "0",
+                  "135600000",
+                  "FEMI AKINDELE\u20a61,356,000.0036 postings \u2022 0.94% of chart movementCredit\u20a61,356,000.00Debit\u20a60.00Net (credits less debits): +\u20a61,356,000.00#36"
+                ],
+                [
+                  "EBI OMONIYI",
+                  "135250000",
+                  "0",
+                  "135250000",
+                  "EBI OMONIYI\u20a61,352,500.0035 postings \u2022 0.94% of chart movementCredit\u20a61,352,500.00Debit\u20a60.00Net (credits less debits): +\u20a61,352,500.00#37"
+                ],
+                [
+                  "IHEANACHO TONY",
+                  "130200000",
+                  "0",
+                  "130200000",
+                  "TONY IHEANACHO\u20a61,302,000.0038 postings \u2022 0.90% of chart movementCredit\u20a61,302,000.00Debit\u20a60.00Net (credits less debits): +\u20a61,302,000.00#38"
+                ],
+                [
+                  "EKE SAMUEL",
+                  "0",
+                  "129700000",
+                  "-129700000",
+                  "SAMUEL EKE\u20a61,297,000.0040 postings \u2022 0.90% of chart movementCredit\u20a60.00Debit\u20a61,297,000.00Net (credits less debits): \u2212\u20a61,297,000.00#39"
+                ],
+                [
+                  "GRACE OJUKWU",
+                  "125050000",
+                  "0",
+                  "125050000",
+                  "GRACE OJUKWU\u20a61,250,500.0032 postings \u2022 0.87% of chart movementCredit\u20a61,250,500.00Debit\u20a60.00Net (credits less debits): +\u20a61,250,500.00#40"
+                ],
+                [
+                  "EBI SANDRA",
+                  "122450000",
+                  "0",
+                  "122450000",
+                  "SANDRA EBI\u20a61,224,500.0030 postings \u2022 0.85% of chart movementCredit\u20a61,224,500.00Debit\u20a60.00Net (credits less debits): +\u20a61,224,500.00#41"
+                ],
+                [
+                  "AMARA NWABUEZE",
+                  "122200000",
+                  "0",
+                  "122200000",
+                  "AMARA NWABUEZE\u20a61,222,000.0041 postings \u2022 0.85% of chart movementCredit\u20a61,222,000.00Debit\u20a60.00Net (credits less debits): +\u20a61,222,000.00#42"
+                ],
+                [
+                  "JOY OGHENETEGA",
+                  "122200000",
+                  "0",
+                  "122200000",
+                  "JOY OGHENETEGA\u20a61,222,000.0024 postings \u2022 0.85% of chart movementCredit\u20a61,222,000.00Debit\u20a60.00Net (credits less debits): +\u20a61,222,000.00#43"
+                ],
+                [
+                  "ALI NNEKA",
+                  "121200000",
+                  "0",
+                  "121200000",
+                  "NNEKA ALI\u20a61,212,000.0030 postings \u2022 0.84% of chart movementCredit\u20a61,212,000.00Debit\u20a60.00Net (credits less debits): +\u20a61,212,000.00#44"
+                ],
+                [
+                  "IGWE OSITA",
+                  "118050000",
+                  "0",
+                  "118050000",
+                  "OSITA IGWE\u20a61,180,500.0034 postings \u2022 0.82% of chart movementCredit\u20a61,180,500.00Debit\u20a60.00Net (credits less debits): +\u20a61,180,500.00#45"
+                ],
+                [
+                  "MICHAEL OTU",
+                  "117550000",
+                  "0",
+                  "117550000",
+                  "MICHAEL OTU\u20a61,175,500.0033 postings \u2022 0.82% of chart movementCredit\u20a61,175,500.00Debit\u20a60.00Net (credits less debits): +\u20a61,175,500.00#46"
+                ],
+                [
+                  "ESTHER OSAHON",
+                  "115500000",
+                  "0",
+                  "115500000",
+                  "ESTHER OSAHON\u20a61,155,000.0034 postings \u2022 0.80% of chart movementCredit\u20a61,155,000.00Debit\u20a60.00Net (credits less debits): +\u20a61,155,000.00#47"
+                ],
+                [
+                  "CHUKWUDI DEMO HOUSEHOLD",
+                  "0",
+                  "115000000",
+                  "-115000000",
+                  "CHUKWUDI HOUSEHOLD (DEMO)\u20a61,150,000.0010 postings \u2022 0.80% of chart movementCredit\u20a60.00Debit\u20a61,150,000.00Net (credits less debits): \u2212\u20a61,150,000.00#48"
+                ],
+                [
+                  "FESTUS IGBOKWE",
+                  "0",
+                  "114000000",
+                  "-114000000",
+                  "FESTUS IGBOKWE\u20a61,140,000.0030 postings \u2022 0.79% of chart movementCredit\u20a60.00Debit\u20a61,140,000.00Net (credits less debits): \u2212\u20a61,140,000.00#49"
+                ],
+                [
+                  "OKOH PETER",
+                  "0",
+                  "109950000",
+                  "-109950000",
+                  "PETER OKOH\u20a61,099,500.0031 postings \u2022 0.76% of chart movementCredit\u20a60.00Debit\u20a61,099,500.00Net (credits less debits): \u2212\u20a61,099,500.00#50"
+                ],
+                [
+                  "ADAOBI ANOSIKE",
+                  "107600000",
+                  "0",
+                  "107600000",
+                  "ADAOBI ANOSIKE\u20a61,076,000.0031 postings \u2022 0.75% of chart movementCredit\u20a61,076,000.00Debit\u20a60.00Net (credits less debits): +\u20a61,076,000.00#51"
+                ],
+                [
+                  "IBRAHIM SADIQ",
+                  "107200000",
+                  "0",
+                  "107200000",
+                  "IBRAHIM SADIQ\u20a61,072,000.0037 postings \u2022 0.74% of chart movementCredit\u20a61,072,000.00Debit\u20a60.00Net (credits less debits): +\u20a61,072,000.00#52"
+                ],
+                [
+                  "IYAMU RITA",
+                  "103950000",
+                  "0",
+                  "103950000",
+                  "RITA IYAMU\u20a61,039,500.0031 postings \u2022 0.72% of chart movementCredit\u20a61,039,500.00Debit\u20a60.00Net (credits less debits): +\u20a61,039,500.00#53"
+                ],
+                [
+                  "EMEKA JOSEPH",
+                  "102050000",
+                  "0",
+                  "102050000",
+                  "JOSEPH EMEKA\u20a61,020,500.0031 postings \u2022 0.71% of chart movementCredit\u20a61,020,500.00Debit\u20a60.00Net (credits less debits): +\u20a61,020,500.00#54"
+                ],
+                [
+                  "AWOTUNDE FUNKE",
+                  "96750000",
+                  "0",
+                  "96750000",
+                  "FUNKE AWOTUNDE\u20a6967,500.0036 postings \u2022 0.67% of chart movementCredit\u20a6967,500.00Debit\u20a60.00Net (credits less debits): +\u20a6967,500.00#55"
+                ],
+                [
+                  "HENRY ODU",
+                  "0",
+                  "95900000",
+                  "-95900000",
+                  "HENRY ODU\u20a6959,000.0025 postings \u2022 0.67% of chart movementCredit\u20a60.00Debit\u20a6959,000.00Net (credits less debits): \u2212\u20a6959,000.00#56"
+                ],
+                [
+                  "EMMANUEL MANAGEMENT PROPERTY",
+                  "0",
+                  "94000000",
+                  "-94000000",
+                  "EMMANUEL PROPERTY MANAGEMENT\u20a6940,000.004 postings \u2022 0.65% of chart movementCredit\u20a60.00Debit\u20a6940,000.00Net (credits less debits): \u2212\u20a6940,000.00#57"
+                ],
+                [
+                  "OKAFOR UGOCHI",
+                  "84000000",
+                  "0",
+                  "84000000",
+                  "UGOCHI OKAFOR\u20a6840,000.0021 postings \u2022 0.58% of chart movementCredit\u20a6840,000.00Debit\u20a60.00Net (credits less debits): +\u20a6840,000.00#58"
+                ],
+                [
+                  "FRANCIS OKE",
+                  "81150000",
+                  "0",
+                  "81150000",
+                  "FRANCIS OKE\u20a6811,500.0025 postings \u2022 0.56% of chart movementCredit\u20a6811,500.00Debit\u20a60.00Net (credits less debits): +\u20a6811,500.00#59"
+                ],
+                [
+                  "AKPO BLESSING",
+                  "77000000",
+                  "0",
+                  "77000000",
+                  "BLESSING AKPO\u20a6770,000.0023 postings \u2022 0.53% of chart movementCredit\u20a6770,000.00Debit\u20a60.00Net (credits less debits): +\u20a6770,000.00#60"
+                ],
+                [
+                  "ADEBOYE PHILIP",
+                  "74950000",
+                  "0",
+                  "74950000",
+                  "PHILIP ADEBOYE\u20a6749,500.0027 postings \u2022 0.52% of chart movementCredit\u20a6749,500.00Debit\u20a60.00Net (credits less debits): +\u20a6749,500.00#61"
+                ],
+                [
+                  "KELVIN OGBONNA",
+                  "73700000",
+                  "0",
+                  "73700000",
+                  "KELVIN OGBONNA\u20a6737,000.0023 postings \u2022 0.51% of chart movementCredit\u20a6737,000.00Debit\u20a60.00Net (credits less debits): +\u20a6737,000.00#62"
+                ],
+                [
+                  "ISAAC ONOME",
+                  "73150000",
+                  "0",
+                  "73150000",
+                  "ISAAC ONOME\u20a6731,500.0021 postings \u2022 0.51% of chart movementCredit\u20a6731,500.00Debit\u20a60.00Net (credits less debits): +\u20a6731,500.00#63"
+                ],
+                [
+                  "ANIGALA OCHUKO",
+                  "72300000",
+                  "0",
+                  "72300000",
+                  "OCHUKO ANIGALA\u20a6723,000.0029 postings \u2022 0.50% of chart movementCredit\u20a6723,000.00Debit\u20a60.00Net (credits less debits): +\u20a6723,000.00#64"
+                ],
+                [
+                  "CASH PETTY WORKSHOP",
+                  "0",
+                  "71150000",
+                  "-71150000",
+                  "WORKSHOP PETTY CASH\u20a6711,500.0065 postings \u2022 0.49% of chart movementCredit\u20a60.00Debit\u20a6711,500.00Net (credits less debits): \u2212\u20a6711,500.00#65"
+                ],
+                [
+                  "AND POWER SHOP UTILITIES",
+                  "0",
+                  "65100000",
+                  "-65100000",
+                  "SHOP POWER AND UTILITIES\u20a6651,000.0019 postings \u2022 0.45% of chart movementCredit\u20a60.00Debit\u20a6651,000.00Net (credits less debits): \u2212\u20a6651,000.00#66"
+                ],
+                [
+                  "FUEL OCHUKO STOP",
+                  "0",
+                  "23400000",
+                  "-23400000",
+                  "OCHUKO FUEL STOP\u20a6234,000.0015 postings \u2022 0.16% of chart movementCredit\u20a60.00Debit\u20a6234,000.00Net (credits less debits): \u2212\u20a6234,000.00#67"
+                ],
+                [
+                  "CREDIT INTEREST OWEALTH",
+                  "20016044",
+                  "0",
+                  "20016044",
+                  "OWealth interest credit\u20a6200,160.44326 postings \u2022 0.14% of chart movementCredit\u20a6200,160.44Debit\u20a60.00Net (credits less debits): +\u20a6200,160.44#68"
+                ],
+                [
+                  "AREA ASSOCIATION MECHANICS",
+                  "0",
+                  "12200000",
+                  "-12200000",
+                  "AREA MECHANICS ASSOCIATION\u20a6122,000.0011 postings \u2022 0.08% of chart movementCredit\u20a60.00Debit\u20a6122,000.00Net (credits less debits): \u2212\u20a6122,000.00#69"
+                ],
+                [
+                  "AND CITY RECOVERY TOW",
+                  "0",
+                  "12150000",
+                  "-12150000",
+                  "CITY TOW AND RECOVERY\u20a6121,500.006 postings \u2022 0.08% of chart movementCredit\u20a60.00Debit\u20a6121,500.00Net (credits less debits): \u2212\u20a6121,500.00#70"
+                ],
+                [
+                  "REVERSAL",
+                  "9500000",
+                  "0",
+                  "9500000",
+                  "Reversal\u20a695,000.001 postings \u2022 0.07% of chart movementCredit\u20a695,000.00Debit\u20a60.00Net (credits less debits): +\u20a695,000.00#71"
+                ],
+                [
+                  "DISPATCH JOSHUA RIDER",
+                  "0",
+                  "5300000",
+                  "-5300000",
+                  "JOSHUA DISPATCH RIDER\u20a653,000.007 postings \u2022 0.04% of chart movementCredit\u20a60.00Debit\u20a653,000.00Net (credits less debits): \u2212\u20a653,000.00#72"
+                ],
+                [
+                  "08090000041",
+                  "0",
+                  "4400000",
+                  "-4400000",
+                  "08090000041\u20a644,000.0018 postings \u2022 0.03% of chart movementCredit\u20a60.00Debit\u20a644,000.00Net (credits less debits): \u2212\u20a644,000.00#73"
+                ],
+                [
+                  "08030000011",
+                  "0",
+                  "4200000",
+                  "-4200000",
+                  "08030000011\u20a642,000.0010 postings \u2022 0.03% of chart movementCredit\u20a60.00Debit\u20a642,000.00Net (credits less debits): \u2212\u20a642,000.00#74"
+                ],
+                [
+                  "08020000022",
+                  "0",
+                  "3820000",
+                  "-3820000",
+                  "08020000022\u20a638,200.0012 postings \u2022 0.03% of chart movementCredit\u20a60.00Debit\u20a638,200.00Net (credits less debits): \u2212\u20a638,200.00#75"
+                ],
+                [
+                  "08020000021",
+                  "0",
+                  "2470000",
+                  "-2470000",
+                  "08020000021\u20a624,700.0011 postings \u2022 0.02% of chart movementCredit\u20a60.00Debit\u20a624,700.00Net (credits less debits): \u2212\u20a624,700.00#76"
+                ],
+                [
+                  "08030000014",
+                  "0",
+                  "2470000",
+                  "-2470000",
+                  "08030000014\u20a624,700.009 postings \u2022 0.02% of chart movementCredit\u20a60.00Debit\u20a624,700.00Net (credits less debits): \u2212\u20a624,700.00#77"
+                ],
+                [
+                  "08030000013",
+                  "0",
+                  "2070000",
+                  "-2070000",
+                  "08030000013\u20a620,700.006 postings \u2022 0.01% of chart movementCredit\u20a60.00Debit\u20a620,700.00Net (credits less debits): \u2212\u20a620,700.00#78"
+                ],
+                [
+                  "08030000012",
+                  "0",
+                  "1400000",
+                  "-1400000",
+                  "08030000012\u20a614,000.005 postings \u2022 0.01% of chart movementCredit\u20a60.00Debit\u20a614,000.00Net (credits less debits): \u2212\u20a614,000.00#79"
+                ],
+                [
+                  "08050000031",
+                  "0",
+                  "1370000",
+                  "-1370000",
+                  "08050000031\u20a613,700.008 postings \u2022 0.01% of chart movementCredit\u20a60.00Debit\u20a613,700.00Net (credits less debits): \u2212\u20a613,700.00#80"
+                ],
+                [
+                  "08050000032",
+                  "0",
+                  "1140000",
+                  "-1140000",
+                  "08050000032\u20a611,400.007 postings \u2022 0.01% of chart movementCredit\u20a60.00Debit\u20a611,400.00Net (credits less debits): \u2212\u20a611,400.00#81"
+                ],
+                [
+                  "FEE TRANSFER",
+                  "0",
+                  "186000",
+                  "-186000",
+                  "Transfer Fee\u20a61,860.0054 postings \u2022 0.00% of chart movementCredit\u20a60.00Debit\u20a61,860.00Net (credits less debits): \u2212\u20a61,860.00#82"
+                ]
+              ]
+            },
+            "in": {
+              "totals": "Incoming payers / credits\u20a680,079,160.441,643 posted creditsOutgoing payees / debits\u20a60.000 posted debitsNet\u20a680,079,160.44Credits less debits",
+              "rows": [
+                [
+                  "CITYLINE DEMO MOBILITY SERVICES",
+                  "1098500000",
+                  "0",
+                  "1098500000",
+                  "CITYLINE MOBILITY SERVICES (DEMO)\u20a610,985,000.0018 postings \u2022 13.72% of chart movementCredit\u20a610,985,000.00#1"
+                ],
+                [
+                  "DEMO FLEET NOVA SERVICES",
+                  "832000000",
+                  "0",
+                  "832000000",
+                  "NOVA FLEET SERVICES (DEMO)\u20a68,320,000.0019 postings \u2022 10.39% of chart movementCredit\u20a68,320,000.00#2"
+                ],
+                [
+                  "DELIVERY DELTA DEMO LTD VANS",
+                  "674500000",
+                  "0",
+                  "674500000",
+                  "DELTA DELIVERY VANS LTD (DEMO)\u20a66,745,000.0015 postings \u2022 8.42% of chart movementCredit\u20a66,745,000.00#3"
+                ],
+                [
+                  "DEMO HIRE LTD VEHICLE WARRI",
+                  "362500000",
+                  "0",
+                  "362500000",
+                  "WARRI VEHICLE HIRE LTD (DEMO)\u20a63,625,000.007 postings \u2022 4.53% of chart movementCredit\u20a63,625,000.00#4"
+                ],
+                [
+                  "IMASUEN VIVIAN",
+                  "194050000",
+                  "0",
+                  "194050000",
+                  "VIVIAN IMASUEN\u20a61,940,500.0041 postings \u2022 2.42% of chart movementCredit\u20a61,940,500.00#5"
+                ],
+                [
+                  "CASH DEPOSIT",
+                  "193000000",
+                  "0",
+                  "193000000",
+                  "Cash Deposit\u20a61,930,000.0026 postings \u2022 2.41% of chart movementCredit\u20a61,930,000.00#6"
+                ],
+                [
+                  "KINGSLEY UDO",
+                  "188950000",
+                  "0",
+                  "188950000",
+                  "KINGSLEY UDO\u20a61,889,500.0032 postings \u2022 2.36% of chart movementCredit\u20a61,889,500.00#7"
+                ],
+                [
+                  "BOLA OYEWOLE",
+                  "188400000",
+                  "0",
+                  "188400000",
+                  "BOLA OYEWOLE\u20a61,884,000.0036 postings \u2022 2.35% of chart movementCredit\u20a61,884,000.00#8"
+                ],
+                [
+                  "ESTHER OMOROGIE",
+                  "169000000",
+                  "0",
+                  "169000000",
+                  "ESTHER OMOROGIE\u20a61,690,000.0038 postings \u2022 2.11% of chart movementCredit\u20a61,690,000.00#9"
+                ],
+                [
+                  "BROWN EDE",
+                  "165150000",
+                  "0",
+                  "165150000",
+                  "BROWN EDE\u20a61,651,500.0041 postings \u2022 2.06% of chart movementCredit\u20a61,651,500.00#10"
+                ],
+                [
+                  "CHRIS OKORO",
+                  "164850000",
+                  "0",
+                  "164850000",
+                  "CHRIS OKORO\u20a61,648,500.0034 postings \u2022 2.06% of chart movementCredit\u20a61,648,500.00#11"
+                ],
+                [
+                  "MOSES OCHUKO",
+                  "163550000",
+                  "0",
+                  "163550000",
+                  "MOSES OCHUKO\u20a61,635,500.0033 postings \u2022 2.04% of chart movementCredit\u20a61,635,500.00#12"
+                ],
+                [
+                  "NWOSU OBINNA",
+                  "161250000",
+                  "0",
+                  "161250000",
+                  "OBINNA NWOSU\u20a61,612,500.0041 postings \u2022 2.01% of chart movementCredit\u20a61,612,500.00#13"
+                ],
+                [
+                  "EZE IFEOMA",
+                  "160300000",
+                  "0",
+                  "160300000",
+                  "IFEOMA EZE\u20a61,603,000.0026 postings \u2022 2.00% of chart movementCredit\u20a61,603,000.00#14"
+                ],
+                [
+                  "CHINEDU OKAFOR",
+                  "150150000",
+                  "0",
+                  "150150000",
+                  "CHINEDU OKAFOR\u20a61,501,500.0035 postings \u2022 1.88% of chart movementCredit\u20a61,501,500.00#15"
+                ],
+                [
+                  "SALAMI YEMI",
+                  "147150000",
+                  "0",
+                  "147150000",
+                  "YEMI SALAMI\u20a61,471,500.0036 postings \u2022 1.84% of chart movementCredit\u20a61,471,500.00#16"
+                ],
+                [
+                  "MARTINS UCHE",
+                  "143650000",
+                  "0",
+                  "143650000",
+                  "UCHE MARTINS\u20a61,436,500.0036 postings \u2022 1.79% of chart movementCredit\u20a61,436,500.00#17"
+                ],
+                [
+                  "ENOCH OBI",
+                  "142300000",
+                  "0",
+                  "142300000",
+                  "ENOCH OBI\u20a61,423,000.0035 postings \u2022 1.78% of chart movementCredit\u20a61,423,000.00#18"
+                ],
+                [
+                  "EFE OGHENEKARO",
+                  "136900000",
+                  "0",
+                  "136900000",
+                  "EFE OGHENEKARO\u20a61,369,000.0031 postings \u2022 1.71% of chart movementCredit\u20a61,369,000.00#19"
+                ],
+                [
+                  "AKINDELE FEMI",
+                  "135600000",
+                  "0",
+                  "135600000",
+                  "FEMI AKINDELE\u20a61,356,000.0036 postings \u2022 1.69% of chart movementCredit\u20a61,356,000.00#20"
+                ],
+                [
+                  "EBI OMONIYI",
+                  "135250000",
+                  "0",
+                  "135250000",
+                  "EBI OMONIYI\u20a61,352,500.0035 postings \u2022 1.69% of chart movementCredit\u20a61,352,500.00#21"
+                ],
+                [
+                  "IHEANACHO TONY",
+                  "130200000",
+                  "0",
+                  "130200000",
+                  "TONY IHEANACHO\u20a61,302,000.0038 postings \u2022 1.63% of chart movementCredit\u20a61,302,000.00#22"
+                ],
+                [
+                  "GRACE OJUKWU",
+                  "125050000",
+                  "0",
+                  "125050000",
+                  "GRACE OJUKWU\u20a61,250,500.0032 postings \u2022 1.56% of chart movementCredit\u20a61,250,500.00#23"
+                ],
+                [
+                  "CHIKA OKERE",
+                  "123200000",
+                  "0",
+                  "123200000",
+                  "CHIKA OKERE\u20a61,232,000.0034 postings \u2022 1.54% of chart movementCredit\u20a61,232,000.00#24"
+                ],
+                [
+                  "EBI SANDRA",
+                  "122450000",
+                  "0",
+                  "122450000",
+                  "SANDRA EBI\u20a61,224,500.0030 postings \u2022 1.53% of chart movementCredit\u20a61,224,500.00#25"
+                ],
+                [
+                  "AMARA NWABUEZE",
+                  "122200000",
+                  "0",
+                  "122200000",
+                  "AMARA NWABUEZE\u20a61,222,000.0041 postings \u2022 1.53% of chart movementCredit\u20a61,222,000.00#26"
+                ],
+                [
+                  "JOY OGHENETEGA",
+                  "122200000",
+                  "0",
+                  "122200000",
+                  "JOY OGHENETEGA\u20a61,222,000.0024 postings \u2022 1.53% of chart movementCredit\u20a61,222,000.00#27"
+                ],
+                [
+                  "ALI NNEKA",
+                  "121200000",
+                  "0",
+                  "121200000",
+                  "NNEKA ALI\u20a61,212,000.0030 postings \u2022 1.51% of chart movementCredit\u20a61,212,000.00#28"
+                ],
+                [
+                  "IGWE OSITA",
+                  "118050000",
+                  "0",
+                  "118050000",
+                  "OSITA IGWE\u20a61,180,500.0034 postings \u2022 1.47% of chart movementCredit\u20a61,180,500.00#29"
+                ],
+                [
+                  "MICHAEL OTU",
+                  "117550000",
+                  "0",
+                  "117550000",
+                  "MICHAEL OTU\u20a61,175,500.0033 postings \u2022 1.47% of chart movementCredit\u20a61,175,500.00#30"
+                ],
+                [
+                  "ESTHER OSAHON",
+                  "115500000",
+                  "0",
+                  "115500000",
+                  "ESTHER OSAHON\u20a61,155,000.0034 postings \u2022 1.44% of chart movementCredit\u20a61,155,000.00#31"
+                ],
+                [
+                  "ADAOBI ANOSIKE",
+                  "107600000",
+                  "0",
+                  "107600000",
+                  "ADAOBI ANOSIKE\u20a61,076,000.0031 postings \u2022 1.34% of chart movementCredit\u20a61,076,000.00#32"
+                ],
+                [
+                  "IBRAHIM SADIQ",
+                  "107200000",
+                  "0",
+                  "107200000",
+                  "IBRAHIM SADIQ\u20a61,072,000.0037 postings \u2022 1.34% of chart movementCredit\u20a61,072,000.00#33"
+                ],
+                [
+                  "IYAMU RITA",
+                  "103950000",
+                  "0",
+                  "103950000",
+                  "RITA IYAMU\u20a61,039,500.0031 postings \u2022 1.30% of chart movementCredit\u20a61,039,500.00#34"
+                ],
+                [
+                  "EMEKA JOSEPH",
+                  "102050000",
+                  "0",
+                  "102050000",
+                  "JOSEPH EMEKA\u20a61,020,500.0031 postings \u2022 1.27% of chart movementCredit\u20a61,020,500.00#35"
+                ],
+                [
+                  "AWOTUNDE FUNKE",
+                  "96750000",
+                  "0",
+                  "96750000",
+                  "FUNKE AWOTUNDE\u20a6967,500.0036 postings \u2022 1.21% of chart movementCredit\u20a6967,500.00#36"
+                ],
+                [
+                  "OKAFOR UGOCHI",
+                  "84000000",
+                  "0",
+                  "84000000",
+                  "UGOCHI OKAFOR\u20a6840,000.0021 postings \u2022 1.05% of chart movementCredit\u20a6840,000.00#37"
+                ],
+                [
+                  "FRANCIS OKE",
+                  "81150000",
+                  "0",
+                  "81150000",
+                  "FRANCIS OKE\u20a6811,500.0025 postings \u2022 1.01% of chart movementCredit\u20a6811,500.00#38"
+                ],
+                [
+                  "AKPO BLESSING",
+                  "77000000",
+                  "0",
+                  "77000000",
+                  "BLESSING AKPO\u20a6770,000.0023 postings \u2022 0.96% of chart movementCredit\u20a6770,000.00#39"
+                ],
+                [
+                  "ADEBOYE PHILIP",
+                  "74950000",
+                  "0",
+                  "74950000",
+                  "PHILIP ADEBOYE\u20a6749,500.0027 postings \u2022 0.94% of chart movementCredit\u20a6749,500.00#40"
+                ],
+                [
+                  "KELVIN OGBONNA",
+                  "73700000",
+                  "0",
+                  "73700000",
+                  "KELVIN OGBONNA\u20a6737,000.0023 postings \u2022 0.92% of chart movementCredit\u20a6737,000.00#41"
+                ],
+                [
+                  "ISAAC ONOME",
+                  "73150000",
+                  "0",
+                  "73150000",
+                  "ISAAC ONOME\u20a6731,500.0021 postings \u2022 0.91% of chart movementCredit\u20a6731,500.00#42"
+                ],
+                [
+                  "ANIGALA OCHUKO",
+                  "72300000",
+                  "0",
+                  "72300000",
+                  "OCHUKO ANIGALA\u20a6723,000.0029 postings \u2022 0.90% of chart movementCredit\u20a6723,000.00#43"
+                ],
+                [
+                  "CREDIT INTEREST OWEALTH",
+                  "20016044",
+                  "0",
+                  "20016044",
+                  "OWealth interest credit\u20a6200,160.44326 postings \u2022 0.25% of chart movementCredit\u20a6200,160.44#44"
+                ],
+                [
+                  "REVERSAL",
+                  "9500000",
+                  "0",
+                  "9500000",
+                  "Reversal\u20a695,000.001 postings \u2022 0.12% of chart movementCredit\u20a695,000.00#45"
+                ]
+              ]
+            },
+            "out": {
+              "totals": "Incoming payers / credits\u20a60.000 posted creditsOutgoing payees / debits\u20a664,127,260.001,686 posted debitsNet\u20a6-64,127,260.00Credits less debits",
+              "rows": [
+                [
+                  "EBUBE ENGINE OIL WHOLESALE",
+                  "0",
+                  "525000000",
+                  "-525000000",
+                  "EBUBE ENGINE OIL WHOLESALE\u20a65,250,000.00111 postings \u2022 8.19% of chart movementDebit\u20a65,250,000.00#1"
+                ],
+                [
+                  "COMPONENTS GEARBOX LADIPO",
+                  "0",
+                  "488800000",
+                  "-488800000",
+                  "LADIPO GEARBOX COMPONENTS\u20a64,888,000.0088 postings \u2022 7.62% of chart movementDebit\u20a64,888,000.00#2"
+                ],
+                [
+                  "AUTO MARKET NEW SPARES",
+                  "0",
+                  "428450000",
+                  "-428450000",
+                  "NEW MARKET AUTO SPARES\u20a64,284,500.0071 postings \u2022 6.68% of chart movementDebit\u20a64,284,500.00#3"
+                ],
+                [
+                  "AKPEKPE SUSPENSION TYRE",
+                  "0",
+                  "404450000",
+                  "-404450000",
+                  "AKPEKPE TYRE & SUSPENSION\u20a64,044,500.00102 postings \u2022 6.31% of chart movementDebit\u20a64,044,500.00#4"
+                ],
+                [
+                  "AND FILTERS LUBRICANTS OLAMIDE",
+                  "0",
+                  "401700000",
+                  "-401700000",
+                  "OLAMIDE LUBRICANTS AND FILTERS\u20a64,017,000.0095 postings \u2022 6.26% of chart movementDebit\u20a64,017,000.00#5"
+                ],
+                [
+                  "ENGINE ENTERPRISE MARTINS SPARES",
+                  "0",
+                  "388850000",
+                  "-388850000",
+                  "MARTINS ENGINE SPARES ENTERPRISE\u20a63,888,500.0082 postings \u2022 6.06% of chart movementDebit\u20a63,888,500.00#6"
+                ],
+                [
+                  "AUTO DEPOT PARTS PRECIOUS",
+                  "0",
+                  "386800000",
+                  "-386800000",
+                  "PRECIOUS AUTO PARTS DEPOT\u20a63,868,000.0074 postings \u2022 6.03% of chart movementDebit\u20a63,868,000.00#7"
+                ],
+                [
+                  "AUTO DEPOT GOODWILL PARTS",
+                  "0",
+                  "380350000",
+                  "-380350000",
+                  "GOODWILL AUTO PARTS DEPOT\u20a63,803,500.0087 postings \u2022 5.93% of chart movementDebit\u20a63,803,500.00#8"
+                ],
+                [
+                  "BATTERY HOUSE UKWUANI",
+                  "0",
+                  "348750000",
+                  "-348750000",
+                  "UKWUANI BATTERY HOUSE\u20a63,487,500.0085 postings \u2022 5.44% of chart movementDebit\u20a63,487,500.00#9"
+                ],
+                [
+                  "AUTO ELECTRICALS MERCY",
+                  "0",
+                  "340500000",
+                  "-340500000",
+                  "MERCY AUTO ELECTRICALS\u20a63,405,000.0085 postings \u2022 5.31% of chart movementDebit\u20a63,405,000.00#10"
+                ],
+                [
+                  "EMEKA JAPAN PARTS STORE",
+                  "0",
+                  "326800000",
+                  "-326800000",
+                  "EMEKA JAPAN PARTS STORE\u20a63,268,000.0090 postings \u2022 5.10% of chart movementDebit\u20a63,268,000.00#11"
+                ],
+                [
+                  "AC CAR PARTS UMUOGHENE",
+                  "0",
+                  "305650000",
+                  "-305650000",
+                  "UMUOGHENE CAR AC PARTS\u20a63,056,500.0075 postings \u2022 4.77% of chart movementDebit\u20a63,056,500.00#12"
+                ],
+                [
+                  "EKENE PARTS RADIATOR",
+                  "0",
+                  "283900000",
+                  "-283900000",
+                  "EKENE RADIATOR PARTS\u20a62,839,000.0081 postings \u2022 4.43% of chart movementDebit\u20a62,839,000.00#13"
+                ],
+                [
+                  "BEARINGS EMMANUEL MOTOR",
+                  "0",
+                  "266750000",
+                  "-266750000",
+                  "EMMANUEL MOTOR BEARINGS\u20a62,667,500.0084 postings \u2022 4.16% of chart movementDebit\u20a62,667,500.00#14"
+                ],
+                [
+                  "BRAKE CENTRE NWAFOR PARTS",
+                  "0",
+                  "239000000",
+                  "-239000000",
+                  "NWAFOR BRAKE PARTS CENTRE\u20a62,390,000.0070 postings \u2022 3.73% of chart movementDebit\u20a62,390,000.00#15"
+                ],
+                [
+                  "EKE SAMUEL",
+                  "0",
+                  "129700000",
+                  "-129700000",
+                  "SAMUEL EKE\u20a61,297,000.0040 postings \u2022 2.02% of chart movementDebit\u20a61,297,000.00#16"
+                ],
+                [
+                  "CHUKWUDI DEMO HOUSEHOLD",
+                  "0",
+                  "115000000",
+                  "-115000000",
+                  "CHUKWUDI HOUSEHOLD (DEMO)\u20a61,150,000.0010 postings \u2022 1.79% of chart movementDebit\u20a61,150,000.00#17"
+                ],
+                [
+                  "FESTUS IGBOKWE",
+                  "0",
+                  "114000000",
+                  "-114000000",
+                  "FESTUS IGBOKWE\u20a61,140,000.0030 postings \u2022 1.78% of chart movementDebit\u20a61,140,000.00#18"
+                ],
+                [
+                  "OKOH PETER",
+                  "0",
+                  "109950000",
+                  "-109950000",
+                  "PETER OKOH\u20a61,099,500.0031 postings \u2022 1.71% of chart movementDebit\u20a61,099,500.00#19"
+                ],
+                [
+                  "HENRY ODU",
+                  "0",
+                  "95900000",
+                  "-95900000",
+                  "HENRY ODU\u20a6959,000.0025 postings \u2022 1.50% of chart movementDebit\u20a6959,000.00#20"
+                ],
+                [
+                  "EMMANUEL MANAGEMENT PROPERTY",
+                  "0",
+                  "94000000",
+                  "-94000000",
+                  "EMMANUEL PROPERTY MANAGEMENT\u20a6940,000.004 postings \u2022 1.47% of chart movementDebit\u20a6940,000.00#21"
+                ],
+                [
+                  "CASH PETTY WORKSHOP",
+                  "0",
+                  "71150000",
+                  "-71150000",
+                  "WORKSHOP PETTY CASH\u20a6711,500.0065 postings \u2022 1.11% of chart movementDebit\u20a6711,500.00#22"
+                ],
+                [
+                  "AND POWER SHOP UTILITIES",
+                  "0",
+                  "65100000",
+                  "-65100000",
+                  "SHOP POWER AND UTILITIES\u20a6651,000.0019 postings \u2022 1.02% of chart movementDebit\u20a6651,000.00#23"
+                ],
+                [
+                  "FUEL OCHUKO STOP",
+                  "0",
+                  "23400000",
+                  "-23400000",
+                  "OCHUKO FUEL STOP\u20a6234,000.0015 postings \u2022 0.36% of chart movementDebit\u20a6234,000.00#24"
+                ],
+                [
+                  "CHIKA OKERE",
+                  "0",
+                  "18400000",
+                  "-18400000",
+                  "CHIKA OKERE\u20a6184,000.002 postings \u2022 0.29% of chart movementDebit\u20a6184,000.00#25"
+                ],
+                [
+                  "AREA ASSOCIATION MECHANICS",
+                  "0",
+                  "12200000",
+                  "-12200000",
+                  "AREA MECHANICS ASSOCIATION\u20a6122,000.0011 postings \u2022 0.19% of chart movementDebit\u20a6122,000.00#26"
+                ],
+                [
+                  "AND CITY RECOVERY TOW",
+                  "0",
+                  "12150000",
+                  "-12150000",
+                  "CITY TOW AND RECOVERY\u20a6121,500.006 postings \u2022 0.19% of chart movementDebit\u20a6121,500.00#27"
+                ],
+                [
+                  "MARTINS UCHE",
+                  "0",
+                  "7200000",
+                  "-7200000",
+                  "UCHE MARTINS\u20a672,000.001 postings \u2022 0.11% of chart movementDebit\u20a672,000.00#28"
+                ],
+                [
+                  "DISPATCH JOSHUA RIDER",
+                  "0",
+                  "5300000",
+                  "-5300000",
+                  "JOSHUA DISPATCH RIDER\u20a653,000.007 postings \u2022 0.08% of chart movementDebit\u20a653,000.00#29"
+                ],
+                [
+                  "08090000041",
+                  "0",
+                  "4400000",
+                  "-4400000",
+                  "08090000041\u20a644,000.0018 postings \u2022 0.07% of chart movementDebit\u20a644,000.00#30"
+                ],
+                [
+                  "08030000011",
+                  "0",
+                  "4200000",
+                  "-4200000",
+                  "08030000011\u20a642,000.0010 postings \u2022 0.07% of chart movementDebit\u20a642,000.00#31"
+                ],
+                [
+                  "08020000022",
+                  "0",
+                  "3820000",
+                  "-3820000",
+                  "08020000022\u20a638,200.0012 postings \u2022 0.06% of chart movementDebit\u20a638,200.00#32"
+                ],
+                [
+                  "08020000021",
+                  "0",
+                  "2470000",
+                  "-2470000",
+                  "08020000021\u20a624,700.0011 postings \u2022 0.04% of chart movementDebit\u20a624,700.00#33"
+                ],
+                [
+                  "08030000014",
+                  "0",
+                  "2470000",
+                  "-2470000",
+                  "08030000014\u20a624,700.009 postings \u2022 0.04% of chart movementDebit\u20a624,700.00#34"
+                ],
+                [
+                  "08030000013",
+                  "0",
+                  "2070000",
+                  "-2070000",
+                  "08030000013\u20a620,700.006 postings \u2022 0.03% of chart movementDebit\u20a620,700.00#35"
+                ],
+                [
+                  "08030000012",
+                  "0",
+                  "1400000",
+                  "-1400000",
+                  "08030000012\u20a614,000.005 postings \u2022 0.02% of chart movementDebit\u20a614,000.00#36"
+                ],
+                [
+                  "08050000031",
+                  "0",
+                  "1370000",
+                  "-1370000",
+                  "08050000031\u20a613,700.008 postings \u2022 0.02% of chart movementDebit\u20a613,700.00#37"
+                ],
+                [
+                  "08050000032",
+                  "0",
+                  "1140000",
+                  "-1140000",
+                  "08050000032\u20a611,400.007 postings \u2022 0.02% of chart movementDebit\u20a611,400.00#38"
+                ],
+                [
+                  "FEE TRANSFER",
+                  "0",
+                  "186000",
+                  "-186000",
+                  "Transfer Fee\u20a61,860.0054 postings \u2022 0.00% of chart movementDebit\u20a61,860.00#39"
+                ]
+              ]
+            },
+            "net": {
+              "totals": "Incoming payers / credits\u20a680,079,160.441,643 posted creditsOutgoing payees / debits\u20a664,127,260.001,686 posted debitsNet\u20a615,951,900.44Credits less debits",
+              "rows": [
+                [
+                  "CITYLINE DEMO MOBILITY SERVICES",
+                  "1098500000",
+                  "0",
+                  "1098500000",
+                  "CITYLINE MOBILITY SERVICES (DEMO)+\u20a610,985,000.0018 postings \u2022 7.64% of absolute net movementNet+\u20a610.98mCredits \u20a610,985,000.00 \u00b7 Debits \u20a60.00#1"
+                ],
+                [
+                  "DEMO FLEET NOVA SERVICES",
+                  "832000000",
+                  "0",
+                  "832000000",
+                  "NOVA FLEET SERVICES (DEMO)+\u20a68,320,000.0019 postings \u2022 5.79% of absolute net movementNet+\u20a68.32mCredits \u20a68,320,000.00 \u00b7 Debits \u20a60.00#2"
+                ],
+                [
+                  "DELIVERY DELTA DEMO LTD VANS",
+                  "674500000",
+                  "0",
+                  "674500000",
+                  "DELTA DELIVERY VANS LTD (DEMO)+\u20a66,745,000.0015 postings \u2022 4.69% of absolute net movementNet+\u20a66.75mCredits \u20a66,745,000.00 \u00b7 Debits \u20a60.00#3"
+                ],
+                [
+                  "EBUBE ENGINE OIL WHOLESALE",
+                  "0",
+                  "525000000",
+                  "-525000000",
+                  "EBUBE ENGINE OIL WHOLESALE\u2212\u20a65,250,000.00111 postings \u2022 3.65% of absolute net movementNet\u2212\u20a65.25mCredits \u20a60.00 \u00b7 Debits \u20a65,250,000.00#4"
+                ],
+                [
+                  "COMPONENTS GEARBOX LADIPO",
+                  "0",
+                  "488800000",
+                  "-488800000",
+                  "LADIPO GEARBOX COMPONENTS\u2212\u20a64,888,000.0088 postings \u2022 3.40% of absolute net movementNet\u2212\u20a64.89mCredits \u20a60.00 \u00b7 Debits \u20a64,888,000.00#5"
+                ],
+                [
+                  "AUTO MARKET NEW SPARES",
+                  "0",
+                  "428450000",
+                  "-428450000",
+                  "NEW MARKET AUTO SPARES\u2212\u20a64,284,500.0071 postings \u2022 2.98% of absolute net movementNet\u2212\u20a64.28mCredits \u20a60.00 \u00b7 Debits \u20a64,284,500.00#6"
+                ],
+                [
+                  "AKPEKPE SUSPENSION TYRE",
+                  "0",
+                  "404450000",
+                  "-404450000",
+                  "AKPEKPE TYRE & SUSPENSION\u2212\u20a64,044,500.00102 postings \u2022 2.81% of absolute net movementNet\u2212\u20a64.04mCredits \u20a60.00 \u00b7 Debits \u20a64,044,500.00#7"
+                ],
+                [
+                  "AND FILTERS LUBRICANTS OLAMIDE",
+                  "0",
+                  "401700000",
+                  "-401700000",
+                  "OLAMIDE LUBRICANTS AND FILTERS\u2212\u20a64,017,000.0095 postings \u2022 2.80% of absolute net movementNet\u2212\u20a64.02mCredits \u20a60.00 \u00b7 Debits \u20a64,017,000.00#8"
+                ],
+                [
+                  "ENGINE ENTERPRISE MARTINS SPARES",
+                  "0",
+                  "388850000",
+                  "-388850000",
+                  "MARTINS ENGINE SPARES ENTERPRISE\u2212\u20a63,888,500.0082 postings \u2022 2.71% of absolute net movementNet\u2212\u20a63.89mCredits \u20a60.00 \u00b7 Debits \u20a63,888,500.00#9"
+                ],
+                [
+                  "AUTO DEPOT PARTS PRECIOUS",
+                  "0",
+                  "386800000",
+                  "-386800000",
+                  "PRECIOUS AUTO PARTS DEPOT\u2212\u20a63,868,000.0074 postings \u2022 2.69% of absolute net movementNet\u2212\u20a63.87mCredits \u20a60.00 \u00b7 Debits \u20a63,868,000.00#10"
+                ],
+                [
+                  "AUTO DEPOT GOODWILL PARTS",
+                  "0",
+                  "380350000",
+                  "-380350000",
+                  "GOODWILL AUTO PARTS DEPOT\u2212\u20a63,803,500.0087 postings \u2022 2.65% of absolute net movementNet\u2212\u20a63.80mCredits \u20a60.00 \u00b7 Debits \u20a63,803,500.00#11"
+                ],
+                [
+                  "DEMO HIRE LTD VEHICLE WARRI",
+                  "362500000",
+                  "0",
+                  "362500000",
+                  "WARRI VEHICLE HIRE LTD (DEMO)+\u20a63,625,000.007 postings \u2022 2.52% of absolute net movementNet+\u20a63.63mCredits \u20a63,625,000.00 \u00b7 Debits \u20a60.00#12"
+                ],
+                [
+                  "BATTERY HOUSE UKWUANI",
+                  "0",
+                  "348750000",
+                  "-348750000",
+                  "UKWUANI BATTERY HOUSE\u2212\u20a63,487,500.0085 postings \u2022 2.43% of absolute net movementNet\u2212\u20a63.49mCredits \u20a60.00 \u00b7 Debits \u20a63,487,500.00#13"
+                ],
+                [
+                  "AUTO ELECTRICALS MERCY",
+                  "0",
+                  "340500000",
+                  "-340500000",
+                  "MERCY AUTO ELECTRICALS\u2212\u20a63,405,000.0085 postings \u2022 2.37% of absolute net movementNet\u2212\u20a63.40mCredits \u20a60.00 \u00b7 Debits \u20a63,405,000.00#14"
+                ],
+                [
+                  "EMEKA JAPAN PARTS STORE",
+                  "0",
+                  "326800000",
+                  "-326800000",
+                  "EMEKA JAPAN PARTS STORE\u2212\u20a63,268,000.0090 postings \u2022 2.27% of absolute net movementNet\u2212\u20a63.27mCredits \u20a60.00 \u00b7 Debits \u20a63,268,000.00#15"
+                ],
+                [
+                  "AC CAR PARTS UMUOGHENE",
+                  "0",
+                  "305650000",
+                  "-305650000",
+                  "UMUOGHENE CAR AC PARTS\u2212\u20a63,056,500.0075 postings \u2022 2.13% of absolute net movementNet\u2212\u20a63.06mCredits \u20a60.00 \u00b7 Debits \u20a63,056,500.00#16"
+                ],
+                [
+                  "EKENE PARTS RADIATOR",
+                  "0",
+                  "283900000",
+                  "-283900000",
+                  "EKENE RADIATOR PARTS\u2212\u20a62,839,000.0081 postings \u2022 1.98% of absolute net movementNet\u2212\u20a62.84mCredits \u20a60.00 \u00b7 Debits \u20a62,839,000.00#17"
+                ],
+                [
+                  "BEARINGS EMMANUEL MOTOR",
+                  "0",
+                  "266750000",
+                  "-266750000",
+                  "EMMANUEL MOTOR BEARINGS\u2212\u20a62,667,500.0084 postings \u2022 1.86% of absolute net movementNet\u2212\u20a62.67mCredits \u20a60.00 \u00b7 Debits \u20a62,667,500.00#18"
+                ],
+                [
+                  "BRAKE CENTRE NWAFOR PARTS",
+                  "0",
+                  "239000000",
+                  "-239000000",
+                  "NWAFOR BRAKE PARTS CENTRE\u2212\u20a62,390,000.0070 postings \u2022 1.66% of absolute net movementNet\u2212\u20a62.39mCredits \u20a60.00 \u00b7 Debits \u20a62,390,000.00#19"
+                ],
+                [
+                  "IMASUEN VIVIAN",
+                  "194050000",
+                  "0",
+                  "194050000",
+                  "VIVIAN IMASUEN+\u20a61,940,500.0041 postings \u2022 1.35% of absolute net movementNet+\u20a61.94mCredits \u20a61,940,500.00 \u00b7 Debits \u20a60.00#20"
+                ],
+                [
+                  "CASH DEPOSIT",
+                  "193000000",
+                  "0",
+                  "193000000",
+                  "Cash Deposit+\u20a61,930,000.0026 postings \u2022 1.34% of absolute net movementNet+\u20a61.93mCredits \u20a61,930,000.00 \u00b7 Debits \u20a60.00#21"
+                ],
+                [
+                  "KINGSLEY UDO",
+                  "188950000",
+                  "0",
+                  "188950000",
+                  "KINGSLEY UDO+\u20a61,889,500.0032 postings \u2022 1.31% of absolute net movementNet+\u20a61.89mCredits \u20a61,889,500.00 \u00b7 Debits \u20a60.00#22"
+                ],
+                [
+                  "BOLA OYEWOLE",
+                  "188400000",
+                  "0",
+                  "188400000",
+                  "BOLA OYEWOLE+\u20a61,884,000.0036 postings \u2022 1.31% of absolute net movementNet+\u20a61.88mCredits \u20a61,884,000.00 \u00b7 Debits \u20a60.00#23"
+                ],
+                [
+                  "ESTHER OMOROGIE",
+                  "169000000",
+                  "0",
+                  "169000000",
+                  "ESTHER OMOROGIE+\u20a61,690,000.0038 postings \u2022 1.18% of absolute net movementNet+\u20a61.69mCredits \u20a61,690,000.00 \u00b7 Debits \u20a60.00#24"
+                ],
+                [
+                  "BROWN EDE",
+                  "165150000",
+                  "0",
+                  "165150000",
+                  "BROWN EDE+\u20a61,651,500.0041 postings \u2022 1.15% of absolute net movementNet+\u20a61.65mCredits \u20a61,651,500.00 \u00b7 Debits \u20a60.00#25"
+                ],
+                [
+                  "CHRIS OKORO",
+                  "164850000",
+                  "0",
+                  "164850000",
+                  "CHRIS OKORO+\u20a61,648,500.0034 postings \u2022 1.15% of absolute net movementNet+\u20a61.65mCredits \u20a61,648,500.00 \u00b7 Debits \u20a60.00#26"
+                ],
+                [
+                  "MOSES OCHUKO",
+                  "163550000",
+                  "0",
+                  "163550000",
+                  "MOSES OCHUKO+\u20a61,635,500.0033 postings \u2022 1.14% of absolute net movementNet+\u20a61.64mCredits \u20a61,635,500.00 \u00b7 Debits \u20a60.00#27"
+                ],
+                [
+                  "NWOSU OBINNA",
+                  "161250000",
+                  "0",
+                  "161250000",
+                  "OBINNA NWOSU+\u20a61,612,500.0041 postings \u2022 1.12% of absolute net movementNet+\u20a61.61mCredits \u20a61,612,500.00 \u00b7 Debits \u20a60.00#28"
+                ],
+                [
+                  "EZE IFEOMA",
+                  "160300000",
+                  "0",
+                  "160300000",
+                  "IFEOMA EZE+\u20a61,603,000.0026 postings \u2022 1.12% of absolute net movementNet+\u20a61.60mCredits \u20a61,603,000.00 \u00b7 Debits \u20a60.00#29"
+                ],
+                [
+                  "CHINEDU OKAFOR",
+                  "150150000",
+                  "0",
+                  "150150000",
+                  "CHINEDU OKAFOR+\u20a61,501,500.0035 postings \u2022 1.04% of absolute net movementNet+\u20a61.50mCredits \u20a61,501,500.00 \u00b7 Debits \u20a60.00#30"
+                ],
+                [
+                  "SALAMI YEMI",
+                  "147150000",
+                  "0",
+                  "147150000",
+                  "YEMI SALAMI+\u20a61,471,500.0036 postings \u2022 1.02% of absolute net movementNet+\u20a61.47mCredits \u20a61,471,500.00 \u00b7 Debits \u20a60.00#31"
+                ],
+                [
+                  "ENOCH OBI",
+                  "142300000",
+                  "0",
+                  "142300000",
+                  "ENOCH OBI+\u20a61,423,000.0035 postings \u2022 0.99% of absolute net movementNet+\u20a61.42mCredits \u20a61,423,000.00 \u00b7 Debits \u20a60.00#32"
+                ],
+                [
+                  "EFE OGHENEKARO",
+                  "136900000",
+                  "0",
+                  "136900000",
+                  "EFE OGHENEKARO+\u20a61,369,000.0031 postings \u2022 0.95% of absolute net movementNet+\u20a61.37mCredits \u20a61,369,000.00 \u00b7 Debits \u20a60.00#33"
+                ],
+                [
+                  "MARTINS UCHE",
+                  "143650000",
+                  "7200000",
+                  "136450000",
+                  "UCHE MARTINS+\u20a61,364,500.0037 postings \u2022 0.95% of absolute net movementNet+\u20a61.36mCredits \u20a61,436,500.00 \u00b7 Debits \u20a672,000.00#34"
+                ],
+                [
+                  "AKINDELE FEMI",
+                  "135600000",
+                  "0",
+                  "135600000",
+                  "FEMI AKINDELE+\u20a61,356,000.0036 postings \u2022 0.94% of absolute net movementNet+\u20a61.36mCredits \u20a61,356,000.00 \u00b7 Debits \u20a60.00#35"
+                ],
+                [
+                  "EBI OMONIYI",
+                  "135250000",
+                  "0",
+                  "135250000",
+                  "EBI OMONIYI+\u20a61,352,500.0035 postings \u2022 0.94% of absolute net movementNet+\u20a61.35mCredits \u20a61,352,500.00 \u00b7 Debits \u20a60.00#36"
+                ],
+                [
+                  "IHEANACHO TONY",
+                  "130200000",
+                  "0",
+                  "130200000",
+                  "TONY IHEANACHO+\u20a61,302,000.0038 postings \u2022 0.91% of absolute net movementNet+\u20a61.30mCredits \u20a61,302,000.00 \u00b7 Debits \u20a60.00#37"
+                ],
+                [
+                  "EKE SAMUEL",
+                  "0",
+                  "129700000",
+                  "-129700000",
+                  "SAMUEL EKE\u2212\u20a61,297,000.0040 postings \u2022 0.90% of absolute net movementNet\u2212\u20a61.30mCredits \u20a60.00 \u00b7 Debits \u20a61,297,000.00#38"
+                ],
+                [
+                  "GRACE OJUKWU",
+                  "125050000",
+                  "0",
+                  "125050000",
+                  "GRACE OJUKWU+\u20a61,250,500.0032 postings \u2022 0.87% of absolute net movementNet+\u20a61.25mCredits \u20a61,250,500.00 \u00b7 Debits \u20a60.00#39"
+                ],
+                [
+                  "EBI SANDRA",
+                  "122450000",
+                  "0",
+                  "122450000",
+                  "SANDRA EBI+\u20a61,224,500.0030 postings \u2022 0.85% of absolute net movementNet+\u20a61.22mCredits \u20a61,224,500.00 \u00b7 Debits \u20a60.00#40"
+                ],
+                [
+                  "AMARA NWABUEZE",
+                  "122200000",
+                  "0",
+                  "122200000",
+                  "AMARA NWABUEZE+\u20a61,222,000.0041 postings \u2022 0.85% of absolute net movementNet+\u20a61.22mCredits \u20a61,222,000.00 \u00b7 Debits \u20a60.00#41"
+                ],
+                [
+                  "JOY OGHENETEGA",
+                  "122200000",
+                  "0",
+                  "122200000",
+                  "JOY OGHENETEGA+\u20a61,222,000.0024 postings \u2022 0.85% of absolute net movementNet+\u20a61.22mCredits \u20a61,222,000.00 \u00b7 Debits \u20a60.00#42"
+                ],
+                [
+                  "ALI NNEKA",
+                  "121200000",
+                  "0",
+                  "121200000",
+                  "NNEKA ALI+\u20a61,212,000.0030 postings \u2022 0.84% of absolute net movementNet+\u20a61.21mCredits \u20a61,212,000.00 \u00b7 Debits \u20a60.00#43"
+                ],
+                [
+                  "IGWE OSITA",
+                  "118050000",
+                  "0",
+                  "118050000",
+                  "OSITA IGWE+\u20a61,180,500.0034 postings \u2022 0.82% of absolute net movementNet+\u20a61.18mCredits \u20a61,180,500.00 \u00b7 Debits \u20a60.00#44"
+                ],
+                [
+                  "MICHAEL OTU",
+                  "117550000",
+                  "0",
+                  "117550000",
+                  "MICHAEL OTU+\u20a61,175,500.0033 postings \u2022 0.82% of absolute net movementNet+\u20a61.18mCredits \u20a61,175,500.00 \u00b7 Debits \u20a60.00#45"
+                ],
+                [
+                  "ESTHER OSAHON",
+                  "115500000",
+                  "0",
+                  "115500000",
+                  "ESTHER OSAHON+\u20a61,155,000.0034 postings \u2022 0.80% of absolute net movementNet+\u20a61.16mCredits \u20a61,155,000.00 \u00b7 Debits \u20a60.00#46"
+                ],
+                [
+                  "CHUKWUDI DEMO HOUSEHOLD",
+                  "0",
+                  "115000000",
+                  "-115000000",
+                  "CHUKWUDI HOUSEHOLD (DEMO)\u2212\u20a61,150,000.0010 postings \u2022 0.80% of absolute net movementNet\u2212\u20a61.15mCredits \u20a60.00 \u00b7 Debits \u20a61,150,000.00#47"
+                ],
+                [
+                  "FESTUS IGBOKWE",
+                  "0",
+                  "114000000",
+                  "-114000000",
+                  "FESTUS IGBOKWE\u2212\u20a61,140,000.0030 postings \u2022 0.79% of absolute net movementNet\u2212\u20a61.14mCredits \u20a60.00 \u00b7 Debits \u20a61,140,000.00#48"
+                ],
+                [
+                  "OKOH PETER",
+                  "0",
+                  "109950000",
+                  "-109950000",
+                  "PETER OKOH\u2212\u20a61,099,500.0031 postings \u2022 0.77% of absolute net movementNet\u2212\u20a61.10mCredits \u20a60.00 \u00b7 Debits \u20a61,099,500.00#49"
+                ],
+                [
+                  "ADAOBI ANOSIKE",
+                  "107600000",
+                  "0",
+                  "107600000",
+                  "ADAOBI ANOSIKE+\u20a61,076,000.0031 postings \u2022 0.75% of absolute net movementNet+\u20a61.08mCredits \u20a61,076,000.00 \u00b7 Debits \u20a60.00#50"
+                ],
+                [
+                  "IBRAHIM SADIQ",
+                  "107200000",
+                  "0",
+                  "107200000",
+                  "IBRAHIM SADIQ+\u20a61,072,000.0037 postings \u2022 0.75% of absolute net movementNet+\u20a61.07mCredits \u20a61,072,000.00 \u00b7 Debits \u20a60.00#51"
+                ],
+                [
+                  "CHIKA OKERE",
+                  "123200000",
+                  "18400000",
+                  "104800000",
+                  "CHIKA OKERE+\u20a61,048,000.0036 postings \u2022 0.73% of absolute net movementNet+\u20a61.05mCredits \u20a61,232,000.00 \u00b7 Debits \u20a6184,000.00#52"
+                ],
+                [
+                  "IYAMU RITA",
+                  "103950000",
+                  "0",
+                  "103950000",
+                  "RITA IYAMU+\u20a61,039,500.0031 postings \u2022 0.72% of absolute net movementNet+\u20a61.04mCredits \u20a61,039,500.00 \u00b7 Debits \u20a60.00#53"
+                ],
+                [
+                  "EMEKA JOSEPH",
+                  "102050000",
+                  "0",
+                  "102050000",
+                  "JOSEPH EMEKA+\u20a61,020,500.0031 postings \u2022 0.71% of absolute net movementNet+\u20a61.02mCredits \u20a61,020,500.00 \u00b7 Debits \u20a60.00#54"
+                ],
+                [
+                  "AWOTUNDE FUNKE",
+                  "96750000",
+                  "0",
+                  "96750000",
+                  "FUNKE AWOTUNDE+\u20a6967,500.0036 postings \u2022 0.67% of absolute net movementNet+\u20a6967.5kCredits \u20a6967,500.00 \u00b7 Debits \u20a60.00#55"
+                ],
+                [
+                  "HENRY ODU",
+                  "0",
+                  "95900000",
+                  "-95900000",
+                  "HENRY ODU\u2212\u20a6959,000.0025 postings \u2022 0.67% of absolute net movementNet\u2212\u20a6959.0kCredits \u20a60.00 \u00b7 Debits \u20a6959,000.00#56"
+                ],
+                [
+                  "EMMANUEL MANAGEMENT PROPERTY",
+                  "0",
+                  "94000000",
+                  "-94000000",
+                  "EMMANUEL PROPERTY MANAGEMENT\u2212\u20a6940,000.004 postings \u2022 0.65% of absolute net movementNet\u2212\u20a6940.0kCredits \u20a60.00 \u00b7 Debits \u20a6940,000.00#57"
+                ],
+                [
+                  "OKAFOR UGOCHI",
+                  "84000000",
+                  "0",
+                  "84000000",
+                  "UGOCHI OKAFOR+\u20a6840,000.0021 postings \u2022 0.58% of absolute net movementNet+\u20a6840.0kCredits \u20a6840,000.00 \u00b7 Debits \u20a60.00#58"
+                ],
+                [
+                  "FRANCIS OKE",
+                  "81150000",
+                  "0",
+                  "81150000",
+                  "FRANCIS OKE+\u20a6811,500.0025 postings \u2022 0.56% of absolute net movementNet+\u20a6811.5kCredits \u20a6811,500.00 \u00b7 Debits \u20a60.00#59"
+                ],
+                [
+                  "AKPO BLESSING",
+                  "77000000",
+                  "0",
+                  "77000000",
+                  "BLESSING AKPO+\u20a6770,000.0023 postings \u2022 0.54% of absolute net movementNet+\u20a6770.0kCredits \u20a6770,000.00 \u00b7 Debits \u20a60.00#60"
+                ],
+                [
+                  "ADEBOYE PHILIP",
+                  "74950000",
+                  "0",
+                  "74950000",
+                  "PHILIP ADEBOYE+\u20a6749,500.0027 postings \u2022 0.52% of absolute net movementNet+\u20a6749.5kCredits \u20a6749,500.00 \u00b7 Debits \u20a60.00#61"
+                ],
+                [
+                  "KELVIN OGBONNA",
+                  "73700000",
+                  "0",
+                  "73700000",
+                  "KELVIN OGBONNA+\u20a6737,000.0023 postings \u2022 0.51% of absolute net movementNet+\u20a6737.0kCredits \u20a6737,000.00 \u00b7 Debits \u20a60.00#62"
+                ],
+                [
+                  "ISAAC ONOME",
+                  "73150000",
+                  "0",
+                  "73150000",
+                  "ISAAC ONOME+\u20a6731,500.0021 postings \u2022 0.51% of absolute net movementNet+\u20a6731.5kCredits \u20a6731,500.00 \u00b7 Debits \u20a60.00#63"
+                ],
+                [
+                  "ANIGALA OCHUKO",
+                  "72300000",
+                  "0",
+                  "72300000",
+                  "OCHUKO ANIGALA+\u20a6723,000.0029 postings \u2022 0.50% of absolute net movementNet+\u20a6723.0kCredits \u20a6723,000.00 \u00b7 Debits \u20a60.00#64"
+                ],
+                [
+                  "CASH PETTY WORKSHOP",
+                  "0",
+                  "71150000",
+                  "-71150000",
+                  "WORKSHOP PETTY CASH\u2212\u20a6711,500.0065 postings \u2022 0.50% of absolute net movementNet\u2212\u20a6711.5kCredits \u20a60.00 \u00b7 Debits \u20a6711,500.00#65"
+                ],
+                [
+                  "AND POWER SHOP UTILITIES",
+                  "0",
+                  "65100000",
+                  "-65100000",
+                  "SHOP POWER AND UTILITIES\u2212\u20a6651,000.0019 postings \u2022 0.45% of absolute net movementNet\u2212\u20a6651.0kCredits \u20a60.00 \u00b7 Debits \u20a6651,000.00#66"
+                ],
+                [
+                  "FUEL OCHUKO STOP",
+                  "0",
+                  "23400000",
+                  "-23400000",
+                  "OCHUKO FUEL STOP\u2212\u20a6234,000.0015 postings \u2022 0.16% of absolute net movementNet\u2212\u20a6234.0kCredits \u20a60.00 \u00b7 Debits \u20a6234,000.00#67"
+                ],
+                [
+                  "CREDIT INTEREST OWEALTH",
+                  "20016044",
+                  "0",
+                  "20016044",
+                  "OWealth interest credit+\u20a6200,160.44326 postings \u2022 0.14% of absolute net movementNet+\u20a6200.2kCredits \u20a6200,160.44 \u00b7 Debits \u20a60.00#68"
+                ],
+                [
+                  "AREA ASSOCIATION MECHANICS",
+                  "0",
+                  "12200000",
+                  "-12200000",
+                  "AREA MECHANICS ASSOCIATION\u2212\u20a6122,000.0011 postings \u2022 0.08% of absolute net movementNet\u2212\u20a6122.0kCredits \u20a60.00 \u00b7 Debits \u20a6122,000.00#69"
+                ],
+                [
+                  "AND CITY RECOVERY TOW",
+                  "0",
+                  "12150000",
+                  "-12150000",
+                  "CITY TOW AND RECOVERY\u2212\u20a6121,500.006 postings \u2022 0.08% of absolute net movementNet\u2212\u20a6121.5kCredits \u20a60.00 \u00b7 Debits \u20a6121,500.00#70"
+                ],
+                [
+                  "REVERSAL",
+                  "9500000",
+                  "0",
+                  "9500000",
+                  "Reversal+\u20a695,000.001 postings \u2022 0.07% of absolute net movementNet+\u20a695.0kCredits \u20a695,000.00 \u00b7 Debits \u20a60.00#71"
+                ],
+                [
+                  "DISPATCH JOSHUA RIDER",
+                  "0",
+                  "5300000",
+                  "-5300000",
+                  "JOSHUA DISPATCH RIDER\u2212\u20a653,000.007 postings \u2022 0.04% of absolute net movementNet\u2212\u20a653.0kCredits \u20a60.00 \u00b7 Debits \u20a653,000.00#72"
+                ],
+                [
+                  "08090000041",
+                  "0",
+                  "4400000",
+                  "-4400000",
+                  "08090000041\u2212\u20a644,000.0018 postings \u2022 0.03% of absolute net movementNet\u2212\u20a644.0kCredits \u20a60.00 \u00b7 Debits \u20a644,000.00#73"
+                ],
+                [
+                  "08030000011",
+                  "0",
+                  "4200000",
+                  "-4200000",
+                  "08030000011\u2212\u20a642,000.0010 postings \u2022 0.03% of absolute net movementNet\u2212\u20a642.0kCredits \u20a60.00 \u00b7 Debits \u20a642,000.00#74"
+                ],
+                [
+                  "08020000022",
+                  "0",
+                  "3820000",
+                  "-3820000",
+                  "08020000022\u2212\u20a638,200.0012 postings \u2022 0.03% of absolute net movementNet\u2212\u20a638.2kCredits \u20a60.00 \u00b7 Debits \u20a638,200.00#75"
+                ],
+                [
+                  "08020000021",
+                  "0",
+                  "2470000",
+                  "-2470000",
+                  "08020000021\u2212\u20a624,700.0011 postings \u2022 0.02% of absolute net movementNet\u2212\u20a624.7kCredits \u20a60.00 \u00b7 Debits \u20a624,700.00#76"
+                ],
+                [
+                  "08030000014",
+                  "0",
+                  "2470000",
+                  "-2470000",
+                  "08030000014\u2212\u20a624,700.009 postings \u2022 0.02% of absolute net movementNet\u2212\u20a624.7kCredits \u20a60.00 \u00b7 Debits \u20a624,700.00#77"
+                ],
+                [
+                  "08030000013",
+                  "0",
+                  "2070000",
+                  "-2070000",
+                  "08030000013\u2212\u20a620,700.006 postings \u2022 0.01% of absolute net movementNet\u2212\u20a620.7kCredits \u20a60.00 \u00b7 Debits \u20a620,700.00#78"
+                ],
+                [
+                  "08030000012",
+                  "0",
+                  "1400000",
+                  "-1400000",
+                  "08030000012\u2212\u20a614,000.005 postings \u2022 0.01% of absolute net movementNet\u2212\u20a614.0kCredits \u20a60.00 \u00b7 Debits \u20a614,000.00#79"
+                ],
+                [
+                  "08050000031",
+                  "0",
+                  "1370000",
+                  "-1370000",
+                  "08050000031\u2212\u20a613,700.008 postings \u2022 0.01% of absolute net movementNet\u2212\u20a613.7kCredits \u20a60.00 \u00b7 Debits \u20a613,700.00#80"
+                ],
+                [
+                  "08050000032",
+                  "0",
+                  "1140000",
+                  "-1140000",
+                  "08050000032\u2212\u20a611,400.007 postings \u2022 0.01% of absolute net movementNet\u2212\u20a611.4kCredits \u20a60.00 \u00b7 Debits \u20a611,400.00#81"
+                ],
+                [
+                  "FEE TRANSFER",
+                  "0",
+                  "186000",
+                  "-186000",
+                  "Transfer Fee\u2212\u20a61,860.0054 postings \u2022 0.00% of absolute net movementNet\u2212\u20a61.9kCredits \u20a60.00 \u00b7 Debits \u20a61,860.00#82"
+                ]
+              ]
+            }
+          },
+          "page_errors": []
+        },
+        {
+          "csv100": {
+            "actual": [
+              100,
+              115000,
+              10000,
+              25000
+            ],
+            "expected": [
+              100,
+              115000,
+              10000,
+              25000
+            ],
+            "pass": true
+          },
+          "csv1000": {
+            "actual": [
+              1000,
+              250000,
+              100000,
+              250000
+            ],
+            "expected": [
+              1000,
+              250000,
+              100000,
+              250000
+            ],
+            "pass": true
+          },
+          "csv5000": {
+            "actual": [
+              5000,
+              850000,
+              500000,
+              1250000
+            ],
+            "expected": [
+              5000,
+              850000,
+              500000,
+              1250000
+            ],
+            "pass": true
+          },
+          "xlsx100": {
+            "actual": [
+              100,
+              115000,
+              10000,
+              25000
+            ],
+            "expected": [
+              100,
+              115000,
+              10000,
+              25000
+            ],
+            "pass": true
+          },
+          "xlsx1000": {
+            "actual": [
+              1000,
+              250000,
+              100000,
+              250000
+            ],
+            "expected": [
+              1000,
+              250000,
+              100000,
+              250000
+            ],
+            "pass": true
+          },
+          "xlsx5000": {
+            "actual": [
+              5000,
+              850000,
+              500000,
+              1250000
+            ],
+            "expected": [
+              5000,
+              850000,
+              500000,
+              1250000
+            ],
+            "pass": true
+          },
+          "party": {
+            "all": {
+              "totals": "Incoming payers / credits\u20a680,079,160.441,643 posted creditsOutgoing payees / debits\u20a664,127,260.001,686 posted debitsNet\u20a615,951,900.44Credits less debits",
+              "rows": [
+                [
+                  "CITYLINE DEMO MOBILITY SERVICES",
+                  "1098500000",
+                  "0",
+                  "1098500000",
+                  "CITYLINE MOBILITY SERVICES (DEMO)\u20a610,985,000.0018 postings \u2022 7.62% of chart movementCredit\u20a610,985,000.00Debit\u20a60.00Net (credits less debits): +\u20a610,985,000.00#1"
+                ],
+                [
+                  "DEMO FLEET NOVA SERVICES",
+                  "832000000",
+                  "0",
+                  "832000000",
+                  "NOVA FLEET SERVICES (DEMO)\u20a68,320,000.0019 postings \u2022 5.77% of chart movementCredit\u20a68,320,000.00Debit\u20a60.00Net (credits less debits): +\u20a68,320,000.00#2"
+                ],
+                [
+                  "DELIVERY DELTA DEMO LTD VANS",
+                  "674500000",
+                  "0",
+                  "674500000",
+                  "DELTA DELIVERY VANS LTD (DEMO)\u20a66,745,000.0015 postings \u2022 4.68% of chart movementCredit\u20a66,745,000.00Debit\u20a60.00Net (credits less debits): +\u20a66,745,000.00#3"
+                ],
+                [
+                  "EBUBE ENGINE OIL WHOLESALE",
+                  "0",
+                  "525000000",
+                  "-525000000",
+                  "EBUBE ENGINE OIL WHOLESALE\u20a65,250,000.00111 postings \u2022 3.64% of chart movementCredit\u20a60.00Debit\u20a65,250,000.00Net (credits less debits): \u2212\u20a65,250,000.00#4"
+                ],
+                [
+                  "COMPONENTS GEARBOX LADIPO",
+                  "0",
+                  "488800000",
+                  "-488800000",
+                  "LADIPO GEARBOX COMPONENTS\u20a64,888,000.0088 postings \u2022 3.39% of chart movementCredit\u20a60.00Debit\u20a64,888,000.00Net (credits less debits): \u2212\u20a64,888,000.00#5"
+                ],
+                [
+                  "AUTO MARKET NEW SPARES",
+                  "0",
+                  "428450000",
+                  "-428450000",
+                  "NEW MARKET AUTO SPARES\u20a64,284,500.0071 postings \u2022 2.97% of chart movementCredit\u20a60.00Debit\u20a64,284,500.00Net (credits less debits): \u2212\u20a64,284,500.00#6"
+                ],
+                [
+                  "AKPEKPE SUSPENSION TYRE",
+                  "0",
+                  "404450000",
+                  "-404450000",
+                  "AKPEKPE TYRE & SUSPENSION\u20a64,044,500.00102 postings \u2022 2.80% of chart movementCredit\u20a60.00Debit\u20a64,044,500.00Net (credits less debits): \u2212\u20a64,044,500.00#7"
+                ],
+                [
+                  "AND FILTERS LUBRICANTS OLAMIDE",
+                  "0",
+                  "401700000",
+                  "-401700000",
+                  "OLAMIDE LUBRICANTS AND FILTERS\u20a64,017,000.0095 postings \u2022 2.79% of chart movementCredit\u20a60.00Debit\u20a64,017,000.00Net (credits less debits): \u2212\u20a64,017,000.00#8"
+                ],
+                [
+                  "ENGINE ENTERPRISE MARTINS SPARES",
+                  "0",
+                  "388850000",
+                  "-388850000",
+                  "MARTINS ENGINE SPARES ENTERPRISE\u20a63,888,500.0082 postings \u2022 2.70% of chart movementCredit\u20a60.00Debit\u20a63,888,500.00Net (credits less debits): \u2212\u20a63,888,500.00#9"
+                ],
+                [
+                  "AUTO DEPOT PARTS PRECIOUS",
+                  "0",
+                  "386800000",
+                  "-386800000",
+                  "PRECIOUS AUTO PARTS DEPOT\u20a63,868,000.0074 postings \u2022 2.68% of chart movementCredit\u20a60.00Debit\u20a63,868,000.00Net (credits less debits): \u2212\u20a63,868,000.00#10"
+                ],
+                [
+                  "AUTO DEPOT GOODWILL PARTS",
+                  "0",
+                  "380350000",
+                  "-380350000",
+                  "GOODWILL AUTO PARTS DEPOT\u20a63,803,500.0087 postings \u2022 2.64% of chart movementCredit\u20a60.00Debit\u20a63,803,500.00Net (credits less debits): \u2212\u20a63,803,500.00#11"
+                ],
+                [
+                  "DEMO HIRE LTD VEHICLE WARRI",
+                  "362500000",
+                  "0",
+                  "362500000",
+                  "WARRI VEHICLE HIRE LTD (DEMO)\u20a63,625,000.007 postings \u2022 2.51% of chart movementCredit\u20a63,625,000.00Debit\u20a60.00Net (credits less debits): +\u20a63,625,000.00#12"
+                ],
+                [
+                  "BATTERY HOUSE UKWUANI",
+                  "0",
+                  "348750000",
+                  "-348750000",
+                  "UKWUANI BATTERY HOUSE\u20a63,487,500.0085 postings \u2022 2.42% of chart movementCredit\u20a60.00Debit\u20a63,487,500.00Net (credits less debits): \u2212\u20a63,487,500.00#13"
+                ],
+                [
+                  "AUTO ELECTRICALS MERCY",
+                  "0",
+                  "340500000",
+                  "-340500000",
+                  "MERCY AUTO ELECTRICALS\u20a63,405,000.0085 postings \u2022 2.36% of chart movementCredit\u20a60.00Debit\u20a63,405,000.00Net (credits less debits): \u2212\u20a63,405,000.00#14"
+                ],
+                [
+                  "EMEKA JAPAN PARTS STORE",
+                  "0",
+                  "326800000",
+                  "-326800000",
+                  "EMEKA JAPAN PARTS STORE\u20a63,268,000.0090 postings \u2022 2.27% of chart movementCredit\u20a60.00Debit\u20a63,268,000.00Net (credits less debits): \u2212\u20a63,268,000.00#15"
+                ],
+                [
+                  "AC CAR PARTS UMUOGHENE",
+                  "0",
+                  "305650000",
+                  "-305650000",
+                  "UMUOGHENE CAR AC PARTS\u20a63,056,500.0075 postings \u2022 2.12% of chart movementCredit\u20a60.00Debit\u20a63,056,500.00Net (credits less debits): \u2212\u20a63,056,500.00#16"
+                ],
+                [
+                  "EKENE PARTS RADIATOR",
+                  "0",
+                  "283900000",
+                  "-283900000",
+                  "EKENE RADIATOR PARTS\u20a62,839,000.0081 postings \u2022 1.97% of chart movementCredit\u20a60.00Debit\u20a62,839,000.00Net (credits less debits): \u2212\u20a62,839,000.00#17"
+                ],
+                [
+                  "BEARINGS EMMANUEL MOTOR",
+                  "0",
+                  "266750000",
+                  "-266750000",
+                  "EMMANUEL MOTOR BEARINGS\u20a62,667,500.0084 postings \u2022 1.85% of chart movementCredit\u20a60.00Debit\u20a62,667,500.00Net (credits less debits): \u2212\u20a62,667,500.00#18"
+                ],
+                [
+                  "BRAKE CENTRE NWAFOR PARTS",
+                  "0",
+                  "239000000",
+                  "-239000000",
+                  "NWAFOR BRAKE PARTS CENTRE\u20a62,390,000.0070 postings \u2022 1.66% of chart movementCredit\u20a60.00Debit\u20a62,390,000.00Net (credits less debits): \u2212\u20a62,390,000.00#19"
+                ],
+                [
+                  "IMASUEN VIVIAN",
+                  "194050000",
+                  "0",
+                  "194050000",
+                  "VIVIAN IMASUEN\u20a61,940,500.0041 postings \u2022 1.35% of chart movementCredit\u20a61,940,500.00Debit\u20a60.00Net (credits less debits): +\u20a61,940,500.00#20"
+                ],
+                [
+                  "CASH DEPOSIT",
+                  "193000000",
+                  "0",
+                  "193000000",
+                  "Cash Deposit\u20a61,930,000.0026 postings \u2022 1.34% of chart movementCredit\u20a61,930,000.00Debit\u20a60.00Net (credits less debits): +\u20a61,930,000.00#21"
+                ],
+                [
+                  "KINGSLEY UDO",
+                  "188950000",
+                  "0",
+                  "188950000",
+                  "KINGSLEY UDO\u20a61,889,500.0032 postings \u2022 1.31% of chart movementCredit\u20a61,889,500.00Debit\u20a60.00Net (credits less debits): +\u20a61,889,500.00#22"
+                ],
+                [
+                  "BOLA OYEWOLE",
+                  "188400000",
+                  "0",
+                  "188400000",
+                  "BOLA OYEWOLE\u20a61,884,000.0036 postings \u2022 1.31% of chart movementCredit\u20a61,884,000.00Debit\u20a60.00Net (credits less debits): +\u20a61,884,000.00#23"
+                ],
+                [
+                  "ESTHER OMOROGIE",
+                  "169000000",
+                  "0",
+                  "169000000",
+                  "ESTHER OMOROGIE\u20a61,690,000.0038 postings \u2022 1.17% of chart movementCredit\u20a61,690,000.00Debit\u20a60.00Net (credits less debits): +\u20a61,690,000.00#24"
+                ],
+                [
+                  "BROWN EDE",
+                  "165150000",
+                  "0",
+                  "165150000",
+                  "BROWN EDE\u20a61,651,500.0041 postings \u2022 1.15% of chart movementCredit\u20a61,651,500.00Debit\u20a60.00Net (credits less debits): +\u20a61,651,500.00#25"
+                ],
+                [
+                  "CHRIS OKORO",
+                  "164850000",
+                  "0",
+                  "164850000",
+                  "CHRIS OKORO\u20a61,648,500.0034 postings \u2022 1.14% of chart movementCredit\u20a61,648,500.00Debit\u20a60.00Net (credits less debits): +\u20a61,648,500.00#26"
+                ],
+                [
+                  "MOSES OCHUKO",
+                  "163550000",
+                  "0",
+                  "163550000",
+                  "MOSES OCHUKO\u20a61,635,500.0033 postings \u2022 1.13% of chart movementCredit\u20a61,635,500.00Debit\u20a60.00Net (credits less debits): +\u20a61,635,500.00#27"
+                ],
+                [
+                  "NWOSU OBINNA",
+                  "161250000",
+                  "0",
+                  "161250000",
+                  "OBINNA NWOSU\u20a61,612,500.0041 postings \u2022 1.12% of chart movementCredit\u20a61,612,500.00Debit\u20a60.00Net (credits less debits): +\u20a61,612,500.00#28"
+                ],
+                [
+                  "EZE IFEOMA",
+                  "160300000",
+                  "0",
+                  "160300000",
+                  "IFEOMA EZE\u20a61,603,000.0026 postings \u2022 1.11% of chart movementCredit\u20a61,603,000.00Debit\u20a60.00Net (credits less debits): +\u20a61,603,000.00#29"
+                ],
+                [
+                  "MARTINS UCHE",
+                  "143650000",
+                  "7200000",
+                  "136450000",
+                  "UCHE MARTINS\u20a61,508,500.0037 postings \u2022 1.05% of chart movementCredit\u20a61,436,500.00Debit\u20a672,000.00Net (credits less debits): +\u20a61,364,500.00#30"
+                ],
+                [
+                  "CHINEDU OKAFOR",
+                  "150150000",
+                  "0",
+                  "150150000",
+                  "CHINEDU OKAFOR\u20a61,501,500.0035 postings \u2022 1.04% of chart movementCredit\u20a61,501,500.00Debit\u20a60.00Net (credits less debits): +\u20a61,501,500.00#31"
+                ],
+                [
+                  "SALAMI YEMI",
+                  "147150000",
+                  "0",
+                  "147150000",
+                  "YEMI SALAMI\u20a61,471,500.0036 postings \u2022 1.02% of chart movementCredit\u20a61,471,500.00Debit\u20a60.00Net (credits less debits): +\u20a61,471,500.00#32"
+                ],
+                [
+                  "ENOCH OBI",
+                  "142300000",
+                  "0",
+                  "142300000",
+                  "ENOCH OBI\u20a61,423,000.0035 postings \u2022 0.99% of chart movementCredit\u20a61,423,000.00Debit\u20a60.00Net (credits less debits): +\u20a61,423,000.00#33"
+                ],
+                [
+                  "CHIKA OKERE",
+                  "123200000",
+                  "18400000",
+                  "104800000",
+                  "CHIKA OKERE\u20a61,416,000.0036 postings \u2022 0.98% of chart movementCredit\u20a61,232,000.00Debit\u20a6184,000.00Net (credits less debits): +\u20a61,048,000.00#34"
+                ],
+                [
+                  "EFE OGHENEKARO",
+                  "136900000",
+                  "0",
+                  "136900000",
+                  "EFE OGHENEKARO\u20a61,369,000.0031 postings \u2022 0.95% of chart movementCredit\u20a61,369,000.00Debit\u20a60.00Net (credits less debits): +\u20a61,369,000.00#35"
+                ],
+                [
+                  "AKINDELE FEMI",
+                  "135600000",
+                  "0",
+                  "135600000",
+                  "FEMI AKINDELE\u20a61,356,000.0036 postings \u2022 0.94% of chart movementCredit\u20a61,356,000.00Debit\u20a60.00Net (credits less debits): +\u20a61,356,000.00#36"
+                ],
+                [
+                  "EBI OMONIYI",
+                  "135250000",
+                  "0",
+                  "135250000",
+                  "EBI OMONIYI\u20a61,352,500.0035 postings \u2022 0.94% of chart movementCredit\u20a61,352,500.00Debit\u20a60.00Net (credits less debits): +\u20a61,352,500.00#37"
+                ],
+                [
+                  "IHEANACHO TONY",
+                  "130200000",
+                  "0",
+                  "130200000",
+                  "TONY IHEANACHO\u20a61,302,000.0038 postings \u2022 0.90% of chart movementCredit\u20a61,302,000.00Debit\u20a60.00Net (credits less debits): +\u20a61,302,000.00#38"
+                ],
+                [
+                  "EKE SAMUEL",
+                  "0",
+                  "129700000",
+                  "-129700000",
+                  "SAMUEL EKE\u20a61,297,000.0040 postings \u2022 0.90% of chart movementCredit\u20a60.00Debit\u20a61,297,000.00Net (credits less debits): \u2212\u20a61,297,000.00#39"
+                ],
+                [
+                  "GRACE OJUKWU",
+                  "125050000",
+                  "0",
+                  "125050000",
+                  "GRACE OJUKWU\u20a61,250,500.0032 postings \u2022 0.87% of chart movementCredit\u20a61,250,500.00Debit\u20a60.00Net (credits less debits): +\u20a61,250,500.00#40"
+                ],
+                [
+                  "EBI SANDRA",
+                  "122450000",
+                  "0",
+                  "122450000",
+                  "SANDRA EBI\u20a61,224,500.0030 postings \u2022 0.85% of chart movementCredit\u20a61,224,500.00Debit\u20a60.00Net (credits less debits): +\u20a61,224,500.00#41"
+                ],
+                [
+                  "AMARA NWABUEZE",
+                  "122200000",
+                  "0",
+                  "122200000",
+                  "AMARA NWABUEZE\u20a61,222,000.0041 postings \u2022 0.85% of chart movementCredit\u20a61,222,000.00Debit\u20a60.00Net (credits less debits): +\u20a61,222,000.00#42"
+                ],
+                [
+                  "JOY OGHENETEGA",
+                  "122200000",
+                  "0",
+                  "122200000",
+                  "JOY OGHENETEGA\u20a61,222,000.0024 postings \u2022 0.85% of chart movementCredit\u20a61,222,000.00Debit\u20a60.00Net (credits less debits): +\u20a61,222,000.00#43"
+                ],
+                [
+                  "ALI NNEKA",
+                  "121200000",
+                  "0",
+                  "121200000",
+                  "NNEKA ALI\u20a61,212,000.0030 postings \u2022 0.84% of chart movementCredit\u20a61,212,000.00Debit\u20a60.00Net (credits less debits): +\u20a61,212,000.00#44"
+                ],
+                [
+                  "IGWE OSITA",
+                  "118050000",
+                  "0",
+                  "118050000",
+                  "OSITA IGWE\u20a61,180,500.0034 postings \u2022 0.82% of chart movementCredit\u20a61,180,500.00Debit\u20a60.00Net (credits less debits): +\u20a61,180,500.00#45"
+                ],
+                [
+                  "MICHAEL OTU",
+                  "117550000",
+                  "0",
+                  "117550000",
+                  "MICHAEL OTU\u20a61,175,500.0033 postings \u2022 0.82% of chart movementCredit\u20a61,175,500.00Debit\u20a60.00Net (credits less debits): +\u20a61,175,500.00#46"
+                ],
+                [
+                  "ESTHER OSAHON",
+                  "115500000",
+                  "0",
+                  "115500000",
+                  "ESTHER OSAHON\u20a61,155,000.0034 postings \u2022 0.80% of chart movementCredit\u20a61,155,000.00Debit\u20a60.00Net (credits less debits): +\u20a61,155,000.00#47"
+                ],
+                [
+                  "CHUKWUDI DEMO HOUSEHOLD",
+                  "0",
+                  "115000000",
+                  "-115000000",
+                  "CHUKWUDI HOUSEHOLD (DEMO)\u20a61,150,000.0010 postings \u2022 0.80% of chart movementCredit\u20a60.00Debit\u20a61,150,000.00Net (credits less debits): \u2212\u20a61,150,000.00#48"
+                ],
+                [
+                  "FESTUS IGBOKWE",
+                  "0",
+                  "114000000",
+                  "-114000000",
+                  "FESTUS IGBOKWE\u20a61,140,000.0030 postings \u2022 0.79% of chart movementCredit\u20a60.00Debit\u20a61,140,000.00Net (credits less debits): \u2212\u20a61,140,000.00#49"
+                ],
+                [
+                  "OKOH PETER",
+                  "0",
+                  "109950000",
+                  "-109950000",
+                  "PETER OKOH\u20a61,099,500.0031 postings \u2022 0.76% of chart movementCredit\u20a60.00Debit\u20a61,099,500.00Net (credits less debits): \u2212\u20a61,099,500.00#50"
+                ],
+                [
+                  "ADAOBI ANOSIKE",
+                  "107600000",
+                  "0",
+                  "107600000",
+                  "ADAOBI ANOSIKE\u20a61,076,000.0031 postings \u2022 0.75% of chart movementCredit\u20a61,076,000.00Debit\u20a60.00Net (credits less debits): +\u20a61,076,000.00#51"
+                ],
+                [
+                  "IBRAHIM SADIQ",
+                  "107200000",
+                  "0",
+                  "107200000",
+                  "IBRAHIM SADIQ\u20a61,072,000.0037 postings \u2022 0.74% of chart movementCredit\u20a61,072,000.00Debit\u20a60.00Net (credits less debits): +\u20a61,072,000.00#52"
+                ],
+                [
+                  "IYAMU RITA",
+                  "103950000",
+                  "0",
+                  "103950000",
+                  "RITA IYAMU\u20a61,039,500.0031 postings \u2022 0.72% of chart movementCredit\u20a61,039,500.00Debit\u20a60.00Net (credits less debits): +\u20a61,039,500.00#53"
+                ],
+                [
+                  "EMEKA JOSEPH",
+                  "102050000",
+                  "0",
+                  "102050000",
+                  "JOSEPH EMEKA\u20a61,020,500.0031 postings \u2022 0.71% of chart movementCredit\u20a61,020,500.00Debit\u20a60.00Net (credits less debits): +\u20a61,020,500.00#54"
+                ],
+                [
+                  "AWOTUNDE FUNKE",
+                  "96750000",
+                  "0",
+                  "96750000",
+                  "FUNKE AWOTUNDE\u20a6967,500.0036 postings \u2022 0.67% of chart movementCredit\u20a6967,500.00Debit\u20a60.00Net (credits less debits): +\u20a6967,500.00#55"
+                ],
+                [
+                  "HENRY ODU",
+                  "0",
+                  "95900000",
+                  "-95900000",
+                  "HENRY ODU\u20a6959,000.0025 postings \u2022 0.67% of chart movementCredit\u20a60.00Debit\u20a6959,000.00Net (credits less debits): \u2212\u20a6959,000.00#56"
+                ],
+                [
+                  "EMMANUEL MANAGEMENT PROPERTY",
+                  "0",
+                  "94000000",
+                  "-94000000",
+                  "EMMANUEL PROPERTY MANAGEMENT\u20a6940,000.004 postings \u2022 0.65% of chart movementCredit\u20a60.00Debit\u20a6940,000.00Net (credits less debits): \u2212\u20a6940,000.00#57"
+                ],
+                [
+                  "OKAFOR UGOCHI",
+                  "84000000",
+                  "0",
+                  "84000000",
+                  "UGOCHI OKAFOR\u20a6840,000.0021 postings \u2022 0.58% of chart movementCredit\u20a6840,000.00Debit\u20a60.00Net (credits less debits): +\u20a6840,000.00#58"
+                ],
+                [
+                  "FRANCIS OKE",
+                  "81150000",
+                  "0",
+                  "81150000",
+                  "FRANCIS OKE\u20a6811,500.0025 postings \u2022 0.56% of chart movementCredit\u20a6811,500.00Debit\u20a60.00Net (credits less debits): +\u20a6811,500.00#59"
+                ],
+                [
+                  "AKPO BLESSING",
+                  "77000000",
+                  "0",
+                  "77000000",
+                  "BLESSING AKPO\u20a6770,000.0023 postings \u2022 0.53% of chart movementCredit\u20a6770,000.00Debit\u20a60.00Net (credits less debits): +\u20a6770,000.00#60"
+                ],
+                [
+                  "ADEBOYE PHILIP",
+                  "74950000",
+                  "0",
+                  "74950000",
+                  "PHILIP ADEBOYE\u20a6749,500.0027 postings \u2022 0.52% of chart movementCredit\u20a6749,500.00Debit\u20a60.00Net (credits less debits): +\u20a6749,500.00#61"
+                ],
+                [
+                  "KELVIN OGBONNA",
+                  "73700000",
+                  "0",
+                  "73700000",
+                  "KELVIN OGBONNA\u20a6737,000.0023 postings \u2022 0.51% of chart movementCredit\u20a6737,000.00Debit\u20a60.00Net (credits less debits): +\u20a6737,000.00#62"
+                ],
+                [
+                  "ISAAC ONOME",
+                  "73150000",
+                  "0",
+                  "73150000",
+                  "ISAAC ONOME\u20a6731,500.0021 postings \u2022 0.51% of chart movementCredit\u20a6731,500.00Debit\u20a60.00Net (credits less debits): +\u20a6731,500.00#63"
+                ],
+                [
+                  "ANIGALA OCHUKO",
+                  "72300000",
+                  "0",
+                  "72300000",
+                  "OCHUKO ANIGALA\u20a6723,000.0029 postings \u2022 0.50% of chart movementCredit\u20a6723,000.00Debit\u20a60.00Net (credits less debits): +\u20a6723,000.00#64"
+                ],
+                [
+                  "CASH PETTY WORKSHOP",
+                  "0",
+                  "71150000",
+                  "-71150000",
+                  "WORKSHOP PETTY CASH\u20a6711,500.0065 postings \u2022 0.49% of chart movementCredit\u20a60.00Debit\u20a6711,500.00Net (credits less debits): \u2212\u20a6711,500.00#65"
+                ],
+                [
+                  "AND POWER SHOP UTILITIES",
+                  "0",
+                  "65100000",
+                  "-65100000",
+                  "SHOP POWER AND UTILITIES\u20a6651,000.0019 postings \u2022 0.45% of chart movementCredit\u20a60.00Debit\u20a6651,000.00Net (credits less debits): \u2212\u20a6651,000.00#66"
+                ],
+                [
+                  "FUEL OCHUKO STOP",
+                  "0",
+                  "23400000",
+                  "-23400000",
+                  "OCHUKO FUEL STOP\u20a6234,000.0015 postings \u2022 0.16% of chart movementCredit\u20a60.00Debit\u20a6234,000.00Net (credits less debits): \u2212\u20a6234,000.00#67"
+                ],
+                [
+                  "CREDIT INTEREST OWEALTH",
+                  "20016044",
+                  "0",
+                  "20016044",
+                  "OWealth interest credit\u20a6200,160.44326 postings \u2022 0.14% of chart movementCredit\u20a6200,160.44Debit\u20a60.00Net (credits less debits): +\u20a6200,160.44#68"
+                ],
+                [
+                  "AREA ASSOCIATION MECHANICS",
+                  "0",
+                  "12200000",
+                  "-12200000",
+                  "AREA MECHANICS ASSOCIATION\u20a6122,000.0011 postings \u2022 0.08% of chart movementCredit\u20a60.00Debit\u20a6122,000.00Net (credits less debits): \u2212\u20a6122,000.00#69"
+                ],
+                [
+                  "AND CITY RECOVERY TOW",
+                  "0",
+                  "12150000",
+                  "-12150000",
+                  "CITY TOW AND RECOVERY\u20a6121,500.006 postings \u2022 0.08% of chart movementCredit\u20a60.00Debit\u20a6121,500.00Net (credits less debits): \u2212\u20a6121,500.00#70"
+                ],
+                [
+                  "REVERSAL",
+                  "9500000",
+                  "0",
+                  "9500000",
+                  "Reversal\u20a695,000.001 postings \u2022 0.07% of chart movementCredit\u20a695,000.00Debit\u20a60.00Net (credits less debits): +\u20a695,000.00#71"
+                ],
+                [
+                  "DISPATCH JOSHUA RIDER",
+                  "0",
+                  "5300000",
+                  "-5300000",
+                  "JOSHUA DISPATCH RIDER\u20a653,000.007 postings \u2022 0.04% of chart movementCredit\u20a60.00Debit\u20a653,000.00Net (credits less debits): \u2212\u20a653,000.00#72"
+                ],
+                [
+                  "08090000041",
+                  "0",
+                  "4400000",
+                  "-4400000",
+                  "08090000041\u20a644,000.0018 postings \u2022 0.03% of chart movementCredit\u20a60.00Debit\u20a644,000.00Net (credits less debits): \u2212\u20a644,000.00#73"
+                ],
+                [
+                  "08030000011",
+                  "0",
+                  "4200000",
+                  "-4200000",
+                  "08030000011\u20a642,000.0010 postings \u2022 0.03% of chart movementCredit\u20a60.00Debit\u20a642,000.00Net (credits less debits): \u2212\u20a642,000.00#74"
+                ],
+                [
+                  "08020000022",
+                  "0",
+                  "3820000",
+                  "-3820000",
+                  "08020000022\u20a638,200.0012 postings \u2022 0.03% of chart movementCredit\u20a60.00Debit\u20a638,200.00Net (credits less debits): \u2212\u20a638,200.00#75"
+                ],
+                [
+                  "08020000021",
+                  "0",
+                  "2470000",
+                  "-2470000",
+                  "08020000021\u20a624,700.0011 postings \u2022 0.02% of chart movementCredit\u20a60.00Debit\u20a624,700.00Net (credits less debits): \u2212\u20a624,700.00#76"
+                ],
+                [
+                  "08030000014",
+                  "0",
+                  "2470000",
+                  "-2470000",
+                  "08030000014\u20a624,700.009 postings \u2022 0.02% of chart movementCredit\u20a60.00Debit\u20a624,700.00Net (credits less debits): \u2212\u20a624,700.00#77"
+                ],
+                [
+                  "08030000013",
+                  "0",
+                  "2070000",
+                  "-2070000",
+                  "08030000013\u20a620,700.006 postings \u2022 0.01% of chart movementCredit\u20a60.00Debit\u20a620,700.00Net (credits less debits): \u2212\u20a620,700.00#78"
+                ],
+                [
+                  "08030000012",
+                  "0",
+                  "1400000",
+                  "-1400000",
+                  "08030000012\u20a614,000.005 postings \u2022 0.01% of chart movementCredit\u20a60.00Debit\u20a614,000.00Net (credits less debits): \u2212\u20a614,000.00#79"
+                ],
+                [
+                  "08050000031",
+                  "0",
+                  "1370000",
+                  "-1370000",
+                  "08050000031\u20a613,700.008 postings \u2022 0.01% of chart movementCredit\u20a60.00Debit\u20a613,700.00Net (credits less debits): \u2212\u20a613,700.00#80"
+                ],
+                [
+                  "08050000032",
+                  "0",
+                  "1140000",
+                  "-1140000",
+                  "08050000032\u20a611,400.007 postings \u2022 0.01% of chart movementCredit\u20a60.00Debit\u20a611,400.00Net (credits less debits): \u2212\u20a611,400.00#81"
+                ],
+                [
+                  "FEE TRANSFER",
+                  "0",
+                  "186000",
+                  "-186000",
+                  "Transfer Fee\u20a61,860.0054 postings \u2022 0.00% of chart movementCredit\u20a60.00Debit\u20a61,860.00Net (credits less debits): \u2212\u20a61,860.00#82"
+                ]
+              ]
+            },
+            "in": {
+              "totals": "Incoming payers / credits\u20a680,079,160.441,643 posted creditsOutgoing payees / debits\u20a60.000 posted debitsNet\u20a680,079,160.44Credits less debits",
+              "rows": [
+                [
+                  "CITYLINE DEMO MOBILITY SERVICES",
+                  "1098500000",
+                  "0",
+                  "1098500000",
+                  "CITYLINE MOBILITY SERVICES (DEMO)\u20a610,985,000.0018 postings \u2022 13.72% of chart movementCredit\u20a610,985,000.00#1"
+                ],
+                [
+                  "DEMO FLEET NOVA SERVICES",
+                  "832000000",
+                  "0",
+                  "832000000",
+                  "NOVA FLEET SERVICES (DEMO)\u20a68,320,000.0019 postings \u2022 10.39% of chart movementCredit\u20a68,320,000.00#2"
+                ],
+                [
+                  "DELIVERY DELTA DEMO LTD VANS",
+                  "674500000",
+                  "0",
+                  "674500000",
+                  "DELTA DELIVERY VANS LTD (DEMO)\u20a66,745,000.0015 postings \u2022 8.42% of chart movementCredit\u20a66,745,000.00#3"
+                ],
+                [
+                  "DEMO HIRE LTD VEHICLE WARRI",
+                  "362500000",
+                  "0",
+                  "362500000",
+                  "WARRI VEHICLE HIRE LTD (DEMO)\u20a63,625,000.007 postings \u2022 4.53% of chart movementCredit\u20a63,625,000.00#4"
+                ],
+                [
+                  "IMASUEN VIVIAN",
+                  "194050000",
+                  "0",
+                  "194050000",
+                  "VIVIAN IMASUEN\u20a61,940,500.0041 postings \u2022 2.42% of chart movementCredit\u20a61,940,500.00#5"
+                ],
+                [
+                  "CASH DEPOSIT",
+                  "193000000",
+                  "0",
+                  "193000000",
+                  "Cash Deposit\u20a61,930,000.0026 postings \u2022 2.41% of chart movementCredit\u20a61,930,000.00#6"
+                ],
+                [
+                  "KINGSLEY UDO",
+                  "188950000",
+                  "0",
+                  "188950000",
+                  "KINGSLEY UDO\u20a61,889,500.0032 postings \u2022 2.36% of chart movementCredit\u20a61,889,500.00#7"
+                ],
+                [
+                  "BOLA OYEWOLE",
+                  "188400000",
+                  "0",
+                  "188400000",
+                  "BOLA OYEWOLE\u20a61,884,000.0036 postings \u2022 2.35% of chart movementCredit\u20a61,884,000.00#8"
+                ],
+                [
+                  "ESTHER OMOROGIE",
+                  "169000000",
+                  "0",
+                  "169000000",
+                  "ESTHER OMOROGIE\u20a61,690,000.0038 postings \u2022 2.11% of chart movementCredit\u20a61,690,000.00#9"
+                ],
+                [
+                  "BROWN EDE",
+                  "165150000",
+                  "0",
+                  "165150000",
+                  "BROWN EDE\u20a61,651,500.0041 postings \u2022 2.06% of chart movementCredit\u20a61,651,500.00#10"
+                ],
+                [
+                  "CHRIS OKORO",
+                  "164850000",
+                  "0",
+                  "164850000",
+                  "CHRIS OKORO\u20a61,648,500.0034 postings \u2022 2.06% of chart movementCredit\u20a61,648,500.00#11"
+                ],
+                [
+                  "MOSES OCHUKO",
+                  "163550000",
+                  "0",
+                  "163550000",
+                  "MOSES OCHUKO\u20a61,635,500.0033 postings \u2022 2.04% of chart movementCredit\u20a61,635,500.00#12"
+                ],
+                [
+                  "NWOSU OBINNA",
+                  "161250000",
+                  "0",
+                  "161250000",
+                  "OBINNA NWOSU\u20a61,612,500.0041 postings \u2022 2.01% of chart movementCredit\u20a61,612,500.00#13"
+                ],
+                [
+                  "EZE IFEOMA",
+                  "160300000",
+                  "0",
+                  "160300000",
+                  "IFEOMA EZE\u20a61,603,000.0026 postings \u2022 2.00% of chart movementCredit\u20a61,603,000.00#14"
+                ],
+                [
+                  "CHINEDU OKAFOR",
+                  "150150000",
+                  "0",
+                  "150150000",
+                  "CHINEDU OKAFOR\u20a61,501,500.0035 postings \u2022 1.88% of chart movementCredit\u20a61,501,500.00#15"
+                ],
+                [
+                  "SALAMI YEMI",
+                  "147150000",
+                  "0",
+                  "147150000",
+                  "YEMI SALAMI\u20a61,471,500.0036 postings \u2022 1.84% of chart movementCredit\u20a61,471,500.00#16"
+                ],
+                [
+                  "MARTINS UCHE",
+                  "143650000",
+                  "0",
+                  "143650000",
+                  "UCHE MARTINS\u20a61,436,500.0036 postings \u2022 1.79% of chart movementCredit\u20a61,436,500.00#17"
+                ],
+                [
+                  "ENOCH OBI",
+                  "142300000",
+                  "0",
+                  "142300000",
+                  "ENOCH OBI\u20a61,423,000.0035 postings \u2022 1.78% of chart movementCredit\u20a61,423,000.00#18"
+                ],
+                [
+                  "EFE OGHENEKARO",
+                  "136900000",
+                  "0",
+                  "136900000",
+                  "EFE OGHENEKARO\u20a61,369,000.0031 postings \u2022 1.71% of chart movementCredit\u20a61,369,000.00#19"
+                ],
+                [
+                  "AKINDELE FEMI",
+                  "135600000",
+                  "0",
+                  "135600000",
+                  "FEMI AKINDELE\u20a61,356,000.0036 postings \u2022 1.69% of chart movementCredit\u20a61,356,000.00#20"
+                ],
+                [
+                  "EBI OMONIYI",
+                  "135250000",
+                  "0",
+                  "135250000",
+                  "EBI OMONIYI\u20a61,352,500.0035 postings \u2022 1.69% of chart movementCredit\u20a61,352,500.00#21"
+                ],
+                [
+                  "IHEANACHO TONY",
+                  "130200000",
+                  "0",
+                  "130200000",
+                  "TONY IHEANACHO\u20a61,302,000.0038 postings \u2022 1.63% of chart movementCredit\u20a61,302,000.00#22"
+                ],
+                [
+                  "GRACE OJUKWU",
+                  "125050000",
+                  "0",
+                  "125050000",
+                  "GRACE OJUKWU\u20a61,250,500.0032 postings \u2022 1.56% of chart movementCredit\u20a61,250,500.00#23"
+                ],
+                [
+                  "CHIKA OKERE",
+                  "123200000",
+                  "0",
+                  "123200000",
+                  "CHIKA OKERE\u20a61,232,000.0034 postings \u2022 1.54% of chart movementCredit\u20a61,232,000.00#24"
+                ],
+                [
+                  "EBI SANDRA",
+                  "122450000",
+                  "0",
+                  "122450000",
+                  "SANDRA EBI\u20a61,224,500.0030 postings \u2022 1.53% of chart movementCredit\u20a61,224,500.00#25"
+                ],
+                [
+                  "AMARA NWABUEZE",
+                  "122200000",
+                  "0",
+                  "122200000",
+                  "AMARA NWABUEZE\u20a61,222,000.0041 postings \u2022 1.53% of chart movementCredit\u20a61,222,000.00#26"
+                ],
+                [
+                  "JOY OGHENETEGA",
+                  "122200000",
+                  "0",
+                  "122200000",
+                  "JOY OGHENETEGA\u20a61,222,000.0024 postings \u2022 1.53% of chart movementCredit\u20a61,222,000.00#27"
+                ],
+                [
+                  "ALI NNEKA",
+                  "121200000",
+                  "0",
+                  "121200000",
+                  "NNEKA ALI\u20a61,212,000.0030 postings \u2022 1.51% of chart movementCredit\u20a61,212,000.00#28"
+                ],
+                [
+                  "IGWE OSITA",
+                  "118050000",
+                  "0",
+                  "118050000",
+                  "OSITA IGWE\u20a61,180,500.0034 postings \u2022 1.47% of chart movementCredit\u20a61,180,500.00#29"
+                ],
+                [
+                  "MICHAEL OTU",
+                  "117550000",
+                  "0",
+                  "117550000",
+                  "MICHAEL OTU\u20a61,175,500.0033 postings \u2022 1.47% of chart movementCredit\u20a61,175,500.00#30"
+                ],
+                [
+                  "ESTHER OSAHON",
+                  "115500000",
+                  "0",
+                  "115500000",
+                  "ESTHER OSAHON\u20a61,155,000.0034 postings \u2022 1.44% of chart movementCredit\u20a61,155,000.00#31"
+                ],
+                [
+                  "ADAOBI ANOSIKE",
+                  "107600000",
+                  "0",
+                  "107600000",
+                  "ADAOBI ANOSIKE\u20a61,076,000.0031 postings \u2022 1.34% of chart movementCredit\u20a61,076,000.00#32"
+                ],
+                [
+                  "IBRAHIM SADIQ",
+                  "107200000",
+                  "0",
+                  "107200000",
+                  "IBRAHIM SADIQ\u20a61,072,000.0037 postings \u2022 1.34% of chart movementCredit\u20a61,072,000.00#33"
+                ],
+                [
+                  "IYAMU RITA",
+                  "103950000",
+                  "0",
+                  "103950000",
+                  "RITA IYAMU\u20a61,039,500.0031 postings \u2022 1.30% of chart movementCredit\u20a61,039,500.00#34"
+                ],
+                [
+                  "EMEKA JOSEPH",
+                  "102050000",
+                  "0",
+                  "102050000",
+                  "JOSEPH EMEKA\u20a61,020,500.0031 postings \u2022 1.27% of chart movementCredit\u20a61,020,500.00#35"
+                ],
+                [
+                  "AWOTUNDE FUNKE",
+                  "96750000",
+                  "0",
+                  "96750000",
+                  "FUNKE AWOTUNDE\u20a6967,500.0036 postings \u2022 1.21% of chart movementCredit\u20a6967,500.00#36"
+                ],
+                [
+                  "OKAFOR UGOCHI",
+                  "84000000",
+                  "0",
+                  "84000000",
+                  "UGOCHI OKAFOR\u20a6840,000.0021 postings \u2022 1.05% of chart movementCredit\u20a6840,000.00#37"
+                ],
+                [
+                  "FRANCIS OKE",
+                  "81150000",
+                  "0",
+                  "81150000",
+                  "FRANCIS OKE\u20a6811,500.0025 postings \u2022 1.01% of chart movementCredit\u20a6811,500.00#38"
+                ],
+                [
+                  "AKPO BLESSING",
+                  "77000000",
+                  "0",
+                  "77000000",
+                  "BLESSING AKPO\u20a6770,000.0023 postings \u2022 0.96% of chart movementCredit\u20a6770,000.00#39"
+                ],
+                [
+                  "ADEBOYE PHILIP",
+                  "74950000",
+                  "0",
+                  "74950000",
+                  "PHILIP ADEBOYE\u20a6749,500.0027 postings \u2022 0.94% of chart movementCredit\u20a6749,500.00#40"
+                ],
+                [
+                  "KELVIN OGBONNA",
+                  "73700000",
+                  "0",
+                  "73700000",
+                  "KELVIN OGBONNA\u20a6737,000.0023 postings \u2022 0.92% of chart movementCredit\u20a6737,000.00#41"
+                ],
+                [
+                  "ISAAC ONOME",
+                  "73150000",
+                  "0",
+                  "73150000",
+                  "ISAAC ONOME\u20a6731,500.0021 postings \u2022 0.91% of chart movementCredit\u20a6731,500.00#42"
+                ],
+                [
+                  "ANIGALA OCHUKO",
+                  "72300000",
+                  "0",
+                  "72300000",
+                  "OCHUKO ANIGALA\u20a6723,000.0029 postings \u2022 0.90% of chart movementCredit\u20a6723,000.00#43"
+                ],
+                [
+                  "CREDIT INTEREST OWEALTH",
+                  "20016044",
+                  "0",
+                  "20016044",
+                  "OWealth interest credit\u20a6200,160.44326 postings \u2022 0.25% of chart movementCredit\u20a6200,160.44#44"
+                ],
+                [
+                  "REVERSAL",
+                  "9500000",
+                  "0",
+                  "9500000",
+                  "Reversal\u20a695,000.001 postings \u2022 0.12% of chart movementCredit\u20a695,000.00#45"
+                ]
+              ]
+            },
+            "out": {
+              "totals": "Incoming payers / credits\u20a60.000 posted creditsOutgoing payees / debits\u20a664,127,260.001,686 posted debitsNet\u20a6-64,127,260.00Credits less debits",
+              "rows": [
+                [
+                  "EBUBE ENGINE OIL WHOLESALE",
+                  "0",
+                  "525000000",
+                  "-525000000",
+                  "EBUBE ENGINE OIL WHOLESALE\u20a65,250,000.00111 postings \u2022 8.19% of chart movementDebit\u20a65,250,000.00#1"
+                ],
+                [
+                  "COMPONENTS GEARBOX LADIPO",
+                  "0",
+                  "488800000",
+                  "-488800000",
+                  "LADIPO GEARBOX COMPONENTS\u20a64,888,000.0088 postings \u2022 7.62% of chart movementDebit\u20a64,888,000.00#2"
+                ],
+                [
+                  "AUTO MARKET NEW SPARES",
+                  "0",
+                  "428450000",
+                  "-428450000",
+                  "NEW MARKET AUTO SPARES\u20a64,284,500.0071 postings \u2022 6.68% of chart movementDebit\u20a64,284,500.00#3"
+                ],
+                [
+                  "AKPEKPE SUSPENSION TYRE",
+                  "0",
+                  "404450000",
+                  "-404450000",
+                  "AKPEKPE TYRE & SUSPENSION\u20a64,044,500.00102 postings \u2022 6.31% of chart movementDebit\u20a64,044,500.00#4"
+                ],
+                [
+                  "AND FILTERS LUBRICANTS OLAMIDE",
+                  "0",
+                  "401700000",
+                  "-401700000",
+                  "OLAMIDE LUBRICANTS AND FILTERS\u20a64,017,000.0095 postings \u2022 6.26% of chart movementDebit\u20a64,017,000.00#5"
+                ],
+                [
+                  "ENGINE ENTERPRISE MARTINS SPARES",
+                  "0",
+                  "388850000",
+                  "-388850000",
+                  "MARTINS ENGINE SPARES ENTERPRISE\u20a63,888,500.0082 postings \u2022 6.06% of chart movementDebit\u20a63,888,500.00#6"
+                ],
+                [
+                  "AUTO DEPOT PARTS PRECIOUS",
+                  "0",
+                  "386800000",
+                  "-386800000",
+                  "PRECIOUS AUTO PARTS DEPOT\u20a63,868,000.0074 postings \u2022 6.03% of chart movementDebit\u20a63,868,000.00#7"
+                ],
+                [
+                  "AUTO DEPOT GOODWILL PARTS",
+                  "0",
+                  "380350000",
+                  "-380350000",
+                  "GOODWILL AUTO PARTS DEPOT\u20a63,803,500.0087 postings \u2022 5.93% of chart movementDebit\u20a63,803,500.00#8"
+                ],
+                [
+                  "BATTERY HOUSE UKWUANI",
+                  "0",
+                  "348750000",
+                  "-348750000",
+                  "UKWUANI BATTERY HOUSE\u20a63,487,500.0085 postings \u2022 5.44% of chart movementDebit\u20a63,487,500.00#9"
+                ],
+                [
+                  "AUTO ELECTRICALS MERCY",
+                  "0",
+                  "340500000",
+                  "-340500000",
+                  "MERCY AUTO ELECTRICALS\u20a63,405,000.0085 postings \u2022 5.31% of chart movementDebit\u20a63,405,000.00#10"
+                ],
+                [
+                  "EMEKA JAPAN PARTS STORE",
+                  "0",
+                  "326800000",
+                  "-326800000",
+                  "EMEKA JAPAN PARTS STORE\u20a63,268,000.0090 postings \u2022 5.10% of chart movementDebit\u20a63,268,000.00#11"
+                ],
+                [
+                  "AC CAR PARTS UMUOGHENE",
+                  "0",
+                  "305650000",
+                  "-305650000",
+                  "UMUOGHENE CAR AC PARTS\u20a63,056,500.0075 postings \u2022 4.77% of chart movementDebit\u20a63,056,500.00#12"
+                ],
+                [
+                  "EKENE PARTS RADIATOR",
+                  "0",
+                  "283900000",
+                  "-283900000",
+                  "EKENE RADIATOR PARTS\u20a62,839,000.0081 postings \u2022 4.43% of chart movementDebit\u20a62,839,000.00#13"
+                ],
+                [
+                  "BEARINGS EMMANUEL MOTOR",
+                  "0",
+                  "266750000",
+                  "-266750000",
+                  "EMMANUEL MOTOR BEARINGS\u20a62,667,500.0084 postings \u2022 4.16% of chart movementDebit\u20a62,667,500.00#14"
+                ],
+                [
+                  "BRAKE CENTRE NWAFOR PARTS",
+                  "0",
+                  "239000000",
+                  "-239000000",
+                  "NWAFOR BRAKE PARTS CENTRE\u20a62,390,000.0070 postings \u2022 3.73% of chart movementDebit\u20a62,390,000.00#15"
+                ],
+                [
+                  "EKE SAMUEL",
+                  "0",
+                  "129700000",
+                  "-129700000",
+                  "SAMUEL EKE\u20a61,297,000.0040 postings \u2022 2.02% of chart movementDebit\u20a61,297,000.00#16"
+                ],
+                [
+                  "CHUKWUDI DEMO HOUSEHOLD",
+                  "0",
+                  "115000000",
+                  "-115000000",
+                  "CHUKWUDI HOUSEHOLD (DEMO)\u20a61,150,000.0010 postings \u2022 1.79% of chart movementDebit\u20a61,150,000.00#17"
+                ],
+                [
+                  "FESTUS IGBOKWE",
+                  "0",
+                  "114000000",
+                  "-114000000",
+                  "FESTUS IGBOKWE\u20a61,140,000.0030 postings \u2022 1.78% of chart movementDebit\u20a61,140,000.00#18"
+                ],
+                [
+                  "OKOH PETER",
+                  "0",
+                  "109950000",
+                  "-109950000",
+                  "PETER OKOH\u20a61,099,500.0031 postings \u2022 1.71% of chart movementDebit\u20a61,099,500.00#19"
+                ],
+                [
+                  "HENRY ODU",
+                  "0",
+                  "95900000",
+                  "-95900000",
+                  "HENRY ODU\u20a6959,000.0025 postings \u2022 1.50% of chart movementDebit\u20a6959,000.00#20"
+                ],
+                [
+                  "EMMANUEL MANAGEMENT PROPERTY",
+                  "0",
+                  "94000000",
+                  "-94000000",
+                  "EMMANUEL PROPERTY MANAGEMENT\u20a6940,000.004 postings \u2022 1.47% of chart movementDebit\u20a6940,000.00#21"
+                ],
+                [
+                  "CASH PETTY WORKSHOP",
+                  "0",
+                  "71150000",
+                  "-71150000",
+                  "WORKSHOP PETTY CASH\u20a6711,500.0065 postings \u2022 1.11% of chart movementDebit\u20a6711,500.00#22"
+                ],
+                [
+                  "AND POWER SHOP UTILITIES",
+                  "0",
+                  "65100000",
+                  "-65100000",
+                  "SHOP POWER AND UTILITIES\u20a6651,000.0019 postings \u2022 1.02% of chart movementDebit\u20a6651,000.00#23"
+                ],
+                [
+                  "FUEL OCHUKO STOP",
+                  "0",
+                  "23400000",
+                  "-23400000",
+                  "OCHUKO FUEL STOP\u20a6234,000.0015 postings \u2022 0.36% of chart movementDebit\u20a6234,000.00#24"
+                ],
+                [
+                  "CHIKA OKERE",
+                  "0",
+                  "18400000",
+                  "-18400000",
+                  "CHIKA OKERE\u20a6184,000.002 postings \u2022 0.29% of chart movementDebit\u20a6184,000.00#25"
+                ],
+                [
+                  "AREA ASSOCIATION MECHANICS",
+                  "0",
+                  "12200000",
+                  "-12200000",
+                  "AREA MECHANICS ASSOCIATION\u20a6122,000.0011 postings \u2022 0.19% of chart movementDebit\u20a6122,000.00#26"
+                ],
+                [
+                  "AND CITY RECOVERY TOW",
+                  "0",
+                  "12150000",
+                  "-12150000",
+                  "CITY TOW AND RECOVERY\u20a6121,500.006 postings \u2022 0.19% of chart movementDebit\u20a6121,500.00#27"
+                ],
+                [
+                  "MARTINS UCHE",
+                  "0",
+                  "7200000",
+                  "-7200000",
+                  "UCHE MARTINS\u20a672,000.001 postings \u2022 0.11% of chart movementDebit\u20a672,000.00#28"
+                ],
+                [
+                  "DISPATCH JOSHUA RIDER",
+                  "0",
+                  "5300000",
+                  "-5300000",
+                  "JOSHUA DISPATCH RIDER\u20a653,000.007 postings \u2022 0.08% of chart movementDebit\u20a653,000.00#29"
+                ],
+                [
+                  "08090000041",
+                  "0",
+                  "4400000",
+                  "-4400000",
+                  "08090000041\u20a644,000.0018 postings \u2022 0.07% of chart movementDebit\u20a644,000.00#30"
+                ],
+                [
+                  "08030000011",
+                  "0",
+                  "4200000",
+                  "-4200000",
+                  "08030000011\u20a642,000.0010 postings \u2022 0.07% of chart movementDebit\u20a642,000.00#31"
+                ],
+                [
+                  "08020000022",
+                  "0",
+                  "3820000",
+                  "-3820000",
+                  "08020000022\u20a638,200.0012 postings \u2022 0.06% of chart movementDebit\u20a638,200.00#32"
+                ],
+                [
+                  "08020000021",
+                  "0",
+                  "2470000",
+                  "-2470000",
+                  "08020000021\u20a624,700.0011 postings \u2022 0.04% of chart movementDebit\u20a624,700.00#33"
+                ],
+                [
+                  "08030000014",
+                  "0",
+                  "2470000",
+                  "-2470000",
+                  "08030000014\u20a624,700.009 postings \u2022 0.04% of chart movementDebit\u20a624,700.00#34"
+                ],
+                [
+                  "08030000013",
+                  "0",
+                  "2070000",
+                  "-2070000",
+                  "08030000013\u20a620,700.006 postings \u2022 0.03% of chart movementDebit\u20a620,700.00#35"
+                ],
+                [
+                  "08030000012",
+                  "0",
+                  "1400000",
+                  "-1400000",
+                  "08030000012\u20a614,000.005 postings \u2022 0.02% of chart movementDebit\u20a614,000.00#36"
+                ],
+                [
+                  "08050000031",
+                  "0",
+                  "1370000",
+                  "-1370000",
+                  "08050000031\u20a613,700.008 postings \u2022 0.02% of chart movementDebit\u20a613,700.00#37"
+                ],
+                [
+                  "08050000032",
+                  "0",
+                  "1140000",
+                  "-1140000",
+                  "08050000032\u20a611,400.007 postings \u2022 0.02% of chart movementDebit\u20a611,400.00#38"
+                ],
+                [
+                  "FEE TRANSFER",
+                  "0",
+                  "186000",
+                  "-186000",
+                  "Transfer Fee\u20a61,860.0054 postings \u2022 0.00% of chart movementDebit\u20a61,860.00#39"
+                ]
+              ]
+            },
+            "net": {
+              "totals": "Incoming payers / credits\u20a680,079,160.441,643 posted creditsOutgoing payees / debits\u20a664,127,260.001,686 posted debitsNet\u20a615,951,900.44Credits less debits",
+              "rows": [
+                [
+                  "CITYLINE DEMO MOBILITY SERVICES",
+                  "1098500000",
+                  "0",
+                  "1098500000",
+                  "CITYLINE MOBILITY SERVICES (DEMO)+\u20a610,985,000.0018 postings \u2022 7.64% of absolute net movementNet+\u20a610.98mCredits \u20a610,985,000.00 \u00b7 Debits \u20a60.00#1"
+                ],
+                [
+                  "DEMO FLEET NOVA SERVICES",
+                  "832000000",
+                  "0",
+                  "832000000",
+                  "NOVA FLEET SERVICES (DEMO)+\u20a68,320,000.0019 postings \u2022 5.79% of absolute net movementNet+\u20a68.32mCredits \u20a68,320,000.00 \u00b7 Debits \u20a60.00#2"
+                ],
+                [
+                  "DELIVERY DELTA DEMO LTD VANS",
+                  "674500000",
+                  "0",
+                  "674500000",
+                  "DELTA DELIVERY VANS LTD (DEMO)+\u20a66,745,000.0015 postings \u2022 4.69% of absolute net movementNet+\u20a66.75mCredits \u20a66,745,000.00 \u00b7 Debits \u20a60.00#3"
+                ],
+                [
+                  "EBUBE ENGINE OIL WHOLESALE",
+                  "0",
+                  "525000000",
+                  "-525000000",
+                  "EBUBE ENGINE OIL WHOLESALE\u2212\u20a65,250,000.00111 postings \u2022 3.65% of absolute net movementNet\u2212\u20a65.25mCredits \u20a60.00 \u00b7 Debits \u20a65,250,000.00#4"
+                ],
+                [
+                  "COMPONENTS GEARBOX LADIPO",
+                  "0",
+                  "488800000",
+                  "-488800000",
+                  "LADIPO GEARBOX COMPONENTS\u2212\u20a64,888,000.0088 postings \u2022 3.40% of absolute net movementNet\u2212\u20a64.89mCredits \u20a60.00 \u00b7 Debits \u20a64,888,000.00#5"
+                ],
+                [
+                  "AUTO MARKET NEW SPARES",
+                  "0",
+                  "428450000",
+                  "-428450000",
+                  "NEW MARKET AUTO SPARES\u2212\u20a64,284,500.0071 postings \u2022 2.98% of absolute net movementNet\u2212\u20a64.28mCredits \u20a60.00 \u00b7 Debits \u20a64,284,500.00#6"
+                ],
+                [
+                  "AKPEKPE SUSPENSION TYRE",
+                  "0",
+                  "404450000",
+                  "-404450000",
+                  "AKPEKPE TYRE & SUSPENSION\u2212\u20a64,044,500.00102 postings \u2022 2.81% of absolute net movementNet\u2212\u20a64.04mCredits \u20a60.00 \u00b7 Debits \u20a64,044,500.00#7"
+                ],
+                [
+                  "AND FILTERS LUBRICANTS OLAMIDE",
+                  "0",
+                  "401700000",
+                  "-401700000",
+                  "OLAMIDE LUBRICANTS AND FILTERS\u2212\u20a64,017,000.0095 postings \u2022 2.80% of absolute net movementNet\u2212\u20a64.02mCredits \u20a60.00 \u00b7 Debits \u20a64,017,000.00#8"
+                ],
+                [
+                  "ENGINE ENTERPRISE MARTINS SPARES",
+                  "0",
+                  "388850000",
+                  "-388850000",
+                  "MARTINS ENGINE SPARES ENTERPRISE\u2212\u20a63,888,500.0082 postings \u2022 2.71% of absolute net movementNet\u2212\u20a63.89mCredits \u20a60.00 \u00b7 Debits \u20a63,888,500.00#9"
+                ],
+                [
+                  "AUTO DEPOT PARTS PRECIOUS",
+                  "0",
+                  "386800000",
+                  "-386800000",
+                  "PRECIOUS AUTO PARTS DEPOT\u2212\u20a63,868,000.0074 postings \u2022 2.69% of absolute net movementNet\u2212\u20a63.87mCredits \u20a60.00 \u00b7 Debits \u20a63,868,000.00#10"
+                ],
+                [
+                  "AUTO DEPOT GOODWILL PARTS",
+                  "0",
+                  "380350000",
+                  "-380350000",
+                  "GOODWILL AUTO PARTS DEPOT\u2212\u20a63,803,500.0087 postings \u2022 2.65% of absolute net movementNet\u2212\u20a63.80mCredits \u20a60.00 \u00b7 Debits \u20a63,803,500.00#11"
+                ],
+                [
+                  "DEMO HIRE LTD VEHICLE WARRI",
+                  "362500000",
+                  "0",
+                  "362500000",
+                  "WARRI VEHICLE HIRE LTD (DEMO)+\u20a63,625,000.007 postings \u2022 2.52% of absolute net movementNet+\u20a63.63mCredits \u20a63,625,000.00 \u00b7 Debits \u20a60.00#12"
+                ],
+                [
+                  "BATTERY HOUSE UKWUANI",
+                  "0",
+                  "348750000",
+                  "-348750000",
+                  "UKWUANI BATTERY HOUSE\u2212\u20a63,487,500.0085 postings \u2022 2.43% of absolute net movementNet\u2212\u20a63.49mCredits \u20a60.00 \u00b7 Debits \u20a63,487,500.00#13"
+                ],
+                [
+                  "AUTO ELECTRICALS MERCY",
+                  "0",
+                  "340500000",
+                  "-340500000",
+                  "MERCY AUTO ELECTRICALS\u2212\u20a63,405,000.0085 postings \u2022 2.37% of absolute net movementNet\u2212\u20a63.40mCredits \u20a60.00 \u00b7 Debits \u20a63,405,000.00#14"
+                ],
+                [
+                  "EMEKA JAPAN PARTS STORE",
+                  "0",
+                  "326800000",
+                  "-326800000",
+                  "EMEKA JAPAN PARTS STORE\u2212\u20a63,268,000.0090 postings \u2022 2.27% of absolute net movementNet\u2212\u20a63.27mCredits \u20a60.00 \u00b7 Debits \u20a63,268,000.00#15"
+                ],
+                [
+                  "AC CAR PARTS UMUOGHENE",
+                  "0",
+                  "305650000",
+                  "-305650000",
+                  "UMUOGHENE CAR AC PARTS\u2212\u20a63,056,500.0075 postings \u2022 2.13% of absolute net movementNet\u2212\u20a63.06mCredits \u20a60.00 \u00b7 Debits \u20a63,056,500.00#16"
+                ],
+                [
+                  "EKENE PARTS RADIATOR",
+                  "0",
+                  "283900000",
+                  "-283900000",
+                  "EKENE RADIATOR PARTS\u2212\u20a62,839,000.0081 postings \u2022 1.98% of absolute net movementNet\u2212\u20a62.84mCredits \u20a60.00 \u00b7 Debits \u20a62,839,000.00#17"
+                ],
+                [
+                  "BEARINGS EMMANUEL MOTOR",
+                  "0",
+                  "266750000",
+                  "-266750000",
+                  "EMMANUEL MOTOR BEARINGS\u2212\u20a62,667,500.0084 postings \u2022 1.86% of absolute net movementNet\u2212\u20a62.67mCredits \u20a60.00 \u00b7 Debits \u20a62,667,500.00#18"
+                ],
+                [
+                  "BRAKE CENTRE NWAFOR PARTS",
+                  "0",
+                  "239000000",
+                  "-239000000",
+                  "NWAFOR BRAKE PARTS CENTRE\u2212\u20a62,390,000.0070 postings \u2022 1.66% of absolute net movementNet\u2212\u20a62.39mCredits \u20a60.00 \u00b7 Debits \u20a62,390,000.00#19"
+                ],
+                [
+                  "IMASUEN VIVIAN",
+                  "194050000",
+                  "0",
+                  "194050000",
+                  "VIVIAN IMASUEN+\u20a61,940,500.0041 postings \u2022 1.35% of absolute net movementNet+\u20a61.94mCredits \u20a61,940,500.00 \u00b7 Debits \u20a60.00#20"
+                ],
+                [
+                  "CASH DEPOSIT",
+                  "193000000",
+                  "0",
+                  "193000000",
+                  "Cash Deposit+\u20a61,930,000.0026 postings \u2022 1.34% of absolute net movementNet+\u20a61.93mCredits \u20a61,930,000.00 \u00b7 Debits \u20a60.00#21"
+                ],
+                [
+                  "KINGSLEY UDO",
+                  "188950000",
+                  "0",
+                  "188950000",
+                  "KINGSLEY UDO+\u20a61,889,500.0032 postings \u2022 1.31% of absolute net movementNet+\u20a61.89mCredits \u20a61,889,500.00 \u00b7 Debits \u20a60.00#22"
+                ],
+                [
+                  "BOLA OYEWOLE",
+                  "188400000",
+                  "0",
+                  "188400000",
+                  "BOLA OYEWOLE+\u20a61,884,000.0036 postings \u2022 1.31% of absolute net movementNet+\u20a61.88mCredits \u20a61,884,000.00 \u00b7 Debits \u20a60.00#23"
+                ],
+                [
+                  "ESTHER OMOROGIE",
+                  "169000000",
+                  "0",
+                  "169000000",
+                  "ESTHER OMOROGIE+\u20a61,690,000.0038 postings \u2022 1.18% of absolute net movementNet+\u20a61.69mCredits \u20a61,690,000.00 \u00b7 Debits \u20a60.00#24"
+                ],
+                [
+                  "BROWN EDE",
+                  "165150000",
+                  "0",
+                  "165150000",
+                  "BROWN EDE+\u20a61,651,500.0041 postings \u2022 1.15% of absolute net movementNet+\u20a61.65mCredits \u20a61,651,500.00 \u00b7 Debits \u20a60.00#25"
+                ],
+                [
+                  "CHRIS OKORO",
+                  "164850000",
+                  "0",
+                  "164850000",
+                  "CHRIS OKORO+\u20a61,648,500.0034 postings \u2022 1.15% of absolute net movementNet+\u20a61.65mCredits \u20a61,648,500.00 \u00b7 Debits \u20a60.00#26"
+                ],
+                [
+                  "MOSES OCHUKO",
+                  "163550000",
+                  "0",
+                  "163550000",
+                  "MOSES OCHUKO+\u20a61,635,500.0033 postings \u2022 1.14% of absolute net movementNet+\u20a61.64mCredits \u20a61,635,500.00 \u00b7 Debits \u20a60.00#27"
+                ],
+                [
+                  "NWOSU OBINNA",
+                  "161250000",
+                  "0",
+                  "161250000",
+                  "OBINNA NWOSU+\u20a61,612,500.0041 postings \u2022 1.12% of absolute net movementNet+\u20a61.61mCredits \u20a61,612,500.00 \u00b7 Debits \u20a60.00#28"
+                ],
+                [
+                  "EZE IFEOMA",
+                  "160300000",
+                  "0",
+                  "160300000",
+                  "IFEOMA EZE+\u20a61,603,000.0026 postings \u2022 1.12% of absolute net movementNet+\u20a61.60mCredits \u20a61,603,000.00 \u00b7 Debits \u20a60.00#29"
+                ],
+                [
+                  "CHINEDU OKAFOR",
+                  "150150000",
+                  "0",
+                  "150150000",
+                  "CHINEDU OKAFOR+\u20a61,501,500.0035 postings \u2022 1.04% of absolute net movementNet+\u20a61.50mCredits \u20a61,501,500.00 \u00b7 Debits \u20a60.00#30"
+                ],
+                [
+                  "SALAMI YEMI",
+                  "147150000",
+                  "0",
+                  "147150000",
+                  "YEMI SALAMI+\u20a61,471,500.0036 postings \u2022 1.02% of absolute net movementNet+\u20a61.47mCredits \u20a61,471,500.00 \u00b7 Debits \u20a60.00#31"
+                ],
+                [
+                  "ENOCH OBI",
+                  "142300000",
+                  "0",
+                  "142300000",
+                  "ENOCH OBI+\u20a61,423,000.0035 postings \u2022 0.99% of absolute net movementNet+\u20a61.42mCredits \u20a61,423,000.00 \u00b7 Debits \u20a60.00#32"
+                ],
+                [
+                  "EFE OGHENEKARO",
+                  "136900000",
+                  "0",
+                  "136900000",
+                  "EFE OGHENEKARO+\u20a61,369,000.0031 postings \u2022 0.95% of absolute net movementNet+\u20a61.37mCredits \u20a61,369,000.00 \u00b7 Debits \u20a60.00#33"
+                ],
+                [
+                  "MARTINS UCHE",
+                  "143650000",
+                  "7200000",
+                  "136450000",
+                  "UCHE MARTINS+\u20a61,364,500.0037 postings \u2022 0.95% of absolute net movementNet+\u20a61.36mCredits \u20a61,436,500.00 \u00b7 Debits \u20a672,000.00#34"
+                ],
+                [
+                  "AKINDELE FEMI",
+                  "135600000",
+                  "0",
+                  "135600000",
+                  "FEMI AKINDELE+\u20a61,356,000.0036 postings \u2022 0.94% of absolute net movementNet+\u20a61.36mCredits \u20a61,356,000.00 \u00b7 Debits \u20a60.00#35"
+                ],
+                [
+                  "EBI OMONIYI",
+                  "135250000",
+                  "0",
+                  "135250000",
+                  "EBI OMONIYI+\u20a61,352,500.0035 postings \u2022 0.94% of absolute net movementNet+\u20a61.35mCredits \u20a61,352,500.00 \u00b7 Debits \u20a60.00#36"
+                ],
+                [
+                  "IHEANACHO TONY",
+                  "130200000",
+                  "0",
+                  "130200000",
+                  "TONY IHEANACHO+\u20a61,302,000.0038 postings \u2022 0.91% of absolute net movementNet+\u20a61.30mCredits \u20a61,302,000.00 \u00b7 Debits \u20a60.00#37"
+                ],
+                [
+                  "EKE SAMUEL",
+                  "0",
+                  "129700000",
+                  "-129700000",
+                  "SAMUEL EKE\u2212\u20a61,297,000.0040 postings \u2022 0.90% of absolute net movementNet\u2212\u20a61.30mCredits \u20a60.00 \u00b7 Debits \u20a61,297,000.00#38"
+                ],
+                [
+                  "GRACE OJUKWU",
+                  "125050000",
+                  "0",
+                  "125050000",
+                  "GRACE OJUKWU+\u20a61,250,500.0032 postings \u2022 0.87% of absolute net movementNet+\u20a61.25mCredits \u20a61,250,500.00 \u00b7 Debits \u20a60.00#39"
+                ],
+                [
+                  "EBI SANDRA",
+                  "122450000",
+                  "0",
+                  "122450000",
+                  "SANDRA EBI+\u20a61,224,500.0030 postings \u2022 0.85% of absolute net movementNet+\u20a61.22mCredits \u20a61,224,500.00 \u00b7 Debits \u20a60.00#40"
+                ],
+                [
+                  "AMARA NWABUEZE",
+                  "122200000",
+                  "0",
+                  "122200000",
+                  "AMARA NWABUEZE+\u20a61,222,000.0041 postings \u2022 0.85% of absolute net movementNet+\u20a61.22mCredits \u20a61,222,000.00 \u00b7 Debits \u20a60.00#41"
+                ],
+                [
+                  "JOY OGHENETEGA",
+                  "122200000",
+                  "0",
+                  "122200000",
+                  "JOY OGHENETEGA+\u20a61,222,000.0024 postings \u2022 0.85% of absolute net movementNet+\u20a61.22mCredits \u20a61,222,000.00 \u00b7 Debits \u20a60.00#42"
+                ],
+                [
+                  "ALI NNEKA",
+                  "121200000",
+                  "0",
+                  "121200000",
+                  "NNEKA ALI+\u20a61,212,000.0030 postings \u2022 0.84% of absolute net movementNet+\u20a61.21mCredits \u20a61,212,000.00 \u00b7 Debits \u20a60.00#43"
+                ],
+                [
+                  "IGWE OSITA",
+                  "118050000",
+                  "0",
+                  "118050000",
+                  "OSITA IGWE+\u20a61,180,500.0034 postings \u2022 0.82% of absolute net movementNet+\u20a61.18mCredits \u20a61,180,500.00 \u00b7 Debits \u20a60.00#44"
+                ],
+                [
+                  "MICHAEL OTU",
+                  "117550000",
+                  "0",
+                  "117550000",
+                  "MICHAEL OTU+\u20a61,175,500.0033 postings \u2022 0.82% of absolute net movementNet+\u20a61.18mCredits \u20a61,175,500.00 \u00b7 Debits \u20a60.00#45"
+                ],
+                [
+                  "ESTHER OSAHON",
+                  "115500000",
+                  "0",
+                  "115500000",
+                  "ESTHER OSAHON+\u20a61,155,000.0034 postings \u2022 0.80% of absolute net movementNet+\u20a61.16mCredits \u20a61,155,000.00 \u00b7 Debits \u20a60.00#46"
+                ],
+                [
+                  "CHUKWUDI DEMO HOUSEHOLD",
+                  "0",
+                  "115000000",
+                  "-115000000",
+                  "CHUKWUDI HOUSEHOLD (DEMO)\u2212\u20a61,150,000.0010 postings \u2022 0.80% of absolute net movementNet\u2212\u20a61.15mCredits \u20a60.00 \u00b7 Debits \u20a61,150,000.00#47"
+                ],
+                [
+                  "FESTUS IGBOKWE",
+                  "0",
+                  "114000000",
+                  "-114000000",
+                  "FESTUS IGBOKWE\u2212\u20a61,140,000.0030 postings \u2022 0.79% of absolute net movementNet\u2212\u20a61.14mCredits \u20a60.00 \u00b7 Debits \u20a61,140,000.00#48"
+                ],
+                [
+                  "OKOH PETER",
+                  "0",
+                  "109950000",
+                  "-109950000",
+                  "PETER OKOH\u2212\u20a61,099,500.0031 postings \u2022 0.77% of absolute net movementNet\u2212\u20a61.10mCredits \u20a60.00 \u00b7 Debits \u20a61,099,500.00#49"
+                ],
+                [
+                  "ADAOBI ANOSIKE",
+                  "107600000",
+                  "0",
+                  "107600000",
+                  "ADAOBI ANOSIKE+\u20a61,076,000.0031 postings \u2022 0.75% of absolute net movementNet+\u20a61.08mCredits \u20a61,076,000.00 \u00b7 Debits \u20a60.00#50"
+                ],
+                [
+                  "IBRAHIM SADIQ",
+                  "107200000",
+                  "0",
+                  "107200000",
+                  "IBRAHIM SADIQ+\u20a61,072,000.0037 postings \u2022 0.75% of absolute net movementNet+\u20a61.07mCredits \u20a61,072,000.00 \u00b7 Debits \u20a60.00#51"
+                ],
+                [
+                  "CHIKA OKERE",
+                  "123200000",
+                  "18400000",
+                  "104800000",
+                  "CHIKA OKERE+\u20a61,048,000.0036 postings \u2022 0.73% of absolute net movementNet+\u20a61.05mCredits \u20a61,232,000.00 \u00b7 Debits \u20a6184,000.00#52"
+                ],
+                [
+                  "IYAMU RITA",
+                  "103950000",
+                  "0",
+                  "103950000",
+                  "RITA IYAMU+\u20a61,039,500.0031 postings \u2022 0.72% of absolute net movementNet+\u20a61.04mCredits \u20a61,039,500.00 \u00b7 Debits \u20a60.00#53"
+                ],
+                [
+                  "EMEKA JOSEPH",
+                  "102050000",
+                  "0",
+                  "102050000",
+                  "JOSEPH EMEKA+\u20a61,020,500.0031 postings \u2022 0.71% of absolute net movementNet+\u20a61.02mCredits \u20a61,020,500.00 \u00b7 Debits \u20a60.00#54"
+                ],
+                [
+                  "AWOTUNDE FUNKE",
+                  "96750000",
+                  "0",
+                  "96750000",
+                  "FUNKE AWOTUNDE+\u20a6967,500.0036 postings \u2022 0.67% of absolute net movementNet+\u20a6967.5kCredits \u20a6967,500.00 \u00b7 Debits \u20a60.00#55"
+                ],
+                [
+                  "HENRY ODU",
+                  "0",
+                  "95900000",
+                  "-95900000",
+                  "HENRY ODU\u2212\u20a6959,000.0025 postings \u2022 0.67% of absolute net movementNet\u2212\u20a6959.0kCredits \u20a60.00 \u00b7 Debits \u20a6959,000.00#56"
+                ],
+                [
+                  "EMMANUEL MANAGEMENT PROPERTY",
+                  "0",
+                  "94000000",
+                  "-94000000",
+                  "EMMANUEL PROPERTY MANAGEMENT\u2212\u20a6940,000.004 postings \u2022 0.65% of absolute net movementNet\u2212\u20a6940.0kCredits \u20a60.00 \u00b7 Debits \u20a6940,000.00#57"
+                ],
+                [
+                  "OKAFOR UGOCHI",
+                  "84000000",
+                  "0",
+                  "84000000",
+                  "UGOCHI OKAFOR+\u20a6840,000.0021 postings \u2022 0.58% of absolute net movementNet+\u20a6840.0kCredits \u20a6840,000.00 \u00b7 Debits \u20a60.00#58"
+                ],
+                [
+                  "FRANCIS OKE",
+                  "81150000",
+                  "0",
+                  "81150000",
+                  "FRANCIS OKE+\u20a6811,500.0025 postings \u2022 0.56% of absolute net movementNet+\u20a6811.5kCredits \u20a6811,500.00 \u00b7 Debits \u20a60.00#59"
+                ],
+                [
+                  "AKPO BLESSING",
+                  "77000000",
+                  "0",
+                  "77000000",
+                  "BLESSING AKPO+\u20a6770,000.0023 postings \u2022 0.54% of absolute net movementNet+\u20a6770.0kCredits \u20a6770,000.00 \u00b7 Debits \u20a60.00#60"
+                ],
+                [
+                  "ADEBOYE PHILIP",
+                  "74950000",
+                  "0",
+                  "74950000",
+                  "PHILIP ADEBOYE+\u20a6749,500.0027 postings \u2022 0.52% of absolute net movementNet+\u20a6749.5kCredits \u20a6749,500.00 \u00b7 Debits \u20a60.00#61"
+                ],
+                [
+                  "KELVIN OGBONNA",
+                  "73700000",
+                  "0",
+                  "73700000",
+                  "KELVIN OGBONNA+\u20a6737,000.0023 postings \u2022 0.51% of absolute net movementNet+\u20a6737.0kCredits \u20a6737,000.00 \u00b7 Debits \u20a60.00#62"
+                ],
+                [
+                  "ISAAC ONOME",
+                  "73150000",
+                  "0",
+                  "73150000",
+                  "ISAAC ONOME+\u20a6731,500.0021 postings \u2022 0.51% of absolute net movementNet+\u20a6731.5kCredits \u20a6731,500.00 \u00b7 Debits \u20a60.00#63"
+                ],
+                [
+                  "ANIGALA OCHUKO",
+                  "72300000",
+                  "0",
+                  "72300000",
+                  "OCHUKO ANIGALA+\u20a6723,000.0029 postings \u2022 0.50% of absolute net movementNet+\u20a6723.0kCredits \u20a6723,000.00 \u00b7 Debits \u20a60.00#64"
+                ],
+                [
+                  "CASH PETTY WORKSHOP",
+                  "0",
+                  "71150000",
+                  "-71150000",
+                  "WORKSHOP PETTY CASH\u2212\u20a6711,500.0065 postings \u2022 0.50% of absolute net movementNet\u2212\u20a6711.5kCredits \u20a60.00 \u00b7 Debits \u20a6711,500.00#65"
+                ],
+                [
+                  "AND POWER SHOP UTILITIES",
+                  "0",
+                  "65100000",
+                  "-65100000",
+                  "SHOP POWER AND UTILITIES\u2212\u20a6651,000.0019 postings \u2022 0.45% of absolute net movementNet\u2212\u20a6651.0kCredits \u20a60.00 \u00b7 Debits \u20a6651,000.00#66"
+                ],
+                [
+                  "FUEL OCHUKO STOP",
+                  "0",
+                  "23400000",
+                  "-23400000",
+                  "OCHUKO FUEL STOP\u2212\u20a6234,000.0015 postings \u2022 0.16% of absolute net movementNet\u2212\u20a6234.0kCredits \u20a60.00 \u00b7 Debits \u20a6234,000.00#67"
+                ],
+                [
+                  "CREDIT INTEREST OWEALTH",
+                  "20016044",
+                  "0",
+                  "20016044",
+                  "OWealth interest credit+\u20a6200,160.44326 postings \u2022 0.14% of absolute net movementNet+\u20a6200.2kCredits \u20a6200,160.44 \u00b7 Debits \u20a60.00#68"
+                ],
+                [
+                  "AREA ASSOCIATION MECHANICS",
+                  "0",
+                  "12200000",
+                  "-12200000",
+                  "AREA MECHANICS ASSOCIATION\u2212\u20a6122,000.0011 postings \u2022 0.08% of absolute net movementNet\u2212\u20a6122.0kCredits \u20a60.00 \u00b7 Debits \u20a6122,000.00#69"
+                ],
+                [
+                  "AND CITY RECOVERY TOW",
+                  "0",
+                  "12150000",
+                  "-12150000",
+                  "CITY TOW AND RECOVERY\u2212\u20a6121,500.006 postings \u2022 0.08% of absolute net movementNet\u2212\u20a6121.5kCredits \u20a60.00 \u00b7 Debits \u20a6121,500.00#70"
+                ],
+                [
+                  "REVERSAL",
+                  "9500000",
+                  "0",
+                  "9500000",
+                  "Reversal+\u20a695,000.001 postings \u2022 0.07% of absolute net movementNet+\u20a695.0kCredits \u20a695,000.00 \u00b7 Debits \u20a60.00#71"
+                ],
+                [
+                  "DISPATCH JOSHUA RIDER",
+                  "0",
+                  "5300000",
+                  "-5300000",
+                  "JOSHUA DISPATCH RIDER\u2212\u20a653,000.007 postings \u2022 0.04% of absolute net movementNet\u2212\u20a653.0kCredits \u20a60.00 \u00b7 Debits \u20a653,000.00#72"
+                ],
+                [
+                  "08090000041",
+                  "0",
+                  "4400000",
+                  "-4400000",
+                  "08090000041\u2212\u20a644,000.0018 postings \u2022 0.03% of absolute net movementNet\u2212\u20a644.0kCredits \u20a60.00 \u00b7 Debits \u20a644,000.00#73"
+                ],
+                [
+                  "08030000011",
+                  "0",
+                  "4200000",
+                  "-4200000",
+                  "08030000011\u2212\u20a642,000.0010 postings \u2022 0.03% of absolute net movementNet\u2212\u20a642.0kCredits \u20a60.00 \u00b7 Debits \u20a642,000.00#74"
+                ],
+                [
+                  "08020000022",
+                  "0",
+                  "3820000",
+                  "-3820000",
+                  "08020000022\u2212\u20a638,200.0012 postings \u2022 0.03% of absolute net movementNet\u2212\u20a638.2kCredits \u20a60.00 \u00b7 Debits \u20a638,200.00#75"
+                ],
+                [
+                  "08020000021",
+                  "0",
+                  "2470000",
+                  "-2470000",
+                  "08020000021\u2212\u20a624,700.0011 postings \u2022 0.02% of absolute net movementNet\u2212\u20a624.7kCredits \u20a60.00 \u00b7 Debits \u20a624,700.00#76"
+                ],
+                [
+                  "08030000014",
+                  "0",
+                  "2470000",
+                  "-2470000",
+                  "08030000014\u2212\u20a624,700.009 postings \u2022 0.02% of absolute net movementNet\u2212\u20a624.7kCredits \u20a60.00 \u00b7 Debits \u20a624,700.00#77"
+                ],
+                [
+                  "08030000013",
+                  "0",
+                  "2070000",
+                  "-2070000",
+                  "08030000013\u2212\u20a620,700.006 postings \u2022 0.01% of absolute net movementNet\u2212\u20a620.7kCredits \u20a60.00 \u00b7 Debits \u20a620,700.00#78"
+                ],
+                [
+                  "08030000012",
+                  "0",
+                  "1400000",
+                  "-1400000",
+                  "08030000012\u2212\u20a614,000.005 postings \u2022 0.01% of absolute net movementNet\u2212\u20a614.0kCredits \u20a60.00 \u00b7 Debits \u20a614,000.00#79"
+                ],
+                [
+                  "08050000031",
+                  "0",
+                  "1370000",
+                  "-1370000",
+                  "08050000031\u2212\u20a613,700.008 postings \u2022 0.01% of absolute net movementNet\u2212\u20a613.7kCredits \u20a60.00 \u00b7 Debits \u20a613,700.00#80"
+                ],
+                [
+                  "08050000032",
+                  "0",
+                  "1140000",
+                  "-1140000",
+                  "08050000032\u2212\u20a611,400.007 postings \u2022 0.01% of absolute net movementNet\u2212\u20a611.4kCredits \u20a60.00 \u00b7 Debits \u20a611,400.00#81"
+                ],
+                [
+                  "FEE TRANSFER",
+                  "0",
+                  "186000",
+                  "-186000",
+                  "Transfer Fee\u2212\u20a61,860.0054 postings \u2022 0.00% of absolute net movementNet\u2212\u20a61.9kCredits \u20a60.00 \u00b7 Debits \u20a61,860.00#82"
+                ]
+              ]
+            }
+          },
+          "page_errors": []
+        }
+      ],
+      "parser_matches": 6,
+      "party_equal": true,
+      "scope": "In-memory browser with embedded CSP; all external requests blocked. Direct parser calls, default dashboard only; not full UI import or hosted HTTP CSP."
+    },
+    "CP15-011E_followup.json": {
+      "scope": "In-memory Chromium; network blocked; export interception suppresses actual download; opaque origin may prevent Blob validation; default fixture only.",
+      "runs": [
+        {
+          "file": "AjeWise_CP15-009_Working_Candidate.zip",
+          "sha256": "3d9ae4898276b766eab39c730f3301adb2fcd6cf717aadd63c9eab2c321d7035",
+          "selection": {
+            "selected": true,
+            "aria": "true",
+            "cleared": true
+          },
+          "privacy_prompt": {
+            "populated": true,
+            "length": 1336
+          },
+          "csv_content": "\"Name\",\"Amount\"\r\n\"Fictional\",\"12.50\"",
+          "html_export": null,
+          "errors": []
+        },
+        {
+          "file": "AjeWise_CP15-011D_Source_Candidate.zip",
+          "sha256": "6c03b53a053e16d05af5a3aeea215df31ade50d0649f94656b46873aa7c5c9a1",
+          "selection": {
+            "selected": true,
+            "aria": "true",
+            "cleared": true
+          },
+          "privacy_prompt": {
+            "populated": true,
+            "length": 1336
+          },
+          "csv_content": "\"Name\",\"Amount\"\r\n\"Fictional\",\"12.50\"",
+          "html_export": null,
+          "errors": []
+        }
+      ]
+    },
+    "CP15-011E_export_fallback.json": {
+      "scope": "In-memory opaque origin; external requests blocked; export anchor click intercepted, not a real download.",
+      "runs": [
+        {
+          "file": "AjeWise_CP15-009_Working_Candidate.zip",
+          "sha256": "3d9ae4898276b766eab39c730f3301adb2fcd6cf717aadd63c9eab2c321d7035",
+          "context": {
+            "origin": "null",
+            "secure": false,
+            "crypto": false
+          },
+          "export": {
+            "clicked": false,
+            "size": 0
+          },
+          "dialogs": [
+            "Download a private, read-only HTML dashboard for CITYLINE MOBILITY SERVICES (DEMO)? Includes both credits and debits for selected counterparties within current Overview filters. Original narrations and through-counterparty names are omitted. This file is not encrypted. Share only with intended recipients.",
+            "Report could not be generated securely in this browser."
+          ],
+          "page_errors": []
+        },
+        {
+          "file": "AjeWise_CP15-011D_Source_Candidate.zip",
+          "sha256": "6c03b53a053e16d05af5a3aeea215df31ade50d0649f94656b46873aa7c5c9a1",
+          "context": {
+            "origin": "null",
+            "secure": false,
+            "crypto": false
+          },
+          "export": {
+            "clicked": false,
+            "size": 0
+          },
+          "dialogs": [
+            "Download a private, read-only HTML dashboard for CITYLINE MOBILITY SERVICES (DEMO)? Includes both credits and debits for selected counterparties within current Overview filters. Original narrations and through-counterparty names are omitted. This file is not encrypted. Share only with intended recipients.",
+            "Report could not be generated securely in this browser."
+          ],
+          "page_errors": []
+        }
+      ]
+    }
+  },
+  "formal_closures": 0,
+  "production_approved": false
+}

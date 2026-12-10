@@ -1,0 +1,19 @@
+{
+  "scope": "Intercepted synthetic HTTPS origin; external requests blocked; export anchor click intercepted, not a real download.",
+  "runs": [
+    {
+      "file": "AjeWise_CP15-009_Working_Candidate.zip",
+      "sha256": "3d9ae4898276b766eab39c730f3301adb2fcd6cf717aadd63c9eab2c321d7035",
+      "error": "Page.goto: net::ERR_BLOCKED_BY_ADMINISTRATOR at https://fixture.invalid/\nCall log:\n  - navigating to \"https://fixture.invalid/\", waiting until \"load\"\n",
+      "dialogs": [],
+      "page_errors": []
+    },
+    {
+      "file": "AjeWise_CP15-011D_Source_Candidate.zip",
+      "sha256": "6c03b53a053e16d05af5a3aeea215df31ade50d0649f94656b46873aa7c5c9a1",
+      "error": "Page.goto: net::ERR_BLOCKED_BY_ADMINISTRATOR at https://fixture.invalid/\nCall log:\n  - navigating to \"https://fixture.invalid/\", waiting until \"load\"\n",
+      "dialogs": [],
+      "page_errors": []
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "component": "JSZip 3.10.1",
+  "distribution_sha256": "acc7e41455a80765b5fd9c7ee1b8078a6d160bbbca455aeae854de65c947d59e",
+  "lockfile_versions": {
+    "pako": "1.0.5",
+    "lie": "3.3.0",
+    "immediate": "3.0.6",
+    "setimmediate": "1.0.5",
+    "readable-stream": "2.3.6"
+  },
+  "limitations": [
+    "Runtime evidence reviewed, not rerun by this script",
+    "Individual transitive archives unavailable; exact compiled versions not independently verified",
+    "No comprehensive SCA or registry signature verification"
+  ],
+  "evidence_identity": {
+    "checkpoint": "CP14",
+    "assessed_html_sha256": "26b270bfaadb71b67249452666c3716dc08cb929191e719aa0fb7b95a8d261ff",
+    "assessed_package_sha256": "c2d89268a5e024644b8825518baf41a7083a722d2693b1960cce474a7de2640b",
+    "assessed_version": "v1.5.20-dev.21-print-fix-csv1",
+    "staging_environment": "https://ajewise-cp14-test.bigxpt.workers.dev/",
+    "provenance": "retained developer summary; not newly executed or independently reproduced",
+    "applies_to_current_application": false
+  }
+}

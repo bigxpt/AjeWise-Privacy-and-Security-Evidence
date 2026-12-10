@@ -1,0 +1,447 @@
+{
+  "package": "AjeWise_CP15-011F_Staging_Candidate.zip",
+  "passed": 110,
+  "total": 110,
+  "checks": [
+    {
+      "check": "ZIP unique paths",
+      "passed": true
+    },
+    {
+      "check": "ZIP CRC",
+      "passed": true
+    },
+    {
+      "check": "Release manifest coverage",
+      "passed": true
+    },
+    {
+      "check": "Release: COPYRIGHT.txt",
+      "passed": true
+    },
+    {
+      "check": "Release: RELEASE_README.txt",
+      "passed": true
+    },
+    {
+      "check": "Release: THIRD_PARTY_NOTICES.txt",
+      "passed": true
+    },
+    {
+      "check": "Release: _headers",
+      "passed": true
+    },
+    {
+      "check": "Release: index.html",
+      "passed": true
+    },
+    {
+      "check": "Release: llms.txt",
+      "passed": true
+    },
+    {
+      "check": "Release: privacy-evidence/accessibility-guide.txt",
+      "passed": true
+    },
+    {
+      "check": "Release: privacy-evidence/ai-verification-question.txt",
+      "passed": true
+    },
+    {
+      "check": "Release: privacy-evidence/candidate-integrity.json",
+      "passed": true
+    },
+    {
+      "check": "Release: privacy-evidence/csv-helper-tests.json",
+      "passed": true
+    },
+    {
+      "check": "Release: privacy-evidence/dependency-transparency.json",
+      "passed": true
+    },
+    {
+      "check": "Release: privacy-evidence/fictional-statement.csv",
+      "passed": true
+    },
+    {
+      "check": "Release: privacy-evidence/final-validation.json",
+      "passed": true
+    },
+    {
+      "check": "Release: privacy-evidence/index.html",
+      "passed": true
+    },
+    {
+      "check": "Release: privacy-evidence/known-limitations.txt",
+      "passed": true
+    },
+    {
+      "check": "Release: privacy-evidence/manifest.json",
+      "passed": true
+    },
+    {
+      "check": "Release: privacy-evidence/offline-verification-guide.txt",
+      "passed": true
+    },
+    {
+      "check": "Release: privacy-evidence/privacy-test-guide.txt",
+      "passed": true
+    },
+    {
+      "check": "Release: privacy-evidence/privacy-verification.json",
+      "passed": true
+    },
+    {
+      "check": "Release: privacy-evidence/public-verification-pack.zip",
+      "passed": true
+    },
+    {
+      "check": "Release: privacy-evidence/release-lineage.json",
+      "passed": true
+    },
+    {
+      "check": "Release: privacy-evidence/resource-verification.json",
+      "passed": true
+    },
+    {
+      "check": "Release: privacy-evidence/sec1-regression-summary.json",
+      "passed": true
+    },
+    {
+      "check": "Release: privacy-evidence/security-assessment.json",
+      "passed": true
+    },
+    {
+      "check": "Release: privacy-evidence/security-controls.json",
+      "passed": true
+    },
+    {
+      "check": "Release: privacy-evidence/security-findings-register.json",
+      "passed": true
+    },
+    {
+      "check": "Release: privacy-evidence/staging-accessibility-004a.json",
+      "passed": true
+    },
+    {
+      "check": "Release: privacy-evidence/staging-accessibility.json",
+      "passed": true
+    },
+    {
+      "check": "Release: privacy-evidence/technical-review.txt",
+      "passed": true
+    },
+    {
+      "check": "Release: privacy-evidence/technical-verification.json",
+      "passed": true
+    },
+    {
+      "check": "Release: privacy-evidence/verification-index.json",
+      "passed": true
+    },
+    {
+      "check": "Release: robots.txt",
+      "passed": true
+    },
+    {
+      "check": "Release: sitemap.xml",
+      "passed": true
+    },
+    {
+      "check": "Release: verify.txt",
+      "passed": true
+    },
+    {
+      "check": "Evidence manifest coverage",
+      "passed": true
+    },
+    {
+      "check": "Evidence: accessibility-guide.txt",
+      "passed": true
+    },
+    {
+      "check": "Evidence: ai-verification-question.txt",
+      "passed": true
+    },
+    {
+      "check": "Evidence: candidate-integrity.json",
+      "passed": true
+    },
+    {
+      "check": "Evidence: csv-helper-tests.json",
+      "passed": true
+    },
+    {
+      "check": "Evidence: dependency-transparency.json",
+      "passed": true
+    },
+    {
+      "check": "Evidence: fictional-statement.csv",
+      "passed": true
+    },
+    {
+      "check": "Evidence: final-validation.json",
+      "passed": true
+    },
+    {
+      "check": "Evidence: index.html",
+      "passed": true
+    },
+    {
+      "check": "Evidence: known-limitations.txt",
+      "passed": true
+    },
+    {
+      "check": "Evidence: offline-verification-guide.txt",
+      "passed": true
+    },
+    {
+      "check": "Evidence: privacy-test-guide.txt",
+      "passed": true
+    },
+    {
+      "check": "Evidence: privacy-verification.json",
+      "passed": true
+    },
+    {
+      "check": "Evidence: public-verification-pack.zip",
+      "passed": true
+    },
+    {
+      "check": "Evidence: release-lineage.json",
+      "passed": true
+    },
+    {
+      "check": "Evidence: resource-verification.json",
+      "passed": true
+    },
+    {
+      "check": "Evidence: sec1-regression-summary.json",
+      "passed": true
+    },
+    {
+      "check": "Evidence: security-assessment.json",
+      "passed": true
+    },
+    {
+      "check": "Evidence: security-controls.json",
+      "passed": true
+    },
+    {
+      "check": "Evidence: security-findings-register.json",
+      "passed": true
+    },
+    {
+      "check": "Evidence: staging-accessibility-004a.json",
+      "passed": true
+    },
+    {
+      "check": "Evidence: staging-accessibility.json",
+      "passed": true
+    },
+    {
+      "check": "Evidence: technical-review.txt",
+      "passed": true
+    },
+    {
+      "check": "Evidence: technical-verification.json",
+      "passed": true
+    },
+    {
+      "check": "Evidence: verification-index.json",
+      "passed": true
+    },
+    {
+      "check": "Current HTML identity",
+      "passed": true
+    },
+    {
+      "check": "Version consistency",
+      "passed": true
+    },
+    {
+      "check": "Evidence revision consistency",
+      "passed": true
+    },
+    {
+      "check": "Production pending",
+      "passed": true
+    },
+    {
+      "check": "Verification document current hash",
+      "passed": true
+    },
+    {
+      "check": "Historical hash differs",
+      "passed": true
+    },
+    {
+      "check": "CP14 scope: security-assessment",
+      "passed": true
+    },
+    {
+      "check": "CP14 scope: privacy-verification",
+      "passed": true
+    },
+    {
+      "check": "CP14 scope: technical-verification",
+      "passed": true
+    },
+    {
+      "check": "CP14 scope: dependency-transparency",
+      "passed": true
+    },
+    {
+      "check": "CSP script hashes /",
+      "passed": true
+    },
+    {
+      "check": "CSP network restriction /",
+      "passed": true
+    },
+    {
+      "check": "CSP script hashes /index.html",
+      "passed": true
+    },
+    {
+      "check": "CSP network restriction /index.html",
+      "passed": true
+    },
+    {
+      "check": "Evidence link: verification-index.json",
+      "passed": true
+    },
+    {
+      "check": "Evidence link: technical-review.txt",
+      "passed": true
+    },
+    {
+      "check": "Evidence link: candidate-integrity.json",
+      "passed": true
+    },
+    {
+      "check": "Evidence link: release-lineage.json",
+      "passed": true
+    },
+    {
+      "check": "Evidence link: security-assessment.json",
+      "passed": true
+    },
+    {
+      "check": "Evidence link: privacy-verification.json",
+      "passed": true
+    },
+    {
+      "check": "Evidence link: technical-verification.json",
+      "passed": true
+    },
+    {
+      "check": "Evidence link: dependency-transparency.json",
+      "passed": true
+    },
+    {
+      "check": "Evidence link: fictional-statement.csv",
+      "passed": true
+    },
+    {
+      "check": "Evidence link: known-limitations.txt",
+      "passed": true
+    },
+    {
+      "check": "Evidence link: ai-verification-question.txt",
+      "passed": true
+    },
+    {
+      "check": "Evidence link: technical-review.txt",
+      "passed": true
+    },
+    {
+      "check": "Evidence link: manifest.json",
+      "passed": true
+    },
+    {
+      "check": "Evidence link: verification-index.json",
+      "passed": true
+    },
+    {
+      "check": "Evidence link: ../release-manifest.json",
+      "passed": true
+    },
+    {
+      "check": "Evidence link: ../verify.txt",
+      "passed": true
+    },
+    {
+      "check": "Evidence link: ../",
+      "passed": true
+    },
+    {
+      "check": "Evidence link: ../THIRD_PARTY_NOTICES.txt",
+      "passed": true
+    },
+    {
+      "check": "Evidence link: ../robots.txt",
+      "passed": true
+    },
+    {
+      "check": "Evidence link: ../sitemap.xml",
+      "passed": true
+    },
+    {
+      "check": "Evidence link: ../llms.txt",
+      "passed": true
+    },
+    {
+      "check": "Evidence link: accessibility-guide.txt",
+      "passed": true
+    },
+    {
+      "check": "Evidence link: staging-accessibility.json",
+      "passed": true
+    },
+    {
+      "check": "Evidence link: security-findings-register.json",
+      "passed": true
+    },
+    {
+      "check": "Evidence link: security-controls.json",
+      "passed": true
+    },
+    {
+      "check": "Evidence link: csv-helper-tests.json",
+      "passed": true
+    },
+    {
+      "check": "Evidence link: staging-accessibility-004a.json",
+      "passed": true
+    },
+    {
+      "check": "Evidence link: resource-verification.json",
+      "passed": true
+    },
+    {
+      "check": "Evidence link: public-verification-pack.zip",
+      "passed": true
+    },
+    {
+      "check": "Evidence link: offline-verification-guide.txt",
+      "passed": true
+    },
+    {
+      "check": "Evidence link: privacy-test-guide.txt",
+      "passed": true
+    },
+    {
+      "check": "Evidence link: final-validation.json",
+      "passed": true
+    },
+    {
+      "check": "Evidence link: sec1-regression-summary.json",
+      "passed": true
+    },
+    {
+      "check": "External ZIP fingerprint",
+      "passed": true
+    }
+  ]
+}
