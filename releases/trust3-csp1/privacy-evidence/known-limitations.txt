@@ -1,0 +1,14 @@
+Controlled Public Trial: use fictional or properly anonymised records only.
+No independent security certification or formal finding closure.
+Dependency assurance and realistic workbook performance remain incomplete.
+Commercial navigation restrictions are not complete source isolation.
+Production hosting, evidence accessibility, final candidate regression and focused UAT remain pending.
+No guarantee of zero vulnerabilities, absolute privacy or forensic deletion.
+
+CP15-006: historical Trust1 evidence revision; hosted validation pending. Six fictional CSV/XLSX parser cases measured; see privacy-evidence/resource-verification.json for results and limits. No resource ceiling or hosted runtime assurance established.
+
+CP15-007: presentation revision; prior CSV and resource tests retain Trust1 fingerprint 917a558d97c93cc2e8ba18d666df92827a8991ebb92644092049e3012585ff52. No fresh hosted or full UI verification.
+
+CP15-008: AI prompt and offline evidence pack added; only the dedicated privacy script changed and its CSP hash was updated. Earlier tests remain historical; hosted and browser regression pending.
+
+CP15-009: corrected stale embedded CSP script hash; scripts unchanged. Hosted verification pending.

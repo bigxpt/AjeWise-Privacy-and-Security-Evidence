@@ -1,0 +1,122 @@
+{
+  "scope": "Historical CP14 findings, not fresh scanner results",
+  "identity": {
+    "checkpoint": "CP14",
+    "assessed_html_sha256": "26b270bfaadb71b67249452666c3716dc08cb929191e719aa0fb7b95a8d261ff",
+    "assessed_package_sha256": "c2d89268a5e024644b8825518baf41a7083a722d2693b1960cce474a7de2640b",
+    "assessed_version": "v1.5.20-dev.21-print-fix-csv1",
+    "staging_environment": "https://ajewise-cp14-test.bigxpt.workers.dev/",
+    "provenance": "retained developer summary; not newly executed or independently reproduced",
+    "applies_to_current_application": false
+  },
+  "findings": [
+    {
+      "id": "CP14:SAST-0001",
+      "disposition": "Likely false positive — scoped",
+      "severity": "medium",
+      "formal_status": "open / not formally closed",
+      "evidence": "security-assessment.json; developer summary only",
+      "missing": [
+        "original rule and description",
+        "source location or runtime trace",
+        "finding-specific rationale and retest"
+      ],
+      "current_build_applicability": "not established"
+    },
+    {
+      "id": "CP14:SAST-0002",
+      "disposition": "Likely false positive — scoped",
+      "severity": "medium",
+      "formal_status": "open / not formally closed",
+      "evidence": "security-assessment.json; developer summary only",
+      "missing": [
+        "original rule and description",
+        "source location or runtime trace",
+        "finding-specific rationale and retest"
+      ],
+      "current_build_applicability": "not established"
+    },
+    {
+      "id": "CP14:SAST-0003",
+      "disposition": "Rule not applicable",
+      "severity": "medium",
+      "formal_status": "open / not formally closed",
+      "evidence": "security-assessment.json; developer summary only",
+      "missing": [
+        "original rule and description",
+        "source location or runtime trace",
+        "finding-specific rationale and retest"
+      ],
+      "current_build_applicability": "not established"
+    },
+    {
+      "id": "CP14:SAST-0004",
+      "disposition": "Constrained dependency — residual",
+      "severity": "medium",
+      "formal_status": "open / not formally closed",
+      "evidence": "security-assessment.json; developer summary only",
+      "missing": [
+        "original rule and description",
+        "source location or runtime trace",
+        "finding-specific rationale and retest"
+      ],
+      "current_build_applicability": "not established"
+    },
+    {
+      "id": "CP14:SAST-0005",
+      "disposition": "Constrained dependency — residual",
+      "severity": "medium",
+      "formal_status": "open / not formally closed",
+      "evidence": "security-assessment.json; developer summary only",
+      "missing": [
+        "original rule and description",
+        "source location or runtime trace",
+        "finding-specific rationale and retest"
+      ],
+      "current_build_applicability": "not established"
+    },
+    {
+      "id": "CP14:SAST-0006",
+      "disposition": "Rule not applicable",
+      "severity": "medium",
+      "formal_status": "open / not formally closed",
+      "evidence": "security-assessment.json; developer summary only",
+      "missing": [
+        "original rule and description",
+        "source location or runtime trace",
+        "finding-specific rationale and retest"
+      ],
+      "current_build_applicability": "not established"
+    },
+    {
+      "id": "CP14:IAST-0001",
+      "disposition": "Likely false positive — scoped",
+      "severity": null,
+      "formal_status": "open / not formally closed",
+      "evidence": "security-assessment.json; developer summary only",
+      "missing": [
+        "original rule and description",
+        "source location or runtime trace",
+        "finding-specific rationale and retest"
+      ],
+      "current_build_applicability": "not established"
+    },
+    {
+      "id": "CP14:IAST-0002",
+      "disposition": "Likely false positive — scoped",
+      "severity": null,
+      "formal_status": "open / not formally closed",
+      "evidence": "security-assessment.json; developer summary only",
+      "missing": [
+        "original rule and description",
+        "source location or runtime trace",
+        "finding-specific rationale and retest"
+      ],
+      "current_build_applicability": "not established"
+    }
+  ],
+  "iast_severity_note": "One high and one low; per-ID mapping unavailable",
+  "formal_closures": 0,
+  "historical_43_note": "Different builds and coverage; count change is not risk reduction.",
+  "current_controls": "security-controls.json"
+}

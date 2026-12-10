@@ -1,0 +1,14 @@
+CP15-005 — Hosted accessibility guide
+Deploy extracted candidate to staging first. Production URLs are canonical; for staging substitute only the origin. CP15-004 staging returned 307 for /index.html and /privacy-evidence/index.html, redirecting to / and /privacy-evidence/ respectively. Both canonical destinations matched expected bytes. Preserve this routing or equivalent direct delivery. Do not hash redirect bodies as files. Missing evidence must return 404, not SPA fallback HTML. Ensure _headers is applied by the serving layer; do not publish it. Avoid byte-changing transformations and unnecessary access challenges without weakening security controls. robots.txt is advisory only.
+Run verify_http_004A.py with the exact ZIP and selected origin. Canonical requests must return 200; explicit HTML aliases may return 200 or one expected same-origin redirect followed by 200. Final bytes, media types and applicable headers must match. Preserve the JSON report. No real financial data required. This does not emulate AI platforms or prove runtime privacy.
+Cloudflare Report-To and NEL were observed on CP15-004; hosting-level network error telemetry is distinct from browser-local financial processing. No financial payload transmission is established by these headers.
+
+CP15-005: historical CP15-004A staging passed 27/27; new candidate hosted validation pending. Selected current CSV helper tests passed; no formal finding closures. See security-findings-register.json, security-controls.json, csv-helper-tests.json and staging-accessibility-004a.json under privacy-evidence/.
+
+CP15-006: historical Trust1 evidence revision; hosted validation pending. Six fictional CSV/XLSX parser cases measured; see privacy-evidence/resource-verification.json for results and limits. No resource ceiling or hosted runtime assurance established.
+
+CP15-007: presentation revision; prior CSV and resource tests retain Trust1 fingerprint 917a558d97c93cc2e8ba18d666df92827a8991ebb92644092049e3012585ff52. No fresh hosted or full UI verification.
+
+CP15-008: AI prompt and offline evidence pack added; only the dedicated privacy script changed and its CSP hash was updated. Earlier tests remain historical; hosted and browser regression pending.
+
+CP15-009: corrected stale embedded CSP script hash; scripts unchanged. Hosted verification pending.

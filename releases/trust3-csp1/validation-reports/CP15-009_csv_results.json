@@ -1,0 +1,104 @@
+{
+  "node": "v22.16.0",
+  "tests": [
+    {
+      "name": "prefix \"=1+1\"",
+      "actual": "'=1+1",
+      "expected": "'=1+1",
+      "passed": true
+    },
+    {
+      "name": "prefix \"+1\"",
+      "actual": "'+1",
+      "expected": "'+1",
+      "passed": true
+    },
+    {
+      "name": "prefix \"-1\"",
+      "actual": "'-1",
+      "expected": "'-1",
+      "passed": true
+    },
+    {
+      "name": "prefix \"@SUM(1)\"",
+      "actual": "'@SUM(1)",
+      "expected": "'@SUM(1)",
+      "passed": true
+    },
+    {
+      "name": "prefix \"  =1\"",
+      "actual": "'  =1",
+      "expected": "'  =1",
+      "passed": true
+    },
+    {
+      "name": "prefix \"\\tplain\"",
+      "actual": "'\tplain",
+      "expected": "'\tplain",
+      "passed": true
+    },
+    {
+      "name": "prefix \"\\rplain\"",
+      "actual": "'\rplain",
+      "expected": "'\rplain",
+      "passed": true
+    },
+    {
+      "name": "prefix \"\\nplain\"",
+      "actual": "'\nplain",
+      "expected": "'\nplain",
+      "passed": true
+    },
+    {
+      "name": "prefix \"\u200b=1\"",
+      "actual": "'\u200b=1",
+      "expected": "'\u200b=1",
+      "passed": true
+    },
+    {
+      "name": "prefix \"\uff1d1\"",
+      "actual": "'\uff1d1",
+      "expected": "'\uff1d1",
+      "passed": true
+    },
+    {
+      "name": "ordinary text",
+      "actual": "ordinary",
+      "expected": "ordinary",
+      "passed": true
+    },
+    {
+      "name": "null",
+      "actual": "",
+      "expected": "",
+      "passed": true
+    },
+    {
+      "name": "quoted field",
+      "actual": "\"a\"\"b\"",
+      "expected": "\"a\"\"b\"",
+      "passed": true
+    },
+    {
+      "name": "negative numeric column",
+      "actual": "\"amount\"\r\n\"-12.50\"",
+      "expected": "\"amount\"\r\n\"-12.50\"",
+      "passed": true
+    },
+    {
+      "name": "negative text column",
+      "actual": "\"amount\"\r\n\"'-12.50\"",
+      "expected": "\"amount\"\r\n\"'-12.50\"",
+      "passed": true
+    },
+    {
+      "name": "formula in numeric column",
+      "actual": "\"amount\"\r\n\"'-1+2\"",
+      "expected": "\"amount\"\r\n\"'-1+2\"",
+      "passed": true
+    }
+  ],
+  "passed": 16,
+  "total": 16,
+  "application_sha256": "57f978fc898ba9ff4a16894807eb9804adc1de6adc0a34d00b9b97bbb62cebf1"
+}

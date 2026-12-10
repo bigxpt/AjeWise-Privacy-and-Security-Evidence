@@ -1,0 +1,173 @@
+{
+  "release": "1.5.20-dev.21-print-fix-csv1-trust3-csp1",
+  "evidence_revision": "CP15-009",
+  "edition": "Public_Trial",
+  "status": "review candidate; production verification pending",
+  "files": [
+    {
+      "file": "COPYRIGHT.txt",
+      "size_bytes": 1086,
+      "sha256": "38b4503df7215e39a80cc7c3eaefcdcb6ddcbedfe91d8844d075c844a1b20690"
+    },
+    {
+      "file": "RELEASE_README.txt",
+      "size_bytes": 2466,
+      "sha256": "d96a56cd0731ee9866097f8eeda53de9d20f7675746d1a68e8cc66c764d2155d"
+    },
+    {
+      "file": "THIRD_PARTY_NOTICES.txt",
+      "size_bytes": 13128,
+      "sha256": "70b9a0cac3223a68d382f848ca7840dd35849f3a93eef8a22cc50f25aabd744d"
+    },
+    {
+      "file": "_headers",
+      "size_bytes": 1710,
+      "sha256": "9855106cdb1cfa7135475ec85b1de0664261390347122bd120c531824cf364c5"
+    },
+    {
+      "file": "index.html",
+      "size_bytes": 5437635,
+      "sha256": "3d9ae4898276b766eab39c730f3301adb2fcd6cf717aadd63c9eab2c321d7035"
+    },
+    {
+      "file": "llms.txt",
+      "size_bytes": 3405,
+      "sha256": "722c86343220c4545c6c9ea0cd084baa6806aebf93b42842eded925078676371"
+    },
+    {
+      "file": "privacy-evidence/accessibility-guide.txt",
+      "size_bytes": 2337,
+      "sha256": "57d57a42030788a677dcea684cda11d891c56b1ff8b9238fffb0287991320ade"
+    },
+    {
+      "file": "privacy-evidence/ai-verification-question.txt",
+      "size_bytes": 1337,
+      "sha256": "92f273199a9e554745719008c046c32de62a68d4455a7c676b2121d1333234e0"
+    },
+    {
+      "file": "privacy-evidence/candidate-integrity.json",
+      "size_bytes": 1377,
+      "sha256": "7976334f6d650dec6bdac22d02229ae4b258eecb6a5acd0a3198d77a30c8d4ec"
+    },
+    {
+      "file": "privacy-evidence/csv-helper-tests.json",
+      "size_bytes": 2554,
+      "sha256": "6e3ecd7a33a08f35f17064385714b3c0eccb2e3142f0e1e9cb686bee7d3d6684"
+    },
+    {
+      "file": "privacy-evidence/dependency-transparency.json",
+      "size_bytes": 1055,
+      "sha256": "637643744ebce1b4ba3d99137931105d6f4411afd7c9e4234462b8cfc51c8aa5"
+    },
+    {
+      "file": "privacy-evidence/fictional-statement.csv",
+      "size_bytes": 127,
+      "sha256": "2f45d6b09de7ac42c747ac6ccb0fa95654966539b67504183c98eac9f4e14aa0"
+    },
+    {
+      "file": "privacy-evidence/final-validation.json",
+      "size_bytes": 5944,
+      "sha256": "dca817b072bc477a9e44ef8918fd8ec911907a3695ef80a33d65425512b8dbc7"
+    },
+    {
+      "file": "privacy-evidence/index.html",
+      "size_bytes": 3966,
+      "sha256": "1eb99e7091074681d1adbdeec1bcd0267f87e24b8a122df6b86eac8d4c2dcee9"
+    },
+    {
+      "file": "privacy-evidence/known-limitations.txt",
+      "size_bytes": 1215,
+      "sha256": "24db40202f40073c29287996d33636fdd6a6a653c4caa3aa0690bc8d8641b0a7"
+    },
+    {
+      "file": "privacy-evidence/manifest.json",
+      "size_bytes": 2259,
+      "sha256": "98861559dd90b2e5bc424e12bcacda5109389503a24bb8e45be8100de73e4691"
+    },
+    {
+      "file": "privacy-evidence/offline-verification-guide.txt",
+      "size_bytes": 1215,
+      "sha256": "5414bf18c468e98896263e687f47b7848dd84893fd21fae63784892037ee6cdf"
+    },
+    {
+      "file": "privacy-evidence/privacy-test-guide.txt",
+      "size_bytes": 977,
+      "sha256": "ac9cac3a474d9285141e56f3f2cc362e62c1d7b8f9948e76865760d7c593af6e"
+    },
+    {
+      "file": "privacy-evidence/privacy-verification.json",
+      "size_bytes": 1407,
+      "sha256": "e1cc5683eb7778abfd09d3786d4169a7c1a2e9b3ccfe96e5cd1757cec75c35c6"
+    },
+    {
+      "file": "privacy-evidence/public-verification-pack.zip",
+      "size_bytes": 32305,
+      "sha256": "e5e6ea930495fdd587cb793a3044b276d006c1e6d4756f6945c778137bacf838"
+    },
+    {
+      "file": "privacy-evidence/release-lineage.json",
+      "size_bytes": 2505,
+      "sha256": "dd22196407d849560ac047745926abafe6e4d48284e4d4ece11253716f052644"
+    },
+    {
+      "file": "privacy-evidence/resource-verification.json",
+      "size_bytes": 5126,
+      "sha256": "0800dc8568af1081278d9b2cbd0d1b5da08b9dd99c3030f33198a6f761309ac6"
+    },
+    {
+      "file": "privacy-evidence/security-assessment.json",
+      "size_bytes": 2226,
+      "sha256": "799efa6367b8d83acddd438cd65277de5f08723815f946662d4088884a054b3d"
+    },
+    {
+      "file": "privacy-evidence/security-controls.json",
+      "size_bytes": 1261,
+      "sha256": "19678dba2fd7c55b83cd0fcaae91fc3251f4608622890da5ae1deb0aadda673a"
+    },
+    {
+      "file": "privacy-evidence/security-findings-register.json",
+      "size_bytes": 4554,
+      "sha256": "c8d4de4bf911be18fd6fbe810412b52301f99b1fa591cb2d954f2a5ceda9d2f6"
+    },
+    {
+      "file": "privacy-evidence/staging-accessibility-004a.json",
+      "size_bytes": 21049,
+      "sha256": "e918cc5ee59c1ce926566bf2c40edaad551b3232f7ba12404074bbaa44d7370f"
+    },
+    {
+      "file": "privacy-evidence/staging-accessibility.json",
+      "size_bytes": 17701,
+      "sha256": "033264da32a998cde07e64a42cd7a064a3446bcbc69c621a92b9101314e4098f"
+    },
+    {
+      "file": "privacy-evidence/technical-review.txt",
+      "size_bytes": 4507,
+      "sha256": "07d754ba284ccdd6e5fa82a714d20b603ee6adad38d0e9f7139b736ad30533f8"
+    },
+    {
+      "file": "privacy-evidence/technical-verification.json",
+      "size_bytes": 2067,
+      "sha256": "a42cbee672530096ac47a11e205df3ff8e3dc9079271c45a2cde7a6eb1d767b3"
+    },
+    {
+      "file": "privacy-evidence/verification-index.json",
+      "size_bytes": 17703,
+      "sha256": "ad8119b5e0b18680645f5fbe3a99c3c95563aa3852133d59e853ab4beb9b5148"
+    },
+    {
+      "file": "robots.txt",
+      "size_bytes": 79,
+      "sha256": "d4e3c30af32ca28680b40d2abfa994a66825112689156c568b7b0b67c976ecba"
+    },
+    {
+      "file": "sitemap.xml",
+      "size_bytes": 2933,
+      "sha256": "394970e546e7119feb0b7211590f6785c8221075a937bda838e9623231a24a58"
+    },
+    {
+      "file": "verify.txt",
+      "size_bytes": 2215,
+      "sha256": "deb578907e8bf232f008dacda972409a80e424f798e8178dfb9906335817d2ff"
+    }
+  ]
+}

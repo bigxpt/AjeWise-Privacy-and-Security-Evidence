@@ -1,0 +1,57 @@
+{
+  "candidate_sha256": "c2d89268a5e024644b8825518baf41a7083a722d2693b1960cce474a7de2640b",
+  "public_trial_checks": {
+    "script hashes": true,
+    "manifest": true,
+    "demo": true,
+    "reconciliation": true,
+    "bad.csv": true,
+    "bad.xlsx": true,
+    "bad.pdf": true,
+    "bad.txt": true,
+    "unchanged": true,
+    "import": true,
+    "negative export": true,
+    "narration protection": true,
+    "reset": true,
+    "navigation transactions": true,
+    "navigation exceptions": true,
+    "navigation findings": true,
+    "navigation integrity": true,
+    "navigation accountability": true,
+    "navigation awareness": true,
+    "navigation control": true,
+    "navigation security": true,
+    "navigation growth": true,
+    "navigation freedom": true,
+    "no errors": true,
+    "package unchanged": true
+  },
+  "public_trial_passed": 25,
+  "public_trial_total": 25,
+  "scope": "In-memory Chromium with external requests blocked and service workers disabled; direct application functions, not complete UI workflows. Prior evidence not fresh execution. No deployment or formal closure.",
+  "fictional_reconciliation": {
+    "opening": 100,
+    "credits": 1000.25,
+    "debits": 200.1,
+    "net": 800.15,
+    "closing": 900.15,
+    "transactions": 2
+  },
+  "resource_tests": {
+    "cases": 5,
+    "passed": 5,
+    "peak_sampled_browser_tree_rss_bytes": 1070186496,
+    "max_timer_gap_ms": 352.8999999994412,
+    "limitation": "Synthetic XML processing, not full workbook imports; aggregate RSS may double count shared memory."
+  },
+  "evidence_identity": {
+    "checkpoint": "CP14",
+    "assessed_html_sha256": "26b270bfaadb71b67249452666c3716dc08cb929191e719aa0fb7b95a8d261ff",
+    "assessed_package_sha256": "c2d89268a5e024644b8825518baf41a7083a722d2693b1960cce474a7de2640b",
+    "assessed_version": "v1.5.20-dev.21-print-fix-csv1",
+    "staging_environment": "https://ajewise-cp14-test.bigxpt.workers.dev/",
+    "provenance": "retained developer summary; not newly executed or independently reproduced",
+    "applies_to_current_application": false
+  }
+}

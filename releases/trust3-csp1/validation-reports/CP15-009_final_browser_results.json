@@ -1,0 +1,198 @@
+{
+  "application_sha256": "3d9ae4898276b766eab39c730f3301adb2fcd6cf717aadd63c9eab2c321d7035",
+  "browser": "144.0.7559.96",
+  "navigation_error": "Page.goto: net::ERR_BLOCKED_BY_ADMINISTRATOR at http://127.0.0.1:43945/\nCall log:\n  - navigating to \"http://127.0.0.1:43945/\", waiting until \"load\"\n",
+  "scope": "Loopback navigation attempted; on failure HTML set_content fallback without HTTP CSP. External requests blocked; direct parser calls not full UI import. Embedded meta CSP remains active. Loopback failure means HTTP CSP not tested.",
+  "results": [
+    {
+      "name": "privacy panel visible",
+      "passed": true,
+      "detail": true
+    },
+    {
+      "name": "prompt origin substitution",
+      "passed": true,
+      "detail": true
+    },
+    {
+      "name": "prompt download",
+      "passed": true,
+      "detail": true
+    },
+    {
+      "name": "offline ZIP download",
+      "passed": false,
+      "error": "Timeout 4000ms exceeded while waiting for event \"download\"\n=========================== logs ===========================\nwaiting for event \"download\"\n============================================================"
+    },
+    {
+      "name": "clipboard",
+      "passed": false,
+      "error": "Page.evaluate: TypeError: Cannot read properties of undefined (reading 'readText')\n    at eval (eval at evaluate (:290:30), <anonymous>:1:21)\n    at eval (<anonymous>)\n    at UtilityScript.evaluate (<anonymous>:290:30)\n    at UtilityScript.<anonymous> (<anonymous>:1:44)"
+    },
+    {
+      "name": "local fingerprint",
+      "passed": false,
+      "error": "Page.wait_for_function: EvalError: Evaluating a string as JavaScript violates the following Content Security Policy directive because 'unsafe-eval' is not an allowed source of script: script-src 'sha256-ZrodwJIoLtJH20ZyOXB4Q0gW7XfrCaP8JRZvPa1i7mw=' 'sha256-LvcTuk7LLRjzS1cVo4/PCpTL5ZsgT/I4hjOIEy08QFY=' 'sha256-mFWC6gjHPYsKJMk163HBO8VI/CrQ0v2TG3j91+Jpuso=' 'sha256-jMbCwpG/r+/3qEZRWTdl8e5Z3oqsA4bXXhl1kze/m3o=' 'sha256-Hev0GuWg4tXSH9OT5Ijq7oPSZNaaGCaBZ1luRlRjDlQ=' 'sha256-Gz8P7Fd2fBFxRYTWovSOLKVk1F5nqRXUYkrsm8He7nw='\".\n\n    at eval (<anonymous>)\n    at predicate (eval at evaluate (:290:30), <anonymous>:4:56)\n    at next (eval at evaluate (:290:30), <anonymous>:29:29)"
+    },
+    {
+      "name": "CSP blocks fetch",
+      "passed": false,
+      "detail": false
+    },
+    {
+      "name": "csv 100 parser reconciliation",
+      "passed": true,
+      "detail": true
+    },
+    {
+      "name": "csv 1000 parser reconciliation",
+      "passed": true,
+      "detail": true
+    },
+    {
+      "name": "csv 5000 parser reconciliation",
+      "passed": true,
+      "detail": true
+    },
+    {
+      "name": "xlsx 100 parser reconciliation",
+      "passed": true,
+      "detail": true
+    },
+    {
+      "name": "xlsx 1000 parser reconciliation",
+      "passed": true,
+      "detail": true
+    },
+    {
+      "name": "xlsx 5000 parser reconciliation",
+      "passed": true,
+      "detail": true
+    },
+    {
+      "name": "no parser network requests",
+      "passed": true,
+      "detail": true
+    },
+    {
+      "name": "no page errors",
+      "passed": true,
+      "detail": true
+    },
+    {
+      "name": "mobile privacy panel visible",
+      "passed": true,
+      "detail": true
+    }
+  ],
+  "passed": 12,
+  "total": 16,
+  "page_errors": [],
+  "requests": [],
+  "blocked": [],
+  "csv_helper_regression": {
+    "node": "v22.16.0",
+    "tests": [
+      {
+        "name": "prefix \"=1+1\"",
+        "actual": "'=1+1",
+        "expected": "'=1+1",
+        "passed": true
+      },
+      {
+        "name": "prefix \"+1\"",
+        "actual": "'+1",
+        "expected": "'+1",
+        "passed": true
+      },
+      {
+        "name": "prefix \"-1\"",
+        "actual": "'-1",
+        "expected": "'-1",
+        "passed": true
+      },
+      {
+        "name": "prefix \"@SUM(1)\"",
+        "actual": "'@SUM(1)",
+        "expected": "'@SUM(1)",
+        "passed": true
+      },
+      {
+        "name": "prefix \"  =1\"",
+        "actual": "'  =1",
+        "expected": "'  =1",
+        "passed": true
+      },
+      {
+        "name": "prefix \"\\tplain\"",
+        "actual": "'\tplain",
+        "expected": "'\tplain",
+        "passed": true
+      },
+      {
+        "name": "prefix \"\\rplain\"",
+        "actual": "'\rplain",
+        "expected": "'\rplain",
+        "passed": true
+      },
+      {
+        "name": "prefix \"\\nplain\"",
+        "actual": "'\nplain",
+        "expected": "'\nplain",
+        "passed": true
+      },
+      {
+        "name": "prefix \"\u200b=1\"",
+        "actual": "'\u200b=1",
+        "expected": "'\u200b=1",
+        "passed": true
+      },
+      {
+        "name": "prefix \"\uff1d1\"",
+        "actual": "'\uff1d1",
+        "expected": "'\uff1d1",
+        "passed": true
+      },
+      {
+        "name": "ordinary text",
+        "actual": "ordinary",
+        "expected": "ordinary",
+        "passed": true
+      },
+      {
+        "name": "null",
+        "actual": "",
+        "expected": "",
+        "passed": true
+      },
+      {
+        "name": "quoted field",
+        "actual": "\"a\"\"b\"",
+        "expected": "\"a\"\"b\"",
+        "passed": true
+      },
+      {
+        "name": "negative numeric column",
+        "actual": "\"amount\"\r\n\"-12.50\"",
+        "expected": "\"amount\"\r\n\"-12.50\"",
+        "passed": true
+      },
+      {
+        "name": "negative text column",
+        "actual": "\"amount\"\r\n\"'-12.50\"",
+        "expected": "\"amount\"\r\n\"'-12.50\"",
+        "passed": true
+      },
+      {
+        "name": "formula in numeric column",
+        "actual": "\"amount\"\r\n\"'-1+2\"",
+        "expected": "\"amount\"\r\n\"'-1+2\"",
+        "passed": true
+      }
+    ],
+    "passed": 16,
+    "total": 16,
+    "application_sha256": "57f978fc898ba9ff4a16894807eb9804adc1de6adc0a34d00b9b97bbb62cebf1",
+    "scope": "CP15-008 exact helper functions; all script blocks identical in CP15-009."
+  }
+}

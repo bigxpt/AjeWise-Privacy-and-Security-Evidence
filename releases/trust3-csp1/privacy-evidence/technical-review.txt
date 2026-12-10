@@ -1,0 +1,41 @@
+AjeWise Public Trial — technical evidence review
+Evidence revision: CP15-009 | Review candidate; production verification pending
+
+IDENTITY
+Current application: 1.5.20-dev.21-print-fix-csv1-trust3-csp1
+Current HTML SHA-256: 3d9ae4898276b766eab39c730f3301adb2fcd6cf717aadd63c9eab2c321d7035
+Current HTML bytes: 5437635
+CP14 assessed predecessor HTML SHA-256: 26b270bfaadb71b67249452666c3716dc08cb929191e719aa0fb7b95a8d261ff
+CP14 assessed predecessor ZIP SHA-256: c2d89268a5e024644b8825518baf41a7083a722d2693b1960cce474a7de2640b
+CP14 identity is developer-supplied; assessed bytes unavailable. The current HTML presentation changed in CP15-007; executable scripts and security headers remain unchanged. No new runtime tests were executed.
+Production target: https://ajewise.bigxpt.workers.dev/
+CP14 test origin: https://ajewise-cp14-test.bigxpt.workers.dev/
+
+SECURITY (CP14 developer summaries)
+SAST: 0 critical, 0 high, 6 medium, 0 low. IAST: 0 critical, 1 high, 0 medium, 1 low. Eight flags, zero formal closures. Four scoped likely false positives, two rules not applicable, two constrained dependency residuals. Historical 43 flags are not directly comparable. Original reports withheld; their recorded hashes are not independently verified.
+
+PRIVACY (CP14 developer summaries)
+One hosted GET capture reportedly matched the assessed HTML. In-memory Chromium tests blocked external requests and disabled service workers; reported zero application requests and websockets. These observations do not establish all hosted workflows. Local processing is design intent; the configured application CSP restricts connections with connect-src 'none'. Actual production headers remain unverified. Initial hosting requests expose ordinary connection metadata. Exports may contain readable financial data; no forensic erasure guarantee.
+
+FUNCTIONAL AND RESOURCE EVIDENCE (CP14)
+Reported 25/25 functional checks passed, using direct application functions rather than complete UI workflows. Fictional reconciliation: 100 + 1000.25 - 200.10 = 900.15 NGN. Resource tests: 5/5 reported passed, peak sampled browser-tree RSS 1070186496 bytes, maximum timer gap 352.9 ms. Synthetic XML only, not full workbook imports; aggregate RSS may double count shared memory. Individual test records and scripts are not supplied.
+
+DEPENDENCIES
+JSZip 3.10.1 and reported lockfile versions are listed in dependency-transparency.json. Exact compiled transitive versions and comprehensive SCA remain unverified.
+
+LIMITATIONS AND NEXT STEPS
+Use fictional or properly anonymised data only. No independent certification, formal finding closure, complete source audit, production verification or fresh regression testing. Live evidence accessibility is pending. See verification-index.json for resource discovery and known-limitations.txt for scope. Hashes establish byte identity, not publisher authentication or security.
+
+Canonical application URL: https://ajewise.bigxpt.workers.dev/
+Canonical evidence gateway: https://ajewise.bigxpt.workers.dev/privacy-evidence/
+Physical HTML paths remain in manifests. CP15-004 staging matched both canonical HTML files; CP15-004A hosted validation passed 27/27; CP15-005 hosted validation pending. See https://ajewise.bigxpt.workers.dev/privacy-evidence/staging-accessibility.json. Cloudflare Report-To and NEL were observed; hosting telemetry is distinct from local financial processing and does not establish financial payload transmission.
+
+CP15-005: historical CP15-004A staging passed 27/27; new candidate hosted validation pending. Selected current CSV helper tests passed; no formal finding closures. See security-findings-register.json, security-controls.json, csv-helper-tests.json and staging-accessibility-004a.json under privacy-evidence/.
+
+CP15-006: historical Trust1 evidence revision; hosted validation pending. Six fictional CSV/XLSX parser cases measured; see privacy-evidence/resource-verification.json for results and limits. No resource ceiling or hosted runtime assurance established.
+
+CP15-007: presentation revision; prior CSV and resource tests retain Trust1 fingerprint 917a558d97c93cc2e8ba18d666df92827a8991ebb92644092049e3012585ff52. No fresh hosted or full UI verification.
+
+CP15-008: AI prompt and offline evidence pack added; only the dedicated privacy script changed and its CSP hash was updated. Earlier tests remain historical; hosted and browser regression pending.
+
+CP15-009: corrected stale embedded CSP script hash; scripts unchanged. Hosted verification pending.

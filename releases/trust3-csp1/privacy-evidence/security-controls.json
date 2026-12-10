@@ -1,0 +1,31 @@
+{
+  "html_sha256": "917a558d97c93cc2e8ba18d666df92827a8991ebb92644092049e3012585ff52",
+  "scope": "Selected current source controls, not comprehensive audit",
+  "controls": [
+    {
+      "topic": "CSV formula mitigation",
+      "evidence": "safeCsvCell and csvString; csv-helper-tests.json",
+      "status": "selected helper tests passed",
+      "limits": "No spreadsheet execution, full export coverage or formal finding closure"
+    },
+    {
+      "topic": "Network restrictions",
+      "evidence": "_headers: connect-src none; six script hashes; CP15-004A staging report",
+      "status": "configured and historically observed on staging",
+      "limits": "Not a fresh browser runtime test; hosting NEL remains"
+    },
+    {
+      "topic": "Readable exports",
+      "evidence": "downloadCSV creates a local text/csv Blob; validates blob URL origin",
+      "status": "source observed",
+      "limits": "No encryption provided by this helper; user must protect downloaded files"
+    },
+    {
+      "topic": "Dependencies",
+      "evidence": "dependency-transparency.json; THIRD_PARTY_NOTICES.txt",
+      "status": "historical reported versions",
+      "limits": "No fresh SCA or compiled transitive provenance verification"
+    }
+  ],
+  "formal_closures": 0
+}

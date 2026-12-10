@@ -1,0 +1,477 @@
+{
+  "scope": "Developer-supplied HTTP client report for CP15-004 only; not CP15-004A or production verification",
+  "origin": "https://ajewise-cp14-test.bigxpt.workers.dev/",
+  "timestamp_utc": "2026-12-10T12:28:02.192541+00:00",
+  "package_sha256": "80716f42767078bd712550e6e977d6e0fa53c7e2ab35ac802c05e8022d06efed",
+  "source_report_sha256": "77aca7a5b8cd165eecbd71e5b1a0ca11c1234aa7f03257264726e6567b8b0b3f",
+  "passed": 24,
+  "total": 26,
+  "results": [
+    {
+      "url": "https://ajewise-cp14-test.bigxpt.workers.dev/privacy-evidence/candidate-integrity.json",
+      "expected_file": "privacy-evidence/candidate-integrity.json",
+      "status": 200,
+      "passed": true,
+      "checks": {
+        "status": true,
+        "exact_bytes": true,
+        "media_type": true,
+        "X-Content-Type-Options": true,
+        "X-Frame-Options": true,
+        "Referrer-Policy": true,
+        "Cache-Control": true
+      },
+      "observed_sha256": "aefad3672cb30f7425d92f779adfcfd970dacac7b0dba70e5dcd80aeb74e806a",
+      "expected_sha256": "aefad3672cb30f7425d92f779adfcfd970dacac7b0dba70e5dcd80aeb74e806a",
+      "media_type": "application/json"
+    },
+    {
+      "url": "https://ajewise-cp14-test.bigxpt.workers.dev/privacy-evidence/release-lineage.json",
+      "expected_file": "privacy-evidence/release-lineage.json",
+      "status": 200,
+      "passed": true,
+      "checks": {
+        "status": true,
+        "exact_bytes": true,
+        "media_type": true,
+        "X-Content-Type-Options": true,
+        "X-Frame-Options": true,
+        "Referrer-Policy": true,
+        "Cache-Control": true
+      },
+      "observed_sha256": "6f35e5cddc3a1ed36eac63527b100d36f62d3a374fc50b3a65daa6aa8fc42411",
+      "expected_sha256": "6f35e5cddc3a1ed36eac63527b100d36f62d3a374fc50b3a65daa6aa8fc42411",
+      "media_type": "application/json"
+    },
+    {
+      "url": "https://ajewise-cp14-test.bigxpt.workers.dev/privacy-evidence/security-assessment.json",
+      "expected_file": "privacy-evidence/security-assessment.json",
+      "status": 200,
+      "passed": true,
+      "checks": {
+        "status": true,
+        "exact_bytes": true,
+        "media_type": true,
+        "X-Content-Type-Options": true,
+        "X-Frame-Options": true,
+        "Referrer-Policy": true,
+        "Cache-Control": true
+      },
+      "observed_sha256": "799efa6367b8d83acddd438cd65277de5f08723815f946662d4088884a054b3d",
+      "expected_sha256": "799efa6367b8d83acddd438cd65277de5f08723815f946662d4088884a054b3d",
+      "media_type": "application/json"
+    },
+    {
+      "url": "https://ajewise-cp14-test.bigxpt.workers.dev/privacy-evidence/privacy-verification.json",
+      "expected_file": "privacy-evidence/privacy-verification.json",
+      "status": 200,
+      "passed": true,
+      "checks": {
+        "status": true,
+        "exact_bytes": true,
+        "media_type": true,
+        "X-Content-Type-Options": true,
+        "X-Frame-Options": true,
+        "Referrer-Policy": true,
+        "Cache-Control": true
+      },
+      "observed_sha256": "e1cc5683eb7778abfd09d3786d4169a7c1a2e9b3ccfe96e5cd1757cec75c35c6",
+      "expected_sha256": "e1cc5683eb7778abfd09d3786d4169a7c1a2e9b3ccfe96e5cd1757cec75c35c6",
+      "media_type": "application/json"
+    },
+    {
+      "url": "https://ajewise-cp14-test.bigxpt.workers.dev/privacy-evidence/technical-verification.json",
+      "expected_file": "privacy-evidence/technical-verification.json",
+      "status": 200,
+      "passed": true,
+      "checks": {
+        "status": true,
+        "exact_bytes": true,
+        "media_type": true,
+        "X-Content-Type-Options": true,
+        "X-Frame-Options": true,
+        "Referrer-Policy": true,
+        "Cache-Control": true
+      },
+      "observed_sha256": "a42cbee672530096ac47a11e205df3ff8e3dc9079271c45a2cde7a6eb1d767b3",
+      "expected_sha256": "a42cbee672530096ac47a11e205df3ff8e3dc9079271c45a2cde7a6eb1d767b3",
+      "media_type": "application/json"
+    },
+    {
+      "url": "https://ajewise-cp14-test.bigxpt.workers.dev/privacy-evidence/dependency-transparency.json",
+      "expected_file": "privacy-evidence/dependency-transparency.json",
+      "status": 200,
+      "passed": true,
+      "checks": {
+        "status": true,
+        "exact_bytes": true,
+        "media_type": true,
+        "X-Content-Type-Options": true,
+        "X-Frame-Options": true,
+        "Referrer-Policy": true,
+        "Cache-Control": true
+      },
+      "observed_sha256": "637643744ebce1b4ba3d99137931105d6f4411afd7c9e4234462b8cfc51c8aa5",
+      "expected_sha256": "637643744ebce1b4ba3d99137931105d6f4411afd7c9e4234462b8cfc51c8aa5",
+      "media_type": "application/json"
+    },
+    {
+      "url": "https://ajewise-cp14-test.bigxpt.workers.dev/privacy-evidence/fictional-statement.csv",
+      "expected_file": "privacy-evidence/fictional-statement.csv",
+      "status": 200,
+      "passed": true,
+      "checks": {
+        "status": true,
+        "exact_bytes": true,
+        "media_type": true,
+        "X-Content-Type-Options": true,
+        "X-Frame-Options": true,
+        "Referrer-Policy": true,
+        "Cache-Control": true
+      },
+      "observed_sha256": "2f45d6b09de7ac42c747ac6ccb0fa95654966539b67504183c98eac9f4e14aa0",
+      "expected_sha256": "2f45d6b09de7ac42c747ac6ccb0fa95654966539b67504183c98eac9f4e14aa0",
+      "media_type": "text/csv"
+    },
+    {
+      "url": "https://ajewise-cp14-test.bigxpt.workers.dev/privacy-evidence/known-limitations.txt",
+      "expected_file": "privacy-evidence/known-limitations.txt",
+      "status": 200,
+      "passed": true,
+      "checks": {
+        "status": true,
+        "exact_bytes": true,
+        "media_type": true,
+        "X-Content-Type-Options": true,
+        "X-Frame-Options": true,
+        "Referrer-Policy": true,
+        "Cache-Control": true
+      },
+      "observed_sha256": "8cf3ae154a2c6dcd5d605cc8355a9a28461d3456f89566cfd2caa4a25afe731a",
+      "expected_sha256": "8cf3ae154a2c6dcd5d605cc8355a9a28461d3456f89566cfd2caa4a25afe731a",
+      "media_type": "text/plain"
+    },
+    {
+      "url": "https://ajewise-cp14-test.bigxpt.workers.dev/privacy-evidence/ai-verification-question.txt",
+      "expected_file": "privacy-evidence/ai-verification-question.txt",
+      "status": 200,
+      "passed": true,
+      "checks": {
+        "status": true,
+        "exact_bytes": true,
+        "media_type": true,
+        "X-Content-Type-Options": true,
+        "X-Frame-Options": true,
+        "Referrer-Policy": true,
+        "Cache-Control": true
+      },
+      "observed_sha256": "d43787ac082628d47df2f56cdc6d53738c944a696605468db6613ca0317edd0f",
+      "expected_sha256": "d43787ac082628d47df2f56cdc6d53738c944a696605468db6613ca0317edd0f",
+      "media_type": "text/plain"
+    },
+    {
+      "url": "https://ajewise-cp14-test.bigxpt.workers.dev/privacy-evidence/technical-review.txt",
+      "expected_file": "privacy-evidence/technical-review.txt",
+      "status": 200,
+      "passed": true,
+      "checks": {
+        "status": true,
+        "exact_bytes": true,
+        "media_type": true,
+        "X-Content-Type-Options": true,
+        "X-Frame-Options": true,
+        "Referrer-Policy": true,
+        "Cache-Control": true
+      },
+      "observed_sha256": "33d53f234c2a957a2c8398230a138c7161ef4650fa2f26d6a0da52adf87f78f5",
+      "expected_sha256": "33d53f234c2a957a2c8398230a138c7161ef4650fa2f26d6a0da52adf87f78f5",
+      "media_type": "text/plain"
+    },
+    {
+      "url": "https://ajewise-cp14-test.bigxpt.workers.dev/privacy-evidence/index.html",
+      "expected_file": "privacy-evidence/index.html",
+      "status": 307,
+      "passed": false,
+      "checks": {
+        "status": false,
+        "exact_bytes": false,
+        "media_type": false,
+        "X-Content-Type-Options": true,
+        "X-Frame-Options": true,
+        "Referrer-Policy": true,
+        "Cache-Control": true,
+        "CSP": true
+      },
+      "observed_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "expected_sha256": "3c7b0c33d6caedc9ebb08908494c33be7c2e449fbd7561097cff8ae69e234e71",
+      "media_type": "text/plain",
+      "location": "/privacy-evidence/"
+    },
+    {
+      "url": "https://ajewise-cp14-test.bigxpt.workers.dev/privacy-evidence/manifest.json",
+      "expected_file": "privacy-evidence/manifest.json",
+      "status": 200,
+      "passed": true,
+      "checks": {
+        "status": true,
+        "exact_bytes": true,
+        "media_type": true,
+        "X-Content-Type-Options": true,
+        "X-Frame-Options": true,
+        "Referrer-Policy": true,
+        "Cache-Control": true
+      },
+      "observed_sha256": "2c2f3048d457f3a2f319c23110785998944bd51c2e7ce6be95d252ad96c001cf",
+      "expected_sha256": "2c2f3048d457f3a2f319c23110785998944bd51c2e7ce6be95d252ad96c001cf",
+      "media_type": "application/json"
+    },
+    {
+      "url": "https://ajewise-cp14-test.bigxpt.workers.dev/privacy-evidence/verification-index.json",
+      "expected_file": "privacy-evidence/verification-index.json",
+      "status": 200,
+      "passed": true,
+      "checks": {
+        "status": true,
+        "exact_bytes": true,
+        "media_type": true,
+        "X-Content-Type-Options": true,
+        "X-Frame-Options": true,
+        "Referrer-Policy": true,
+        "Cache-Control": true
+      },
+      "observed_sha256": "69c2eb8326c0a1115383dafd98a34eb9eb3efd386f7271e2f8adc65d1ca977e5",
+      "expected_sha256": "69c2eb8326c0a1115383dafd98a34eb9eb3efd386f7271e2f8adc65d1ca977e5",
+      "media_type": "application/json"
+    },
+    {
+      "url": "https://ajewise-cp14-test.bigxpt.workers.dev/index.html",
+      "expected_file": "index.html",
+      "status": 307,
+      "passed": false,
+      "checks": {
+        "status": false,
+        "exact_bytes": false,
+        "media_type": false,
+        "X-Content-Type-Options": true,
+        "X-Frame-Options": true,
+        "Referrer-Policy": true,
+        "Cache-Control": true,
+        "CSP": true
+      },
+      "observed_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "expected_sha256": "917a558d97c93cc2e8ba18d666df92827a8991ebb92644092049e3012585ff52",
+      "media_type": "text/plain",
+      "location": "/"
+    },
+    {
+      "url": "https://ajewise-cp14-test.bigxpt.workers.dev/release-manifest.json",
+      "expected_file": "release-manifest.json",
+      "status": 200,
+      "passed": true,
+      "checks": {
+        "status": true,
+        "exact_bytes": true,
+        "media_type": true,
+        "X-Content-Type-Options": true,
+        "X-Frame-Options": true,
+        "Referrer-Policy": true,
+        "Cache-Control": true
+      },
+      "observed_sha256": "2c8f6b3e1167ee4f21ac00bcc07cfef41a9a0af7656b6ee88675bdd288093a38",
+      "expected_sha256": "2c8f6b3e1167ee4f21ac00bcc07cfef41a9a0af7656b6ee88675bdd288093a38",
+      "media_type": "application/json"
+    },
+    {
+      "url": "https://ajewise-cp14-test.bigxpt.workers.dev/verify.txt",
+      "expected_file": "verify.txt",
+      "status": 200,
+      "passed": true,
+      "checks": {
+        "status": true,
+        "exact_bytes": true,
+        "media_type": true,
+        "X-Content-Type-Options": true,
+        "X-Frame-Options": true,
+        "Referrer-Policy": true,
+        "Cache-Control": true
+      },
+      "observed_sha256": "5a8921073156e1caf93a86f88789b630489613ba19507a2fe0bab0c3c3a3b854",
+      "expected_sha256": "5a8921073156e1caf93a86f88789b630489613ba19507a2fe0bab0c3c3a3b854",
+      "media_type": "text/plain"
+    },
+    {
+      "url": "https://ajewise-cp14-test.bigxpt.workers.dev/RELEASE_README.txt",
+      "expected_file": "RELEASE_README.txt",
+      "status": 200,
+      "passed": true,
+      "checks": {
+        "status": true,
+        "exact_bytes": true,
+        "media_type": true,
+        "X-Content-Type-Options": true,
+        "X-Frame-Options": true,
+        "Referrer-Policy": true,
+        "Cache-Control": true
+      },
+      "observed_sha256": "674390aa160c0a88eb26ccfdb8299663d495a3110c90a45deebba3efe6f0558c",
+      "expected_sha256": "674390aa160c0a88eb26ccfdb8299663d495a3110c90a45deebba3efe6f0558c",
+      "media_type": "text/plain"
+    },
+    {
+      "url": "https://ajewise-cp14-test.bigxpt.workers.dev/THIRD_PARTY_NOTICES.txt",
+      "expected_file": "THIRD_PARTY_NOTICES.txt",
+      "status": 200,
+      "passed": true,
+      "checks": {
+        "status": true,
+        "exact_bytes": true,
+        "media_type": true,
+        "X-Content-Type-Options": true,
+        "X-Frame-Options": true,
+        "Referrer-Policy": true,
+        "Cache-Control": true
+      },
+      "observed_sha256": "70b9a0cac3223a68d382f848ca7840dd35849f3a93eef8a22cc50f25aabd744d",
+      "expected_sha256": "70b9a0cac3223a68d382f848ca7840dd35849f3a93eef8a22cc50f25aabd744d",
+      "media_type": "text/plain"
+    },
+    {
+      "url": "https://ajewise-cp14-test.bigxpt.workers.dev/COPYRIGHT.txt",
+      "expected_file": "COPYRIGHT.txt",
+      "status": 200,
+      "passed": true,
+      "checks": {
+        "status": true,
+        "exact_bytes": true,
+        "media_type": true,
+        "X-Content-Type-Options": true,
+        "X-Frame-Options": true,
+        "Referrer-Policy": true,
+        "Cache-Control": true
+      },
+      "observed_sha256": "4b76b38b0a04600328e7de32adbf8dc636c2601f71f44a88e42aa3b482e23d33",
+      "expected_sha256": "4b76b38b0a04600328e7de32adbf8dc636c2601f71f44a88e42aa3b482e23d33",
+      "media_type": "text/plain"
+    },
+    {
+      "url": "https://ajewise-cp14-test.bigxpt.workers.dev/robots.txt",
+      "expected_file": "robots.txt",
+      "status": 200,
+      "passed": true,
+      "checks": {
+        "status": true,
+        "exact_bytes": true,
+        "media_type": true,
+        "X-Content-Type-Options": true,
+        "X-Frame-Options": true,
+        "Referrer-Policy": true,
+        "Cache-Control": true
+      },
+      "observed_sha256": "d4e3c30af32ca28680b40d2abfa994a66825112689156c568b7b0b67c976ecba",
+      "expected_sha256": "d4e3c30af32ca28680b40d2abfa994a66825112689156c568b7b0b67c976ecba",
+      "media_type": "text/plain"
+    },
+    {
+      "url": "https://ajewise-cp14-test.bigxpt.workers.dev/sitemap.xml",
+      "expected_file": "sitemap.xml",
+      "status": 200,
+      "passed": true,
+      "checks": {
+        "status": true,
+        "exact_bytes": true,
+        "media_type": true,
+        "X-Content-Type-Options": true,
+        "X-Frame-Options": true,
+        "Referrer-Policy": true,
+        "Cache-Control": true
+      },
+      "observed_sha256": "24a1d3bff23489d4ec690b28da1d522798460ba0549ddb1cef398dc876824ce2",
+      "expected_sha256": "24a1d3bff23489d4ec690b28da1d522798460ba0549ddb1cef398dc876824ce2",
+      "media_type": "text/xml"
+    },
+    {
+      "url": "https://ajewise-cp14-test.bigxpt.workers.dev/llms.txt",
+      "expected_file": "llms.txt",
+      "status": 200,
+      "passed": true,
+      "checks": {
+        "status": true,
+        "exact_bytes": true,
+        "media_type": true,
+        "X-Content-Type-Options": true,
+        "X-Frame-Options": true,
+        "Referrer-Policy": true,
+        "Cache-Control": true
+      },
+      "observed_sha256": "de82ea6b9488d0ea83bdf903527f1916b988b854cb8ccd2c98a7e7cbfbccb169",
+      "expected_sha256": "de82ea6b9488d0ea83bdf903527f1916b988b854cb8ccd2c98a7e7cbfbccb169",
+      "media_type": "text/plain"
+    },
+    {
+      "url": "https://ajewise-cp14-test.bigxpt.workers.dev/privacy-evidence/accessibility-guide.txt",
+      "expected_file": "privacy-evidence/accessibility-guide.txt",
+      "status": 200,
+      "passed": true,
+      "checks": {
+        "status": true,
+        "exact_bytes": true,
+        "media_type": true,
+        "X-Content-Type-Options": true,
+        "X-Frame-Options": true,
+        "Referrer-Policy": true,
+        "Cache-Control": true
+      },
+      "observed_sha256": "df8c09338fb0e89359d6eb9f6aee8c10ea5999fc0c2e6f9caebd6e533296b6ba",
+      "expected_sha256": "df8c09338fb0e89359d6eb9f6aee8c10ea5999fc0c2e6f9caebd6e533296b6ba",
+      "media_type": "text/plain"
+    },
+    {
+      "url": "https://ajewise-cp14-test.bigxpt.workers.dev/",
+      "expected_file": "index.html",
+      "status": 200,
+      "passed": true,
+      "checks": {
+        "status": true,
+        "exact_bytes": true,
+        "media_type": true,
+        "X-Content-Type-Options": true,
+        "X-Frame-Options": true,
+        "Referrer-Policy": true,
+        "Cache-Control": true,
+        "CSP": true
+      },
+      "observed_sha256": "917a558d97c93cc2e8ba18d666df92827a8991ebb92644092049e3012585ff52",
+      "expected_sha256": "917a558d97c93cc2e8ba18d666df92827a8991ebb92644092049e3012585ff52",
+      "media_type": "text/html"
+    },
+    {
+      "url": "https://ajewise-cp14-test.bigxpt.workers.dev/privacy-evidence/",
+      "expected_file": "privacy-evidence/index.html",
+      "status": 200,
+      "passed": true,
+      "checks": {
+        "status": true,
+        "exact_bytes": true,
+        "media_type": true,
+        "X-Content-Type-Options": true,
+        "X-Frame-Options": true,
+        "Referrer-Policy": true,
+        "Cache-Control": true,
+        "CSP": true
+      },
+      "observed_sha256": "3c7b0c33d6caedc9ebb08908494c33be7c2e449fbd7561097cff8ae69e234e71",
+      "expected_sha256": "3c7b0c33d6caedc9ebb08908494c33be7c2e449fbd7561097cff8ae69e234e71",
+      "media_type": "text/html"
+    },
+    {
+      "url": "https://ajewise-cp14-test.bigxpt.workers.dev/__cp15_missing_probe__.json",
+      "expected_file": null,
+      "status": 404,
+      "passed": true,
+      "checks": {
+        "status": true
+      }
+    }
+  ],
+  "telemetry": "Cloudflare Report-To and NEL headers observed; success_fraction 0.0. Hosting network error reporting is configured; no evidence here of financial payload transmission. Runtime behaviour not tested."
+}

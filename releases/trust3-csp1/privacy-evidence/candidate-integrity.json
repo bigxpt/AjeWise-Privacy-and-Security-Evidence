@@ -1,0 +1,29 @@
+{
+  "evidence_revision": "CP15-009",
+  "edition": "Public_Trial",
+  "current_application": {
+    "version": "1.5.20-dev.21-print-fix-csv1-trust3-csp1",
+    "html_sha256": "3d9ae4898276b766eab39c730f3301adb2fcd6cf717aadd63c9eab2c321d7035",
+    "html_bytes": 5437635,
+    "status": "review candidate; production not verified"
+  },
+  "cp14_assessed_application": {
+    "version": "v1.5.20-dev.21-print-fix-csv1",
+    "package_sha256": "c2d89268a5e024644b8825518baf41a7083a722d2693b1960cce474a7de2640b",
+    "html_sha256": "26b270bfaadb71b67249452666c3716dc08cb929191e719aa0fb7b95a8d261ff",
+    "html_bytes": 5437613,
+    "prior_manifest_checks": 122,
+    "prior_manifest_passed": 122,
+    "scope": "Existing staging candidate only; not future updated build.",
+    "environment": "https://ajewise-cp14-test.bigxpt.workers.dev/",
+    "identity_provenance": "developer-supplied; assessed package not supplied for independent recalculation"
+  },
+  "production": {
+    "url": "https://ajewise.bigxpt.workers.dev/",
+    "status": "pending",
+    "observed_html_sha256": null
+  },
+  "baseline_package_sha256": "477760149d70673c27dd7cf7832b24b98e57e47cecb2b1ea8fb5854937e5ec56",
+  "cp14_evidence_package_sha256": "338e67a63fe074c7fce6800185382faba90d97bd16b46e5c7782e69af8dac309",
+  "immediate_baseline_package_sha256": "12f2ba3233eb1ccfa9d23cfdf9fa2c731ab67f319258493ae1bcfd7e843e1278"
+}

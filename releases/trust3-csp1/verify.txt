@@ -1,0 +1,22 @@
+AjeWise Public Trial — 1.5.20-dev.21-print-fix-csv1-trust3-csp1
+Evidence revision: CP15-009
+Current index.html SHA-256: 3d9ae4898276b766eab39c730f3301adb2fcd6cf717aadd63c9eab2c321d7035
+Current index.html bytes: 5437635
+CP14 assessed HTML SHA-256 (historical): 26b270bfaadb71b67249452666c3716dc08cb929191e719aa0fb7b95a8d261ff
+CP14 assessed ZIP SHA-256 (historical): c2d89268a5e024644b8825518baf41a7083a722d2693b1960cce474a7de2640b
+Production verification: pending.
+See release-manifest.json and privacy-evidence/candidate-integrity.json. Hashes identify bytes, not safety or publisher identity.
+
+Canonical application URL: https://ajewise.bigxpt.workers.dev/
+Canonical evidence gateway: https://ajewise.bigxpt.workers.dev/privacy-evidence/
+Physical HTML paths remain in manifests. CP15-004 staging matched both canonical HTML files; CP15-004A hosted validation passed 27/27; CP15-005 hosted validation pending. See https://ajewise.bigxpt.workers.dev/privacy-evidence/staging-accessibility.json. Cloudflare Report-To and NEL were observed; hosting telemetry is distinct from local financial processing and does not establish financial payload transmission.
+
+CP15-005: historical CP15-004A staging passed 27/27; new candidate hosted validation pending. Selected current CSV helper tests passed; no formal finding closures. See security-findings-register.json, security-controls.json, csv-helper-tests.json and staging-accessibility-004a.json under privacy-evidence/.
+
+CP15-006: historical Trust1 evidence revision; hosted validation pending. Six fictional CSV/XLSX parser cases measured; see privacy-evidence/resource-verification.json for results and limits. No resource ceiling or hosted runtime assurance established.
+
+CP15-007: presentation revision; prior CSV and resource tests retain Trust1 fingerprint 917a558d97c93cc2e8ba18d666df92827a8991ebb92644092049e3012585ff52. No fresh hosted or full UI verification.
+
+CP15-008: AI prompt and offline evidence pack added; only the dedicated privacy script changed and its CSP hash was updated. Earlier tests remain historical; hosted and browser regression pending.
+
+CP15-009: corrected stale embedded CSP script hash; scripts unchanged. Hosted verification pending.

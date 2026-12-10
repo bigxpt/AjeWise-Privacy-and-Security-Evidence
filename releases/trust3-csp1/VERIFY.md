@@ -1,0 +1,3 @@
+# Independent review
+
+Start with README.md and production-verification.json. Inspect original evidence under privacy-evidence/. Use the SHA256SUMS.txt manifest to check exact bytes; the manifest excludes itself. For a pinned GitHub review use the commit-specific URL after publication. If retrieval fails, request the owner-controlled reviewer archive or extracted files. Do not request real financial records or paid-edition files. Distinguish quoted and calculated hashes, actual source coverage, historical evidence and independently reproduced results. No active testing without permission. Report inaccessible files and unresolved limitations.

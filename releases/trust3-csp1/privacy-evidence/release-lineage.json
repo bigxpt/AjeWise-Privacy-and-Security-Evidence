@@ -1,0 +1,59 @@
+{
+  "evidence_revision": "CP15-009",
+  "records": [
+    {
+      "role": "historical staging predecessor",
+      "html_sha256": "5413f1b49e1f9a200309fc392ebc97a772c05747eb582e26ff3c0a6b5092f004",
+      "provenance": "historical developer documentation"
+    },
+    {
+      "role": "historical production v1.5.19",
+      "html_sha256": "8a28e2df6d0459e594e51545d4974d65c0b820e56ac4d254a3e8e60806af50fd",
+      "provenance": "historical developer documentation"
+    },
+    {
+      "role": "earlier development fingerprint, formerly mislabelled in verify.txt",
+      "html_sha256": "2c80330f5e1a2fb18d4da8750a0ee28ffe60cb088dee37fe316f12537e6fdadb",
+      "provenance": "original verify.txt; exact bytes unavailable"
+    },
+    {
+      "role": "CP14 assessed predecessor",
+      "version": "v1.5.20-dev.21-print-fix-csv1",
+      "package_sha256": "c2d89268a5e024644b8825518baf41a7083a722d2693b1960cce474a7de2640b",
+      "html_sha256": "26b270bfaadb71b67249452666c3716dc08cb929191e719aa0fb7b95a8d261ff",
+      "html_bytes": 5437613,
+      "prior_manifest_checks": 122,
+      "prior_manifest_passed": 122,
+      "scope": "Existing staging candidate only; not future updated build."
+    },
+    {
+      "role": "Trust1 baseline and CP15-002 unchanged application",
+      "version": "1.5.20-dev.21-print-fix-csv1-trust1",
+      "html_sha256": "917a558d97c93cc2e8ba18d666df92827a8991ebb92644092049e3012585ff52",
+      "html_bytes": 5435219,
+      "status": "review candidate; production not verified"
+    },
+    {
+      "role": "CP15-007 presentation revision",
+      "version": "1.5.20-dev.21-print-fix-csv1-trust2",
+      "html_sha256": "61986d74c0bf06ff7a6b29e8997e577d57946b91796d84c5df91a7ab2a6b566b",
+      "html_bytes": 5436568,
+      "status": "review candidate; production not verified"
+    },
+    {
+      "role": "CP15-008 AI verification revision",
+      "version": "1.5.20-dev.21-print-fix-csv1-trust3",
+      "html_sha256": "57f978fc898ba9ff4a16894807eb9804adc1de6adc0a34d00b9b97bbb62cebf1",
+      "html_bytes": 5437625,
+      "status": "review candidate; production not verified"
+    },
+    {
+      "role": "CP15-009 embedded CSP correction",
+      "version": "1.5.20-dev.21-print-fix-csv1-trust3-csp1",
+      "html_sha256": "3d9ae4898276b766eab39c730f3301adb2fcd6cf717aadd63c9eab2c321d7035",
+      "html_bytes": 5437635,
+      "status": "review candidate; production not verified"
+    }
+  ],
+  "immediate_baseline_package_sha256": "12f2ba3233eb1ccfa9d23cfdf9fa2c731ab67f319258493ae1bcfd7e843e1278"
+}

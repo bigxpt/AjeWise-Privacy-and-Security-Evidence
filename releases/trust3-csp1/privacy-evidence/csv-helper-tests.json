@@ -1,0 +1,107 @@
+{
+  "node": "v22.16.0",
+  "tests": [
+    {
+      "name": "prefix \"=1+1\"",
+      "actual": "'=1+1",
+      "expected": "'=1+1",
+      "passed": true
+    },
+    {
+      "name": "prefix \"+1\"",
+      "actual": "'+1",
+      "expected": "'+1",
+      "passed": true
+    },
+    {
+      "name": "prefix \"-1\"",
+      "actual": "'-1",
+      "expected": "'-1",
+      "passed": true
+    },
+    {
+      "name": "prefix \"@SUM(1)\"",
+      "actual": "'@SUM(1)",
+      "expected": "'@SUM(1)",
+      "passed": true
+    },
+    {
+      "name": "prefix \"  =1\"",
+      "actual": "'  =1",
+      "expected": "'  =1",
+      "passed": true
+    },
+    {
+      "name": "prefix \"\\tplain\"",
+      "actual": "'\tplain",
+      "expected": "'\tplain",
+      "passed": true
+    },
+    {
+      "name": "prefix \"\\rplain\"",
+      "actual": "'\rplain",
+      "expected": "'\rplain",
+      "passed": true
+    },
+    {
+      "name": "prefix \"\\nplain\"",
+      "actual": "'\nplain",
+      "expected": "'\nplain",
+      "passed": true
+    },
+    {
+      "name": "prefix \"​=1\"",
+      "actual": "'​=1",
+      "expected": "'​=1",
+      "passed": true
+    },
+    {
+      "name": "prefix \"＝1\"",
+      "actual": "'＝1",
+      "expected": "'＝1",
+      "passed": true
+    },
+    {
+      "name": "ordinary text",
+      "actual": "ordinary",
+      "expected": "ordinary",
+      "passed": true
+    },
+    {
+      "name": "null",
+      "actual": "",
+      "expected": "",
+      "passed": true
+    },
+    {
+      "name": "quoted field",
+      "actual": "\"a\"\"b\"",
+      "expected": "\"a\"\"b\"",
+      "passed": true
+    },
+    {
+      "name": "negative numeric column",
+      "actual": "\"amount\"\r\n\"-12.50\"",
+      "expected": "\"amount\"\r\n\"-12.50\"",
+      "passed": true
+    },
+    {
+      "name": "negative text column",
+      "actual": "\"amount\"\r\n\"'-12.50\"",
+      "expected": "\"amount\"\r\n\"'-12.50\"",
+      "passed": true
+    },
+    {
+      "name": "formula in numeric column",
+      "actual": "\"amount\"\r\n\"'-1+2\"",
+      "expected": "\"amount\"\r\n\"'-1+2\"",
+      "passed": true
+    }
+  ],
+  "passed": 16,
+  "total": 16,
+  "scope": "Extracted exact helper functions from current HTML; Node unit tests, not browser or spreadsheet execution, not all export paths.",
+  "html_sha256": "917a558d97c93cc2e8ba18d666df92827a8991ebb92644092049e3012585ff52",
+  "extracted_functions_sha256": "1e503c822a96cff081ec6853db9f4b63745473bfbf9829ae7343e221fd00a311",
+  "test_script_sha256": "35719a60faa2ed2f68ddd663fe93bfba0f59146ea3f6df4904781ea3cd06b7ea"
+}

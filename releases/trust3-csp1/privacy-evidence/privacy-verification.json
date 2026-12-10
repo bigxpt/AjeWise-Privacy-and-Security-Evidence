@@ -1,0 +1,37 @@
+{
+  "hosted_capture": {
+    "requests": 1,
+    "method": "GET",
+    "status": 200,
+    "html_hash_matches": true,
+    "connect_src": "none",
+    "cache_control": "no-store",
+    "referrer_policy": "no-referrer",
+    "nosniff": "nosniff"
+  },
+  "automated_scope": "in-memory Chromium, HTTP requests intercepted and blocked, service workers disabled, synthetic data only; no live hosted origin or packet capture",
+  "checks": {
+    "monitor_control": true,
+    "demo": true,
+    "import": true,
+    "export": true,
+    "reset": true
+  },
+  "application_requests": 0,
+  "websockets": 0,
+  "limitations": [
+    "Single hosted capture does not establish all workflow traffic.",
+    "No packet capture or forensic erasure proof.",
+    "Hosting provider receives initial page request; exported files remain under user control.",
+    "Production headers and final build not verified."
+  ],
+  "evidence_identity": {
+    "checkpoint": "CP14",
+    "assessed_html_sha256": "26b270bfaadb71b67249452666c3716dc08cb929191e719aa0fb7b95a8d261ff",
+    "assessed_package_sha256": "c2d89268a5e024644b8825518baf41a7083a722d2693b1960cce474a7de2640b",
+    "assessed_version": "v1.5.20-dev.21-print-fix-csv1",
+    "staging_environment": "https://ajewise-cp14-test.bigxpt.workers.dev/",
+    "provenance": "retained developer summary; not newly executed or independently reproduced",
+    "applies_to_current_application": false
+  }
+}
